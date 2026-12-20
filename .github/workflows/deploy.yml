@@ -101,6 +101,8 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The server reads the whole script, then runs it with stdin closed, so
+          # no command in it (docker compose run) can swallow the lines after it.
           # The default shell stops at the first failure; keep going to report it.
           set +e
           {
@@ -142,7 +144,7 @@ jobs:
           $D logs --tail 60 avtofast_api 2>&1
           exit 1
           EOF
-          } | ssh server "IMAGE=$IMAGE:sha-${{ github.sha }} ACTOR=${{ github.actor }} bash -c 'IFS= read -r GHCR_TOKEN; export GHCR_TOKEN IMAGE ACTOR; exec bash -s'" 2>&1 | tee remote.log
+          } | ssh server "IMAGE=$IMAGE:sha-${{ github.sha }} ACTOR=${{ github.actor }} bash -c 'IFS= read -r GHCR_TOKEN; export GHCR_TOKEN IMAGE ACTOR; script=\$(cat); exec bash -c \"\$script\" </dev/null'" 2>&1 | tee remote.log
           status=${PIPESTATUS[1]}
           if [ "$status" -ne 0 ]; then
             echo "::error title=Remote deploy failed::$(tail -n 40 remote.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
