@@ -150,4 +150,18 @@ jobs:
           exit "$status"
 
       - name: Public check
-        run: curl -fsS -m 10 https://api.avtofast.uz/healthz
+        run: |
+          for i in $(seq 1 10); do
+            curl -fsS -m 10 https://api.avtofast.uz/healthz && exit 0
+            sleep 3
+          done
+          # Not reachable through nginx: report what the server sees.
+          ssh server 'S=; docker info >/dev/null 2>&1 || S=sudo
+            echo "--- containers"; $S docker ps -a --format "{{.Names}} {{.Status}}"
+            echo "--- api logs"; $S docker logs --tail 25 avtofast_api 2>&1
+            echo "--- local healthz"; curl -sS -m 3 http://127.0.0.1:8080/healthz 2>&1
+            echo; echo "--- nginx errors"; $S tail -n 15 /var/log/nginx/error.log
+            echo "--- memory"; free -m' > diag.log 2>&1
+          cat diag.log
+          echo "::error title=API not reachable through nginx::$(tail -n 60 diag.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          exit 1
