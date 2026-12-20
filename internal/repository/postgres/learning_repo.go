@@ -1,0 +1,177 @@
+package postgres
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"time"
+
+	"github.com/avtofast/avtofast-back/internal/domain"
+	"github.com/jackc/pgx/v5"
+)
+
+// LearningRepository reads the evidence the learning model is built from —
+// a learner's answers — and keeps placement test results.
+type LearningRepository struct {
+	db *DB
+}
+
+func NewLearningRepository(db *DB) *LearningRepository {
+	return &LearningRepository{db: db}
+}
+
+func (r *LearningRepository) TopicAnswers(ctx context.Context, userID int64, window int) ([]domain.TopicAnswers, error) {
+	// Practice and mock exam answers alike; only each topic's latest window.
+	const query = `WITH answers AS (
+	                   SELECT q.category, psq.is_correct AS correct, psq.answered_at
+	                   FROM practice_session_questions psq
+	                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                   JOIN questions q ON q.id = psq.question_id
+	                   WHERE ps.user_id = $1 AND psq.answered_at IS NOT NULL AND psq.is_correct IS NOT NULL
+	                   UNION ALL
+	                   -- "Bilmayman" in a finished placement test is a known gap,
+	                   -- not a missing answer: it counts as wrong.
+	                   SELECT q.category, FALSE, ps.completed_at
+	                   FROM practice_session_questions psq
+	                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                   JOIN questions q ON q.id = psq.question_id
+	                   WHERE ps.user_id = $1 AND ps.mode = 'diagnostic' AND ps.status = 'completed'
+	                     AND psq.answered_at IS NULL
+	                   UNION ALL
+	                   SELECT q.category, meq.is_correct, meq.answered_at
+	                   FROM mock_exam_questions meq
+	                   JOIN mock_exams me ON me.id = meq.exam_id
+	                   JOIN questions q ON q.id = meq.question_id
+	                   WHERE me.user_id = $1 AND meq.answered_at IS NOT NULL AND meq.is_correct IS NOT NULL
+	               ), ranked AS (
+	                   SELECT category, correct,
+	                          ROW_NUMBER() OVER (PARTITION BY category ORDER BY answered_at DESC) AS rn
+	                   FROM answers
+	               )
+	               SELECT category, COUNT(*), COUNT(*) FILTER (WHERE correct)
+	               FROM ranked WHERE rn <= $2
+	               GROUP BY category`
+	rows, err := r.db.Pool.Query(ctx, query, userID, window)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []domain.TopicAnswers
+	for rows.Next() {
+		var t domain.TopicAnswers
+		if err := rows.Scan(&t.Category, &t.Answered, &t.Correct); err != nil {
+			return nil, err
+		}
+		out = append(out, t)
+	}
+	return out, rows.Err()
+}
+
+func (r *LearningRepository) GroupExamWeights(ctx context.Context, packID string) (map[string]float64, error) {
+	const query = `SELECT q.category, COUNT(*)
+	               FROM ticket_questions tq
+	               JOIN tickets t ON t.id = tq.ticket_id
+	               JOIN questions q ON q.id = tq.question_id
+	               WHERE t.pack_id = $1
+	               GROUP BY q.category`
+	rows, err := r.db.Pool.Query(ctx, query, packID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	counts := map[string]float64{}
+	total := 0.0
+	for rows.Next() {
+		var category string
+		var n int
+		if err := rows.Scan(&category, &n); err != nil {
+			return nil, err
+		}
+		topic, ok := domain.TopicByKey(category)
+		if !ok {
+			continue
+		}
+		counts[topic.Group] += float64(n)
+		total += float64(n)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if total > 0 {
+		for k := range counts {
+			counts[k] /= total
+		}
+	}
+	return counts, nil
+}
+
+func (r *LearningRepository) SessionAnswers(ctx context.Context, sessionID int64) ([]domain.SessionAnswer, error) {
+	const query = `SELECT q.id, q.category, psq.answered_at IS NOT NULL, COALESCE(psq.is_correct, FALSE)
+	               FROM practice_session_questions psq
+	               JOIN questions q ON q.id = psq.question_id
+	               WHERE psq.session_id = $1
+	               ORDER BY psq.order_index`
+	rows, err := r.db.Pool.Query(ctx, query, sessionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []domain.SessionAnswer
+	for rows.Next() {
+		var a domain.SessionAnswer
+		if err := rows.Scan(&a.QuestionID, &a.Category, &a.Answered, &a.Correct); err != nil {
+			return nil, err
+		}
+		out = append(out, a)
+	}
+	return out, rows.Err()
+}
+
+func (r *LearningRepository) SaveDiagnostic(ctx context.Context, userID, sessionID int64, d *domain.DiagnosticSummary) error {
+	payload, err := json.Marshal(d)
+	if err != nil {
+		return err
+	}
+	// One result per session: completing twice keeps the first.
+	_, err = r.db.Pool.Exec(ctx, `INSERT INTO user_diagnostics (user_id, session_id, correct_count, question_count, result, created_at)
+	                              VALUES ($1, $2, $3, $4, $5, $6)
+	                              ON CONFLICT (session_id) DO NOTHING`,
+		userID, sessionID, d.Correct, d.Total, payload, d.CompletedAt)
+	return err
+}
+
+func (r *LearningRepository) LatestDiagnostic(ctx context.Context, userID int64) (*domain.DiagnosticSummary, error) {
+	var payload []byte
+	err := r.db.Pool.QueryRow(ctx, `SELECT result FROM user_diagnostics WHERE user_id = $1 ORDER BY created_at DESC LIMIT 1`, userID).Scan(&payload)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var d domain.DiagnosticSummary
+	if err := json.Unmarshal(payload, &d); err != nil {
+		return nil, err
+	}
+	return &d, nil
+}
+
+func (r *LearningRepository) RecentlyCorrect(ctx context.Context, userID int64, since time.Time) (map[int64]bool, error) {
+	rows, err := r.db.Pool.Query(ctx, `SELECT DISTINCT psq.question_id
+	                                   FROM practice_session_questions psq
+	                                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                                   WHERE ps.user_id = $1 AND psq.is_correct AND psq.answered_at >= $2`, userID, since)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
+	}
+	return out, rows.Err()
+}

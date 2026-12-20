@@ -112,7 +112,7 @@ This endpoint can be cached for 15 minutes. It lets the app configure itself bef
   "supportedLocales": ["uz-Latn-UZ", "uz-Cyrl-UZ", "ru", "en"],
   "examRules": {
     "questionCount": 20,
-    "durationSeconds": 1200,
+    "durationSeconds": 1500,
     "passCorrectCount": 18
   },
   "activeQuestionPack": {

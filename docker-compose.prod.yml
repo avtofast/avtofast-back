@@ -1,6 +1,9 @@
+# Sized for a 2 GB host (AWS t3.small): Postgres ~700 MB, API ~300 MB,
+# Redis 128 MB, bot ~50 MB, leaving room for the OS, nginx and the page cache.
+# On a bigger host raise shared_buffers (~25% of RAM) and the limits together.
 services:
   api:
-    image: ${APP_IMAGE:-ghcr.io/mrgofurov/avtofast-back:latest}
+    image: ${APP_IMAGE:-ghcr.io/avtofast/avtofast-back:latest}
     container_name: avtofast_api
     restart: always
     env_file:
@@ -11,6 +14,8 @@ services:
       - POSTGRES_PORT=5432
       - REDIS_ADDR=redis:6379
       - API_BASE_URL=https://api.avtofast.uz/v1
+      - POSTGRES_MAX_CONNS=20
+      - POSTGRES_MIN_CONNS=2
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
@@ -23,17 +28,38 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "4.0"
-          memory: 4096M
-        reservations:
-          cpus: "1.0"
-          memory: 1024M
+          memory: 512M
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
       interval: 10s
       timeout: 3s
       retries: 3
       start_period: 5s
+
+  # Telegram bot: /start, registration, reminders. Long-polls Telegram, so it
+  # needs no port. Exactly one instance per bot token.
+  bot:
+    image: ${APP_IMAGE:-ghcr.io/avtofast/avtofast-back:latest}
+    container_name: avtofast_bot
+    restart: always
+    command: ["/app/bin/bot"]
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_MAX_CONNS=4
+      - POSTGRES_MIN_CONNS=1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    deploy:
+      resources:
+        limits:
+          memory: 96M
 
   postgres:
     image: postgres:16-alpine
@@ -45,18 +71,18 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     command: >
       postgres
-      -c max_connections=200
-      -c shared_buffers=2GB
-      -c effective_cache_size=6GB
-      -c maintenance_work_mem=512MB
+      -c max_connections=50
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c maintenance_work_mem=64MB
       -c checkpoint_completion_target=0.9
       -c wal_buffers=16MB
       -c default_statistics_target=100
       -c random_page_cost=1.1
       -c effective_io_concurrency=200
-      -c work_mem=32MB
-      -c min_wal_size=1GB
-      -c max_wal_size=4GB
+      -c work_mem=4MB
+      -c min_wal_size=256MB
+      -c max_wal_size=1GB
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -67,8 +93,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "3.0"
-          memory: 3072M
+          memory: 768M
 
   redis:
     image: redis:7-alpine
@@ -77,7 +102,7 @@ services:
     command: >
       redis-server
       --appendonly yes
-      --maxmemory 1gb
+      --maxmemory 128mb
       --maxmemory-policy allkeys-lru
       --tcp-backlog 511
       --timeout 0
@@ -92,8 +117,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "1.0"
-          memory: 1024M
+          memory: 160M
 
 volumes:
   pgdata:

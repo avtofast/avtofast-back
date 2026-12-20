@@ -51,38 +51,17 @@ type BillingVerifyRequest struct {
 	ProductID     string `json:"productId"`
 }
 
+// ErrPurchaseVerificationUnavailable: there is no store receipt check yet.
+// Premium is granted only by a confirmed Payme / Click payment (webhook),
+// never by a receipt the client hands in — an unchecked receipt was a free
+// 30-day premium for anyone who asked.
+var ErrPurchaseVerificationUnavailable = errors.New("purchase verification is not available; pay with Payme or Click")
+
 func (u *BillingUsecase) VerifyPurchase(ctx context.Context, userID int64, req BillingVerifyRequest) (*EntitlementResponse, error) {
 	if req.Platform == "" || req.ProductID == "" {
 		return nil, errors.New("platform and productId are required")
 	}
-	if req.TransactionID == "" {
-		req.TransactionID = "tx_" + time.Now().Format("20060102150405")
-	}
-
-	// Server-side validation simulation
-	_ = u.entRepo.RecordPurchase(ctx, userID, req.Platform, req.TransactionID, req.ProductID, req.ReceiptData)
-
-	exp := time.Now().UTC().Add(30 * 24 * time.Hour)
-	ent := &domain.Entitlement{
-		UserID:    userID,
-		Tier:      domain.TierPremium,
-		Status:    "active",
-		ProductID: &req.ProductID,
-		ExpiresAt: &exp,
-		Features: map[string]bool{
-			"aiMistakeAnalysis": true,
-			"advancedAnalytics": true,
-			"voiceExplanations": true,
-			"premiumMockExams":  true,
-			"ads":               false,
-		},
-	}
-
-	if err := u.entRepo.SaveEntitlement(ctx, ent); err != nil {
-		return nil, err
-	}
-
-	return u.GetEntitlement(ctx, userID)
+	return nil, ErrPurchaseVerificationUnavailable
 }
 
 func (u *BillingUsecase) RestorePurchases(ctx context.Context, userID int64) (*EntitlementResponse, error) {

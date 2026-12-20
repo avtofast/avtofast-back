@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
-	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -21,22 +21,31 @@ import (
 type AuthHandler struct {
 	userRepo  domain.UserRepository
 	jwtSecret string
+	// botToken verifies Mini App initData. allowUnsigned lets a developer
+	// machine without a bot token sign in with unsigned initData; it is never
+	// true in production (config.Validate requires the token there).
+	botToken      string
+	allowUnsigned bool
 }
 
-func NewAuthHandler(userRepo domain.UserRepository, jwtSecret string) *AuthHandler {
+func NewAuthHandler(userRepo domain.UserRepository, jwtSecret, botToken string, allowUnsigned bool) *AuthHandler {
 	return &AuthHandler{
-		userRepo:  userRepo,
-		jwtSecret: jwtSecret,
+		userRepo:      userRepo,
+		jwtSecret:     jwtSecret,
+		botToken:      botToken,
+		allowUnsigned: allowUnsigned,
 	}
 }
 
+// initDataMaxAge: Telegram signs initData when the Mini App opens. Older data
+// is refused so a leaked copy cannot be replayed indefinitely.
+const initDataMaxAge = 24 * time.Hour
+
+// TelegramAuthRequest carries the Mini App's initData verbatim. The user is
+// taken only from the signed data — never from loose fields in the body,
+// which anyone could fill with someone else's Telegram id.
 type TelegramAuthRequest struct {
-	InitData    string `json:"initData"`
-	TelegramID  int64  `json:"telegramId,omitempty"`
-	Username    string `json:"username,omitempty"`
-	FirstName   string `json:"firstName,omitempty"`
-	LastName    string `json:"lastName,omitempty"`
-	PhotoURL    string `json:"photoUrl,omitempty"`
+	InitData string `json:"initData"`
 }
 
 type TelegramUserPayload struct {
@@ -66,43 +75,33 @@ func (h *AuthHandler) PostTelegramAuth(c *fiber.Ctx) error {
 		return response.BadRequest(c, "INVALID_BODY", "Invalid JSON request payload", nil)
 	}
 
-	var tgID int64
-	var firstName, lastName, username, photoURL string
+	if req.InitData == "" {
+		return response.BadRequest(c, "MISSING_TELEGRAM_DATA", "initData is required", nil)
+	}
+	vals, err := url.ParseQuery(req.InitData)
+	if err != nil {
+		return response.BadRequest(c, "INVALID_TELEGRAM_DATA", "initData is not a valid query string", nil)
+	}
 
-	// 1. If initData query string is provided, parse and validate it
-	if req.InitData != "" {
-		parsedVals, err := url.ParseQuery(req.InitData)
-		if err == nil {
-			userJSON := parsedVals.Get("user")
-			if userJSON != "" {
-				var tgUser TelegramUserPayload
-				if jsonErr := json.Unmarshal([]byte(userJSON), &tgUser); jsonErr == nil {
-					tgID = tgUser.ID
-					firstName = tgUser.FirstName
-					lastName = tgUser.LastName
-					username = tgUser.Username
-					photoURL = tgUser.PhotoURL
-				}
-			}
-
-			// Validate hash with bot token if TELEGRAM_BOT_TOKEN is set
-			botToken := os.Getenv("TELEGRAM_BOT_TOKEN")
-			if botToken != "" && parsedVals.Get("hash") != "" {
-				if !validateTelegramInitData(parsedVals, botToken) {
-					return response.Unauthorized(c, "Telegram initData hash validation failed")
-				}
-			}
+	switch {
+	case h.botToken != "":
+		if !validateTelegramInitData(vals, h.botToken) {
+			return response.Unauthorized(c, "Telegram initData signature is invalid")
 		}
+		authDate, convErr := strconv.ParseInt(vals.Get("auth_date"), 10, 64)
+		if convErr != nil || time.Since(time.Unix(authDate, 0)) > initDataMaxAge {
+			return response.Unauthorized(c, "Telegram initData has expired; reopen the app")
+		}
+	case !h.allowUnsigned:
+		return response.SendError(c, fiber.StatusServiceUnavailable, "TELEGRAM_AUTH_UNAVAILABLE", "Telegram sign-in is not configured", nil)
 	}
 
-	// 2. Direct fallback fields if sent in body
-	if tgID == 0 && req.TelegramID != 0 {
-		tgID = req.TelegramID
-		firstName = req.FirstName
-		lastName = req.LastName
-		username = req.Username
-		photoURL = req.PhotoURL
+	var tgUser TelegramUserPayload
+	if jsonErr := json.Unmarshal([]byte(vals.Get("user")), &tgUser); jsonErr != nil {
+		return response.BadRequest(c, "MISSING_TELEGRAM_DATA", "Could not parse valid Telegram user data", nil)
 	}
+	tgID := tgUser.ID
+	firstName, lastName, username, photoURL := tgUser.FirstName, tgUser.LastName, tgUser.Username, tgUser.PhotoURL
 
 	if tgID == 0 {
 		return response.BadRequest(c, "MISSING_TELEGRAM_DATA", "Could not parse valid Telegram user data", nil)

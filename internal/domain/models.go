@@ -12,6 +12,7 @@ const (
 	LocaleUzCyrl = "uz-Cyrl-UZ"
 	LocaleRu     = "ru"
 	LocaleEn     = "en"
+	LocaleKaa    = "kaa" // Karakalpak
 
 	// Coarse categories the scraper guesses from keywords when it imports a
 	// question. They are only a starting point: cmd/classify-topics files
@@ -44,6 +45,10 @@ const (
 	PracticeModeCategory      = "category"
 	PracticeModeMistakeReview = "mistake_review"
 	PracticeModeDailyGoal     = "daily_goal"
+	// PracticeModeDiagnostic is the placement test taken on joining.
+	PracticeModeDiagnostic = "diagnostic"
+	// PracticeModeLesson is "Bugungi dars": due reviews, weakest topics, a mix.
+	PracticeModeLesson = "lesson"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the
@@ -201,12 +206,17 @@ func PublicMediaPath(path string) string {
 	return MediaMountPath + strings.TrimPrefix(path, "/")
 }
 
-func (q *Question) ToClientPayload(locale string) ClientQuestionPayload {
-	tr, ok := q.Translations[locale]
-	if !ok {
-		// fallback to uz-Latn-UZ
-		tr = q.Translations[LocaleUzLatn]
+// Translation is the question in the learner's language, or in Uzbek
+// (Latin) — the official text — where no translation exists yet.
+func (q *Question) Translation(locale string) QuestionTranslationData {
+	if tr, ok := q.Translations[locale]; ok && tr.Prompt != "" {
+		return tr
 	}
+	return q.Translations[LocaleUzLatn]
+}
+
+func (q *Question) ToClientPayload(locale string) ClientQuestionPayload {
+	tr := q.Translation(locale)
 
 	image := q.Image
 	if image != nil {
@@ -233,6 +243,20 @@ func (q *Question) ToClientPayload(locale string) ClientQuestionPayload {
 		CorrectChoiceID: q.CorrectChoiceID,
 		Explanation:    tr.Explanation,
 	}
+}
+
+// LearnerZone is the learners' local time. Days — streaks, the daily goal,
+// "today" — turn over at midnight in Tashkent, not in UTC (05:00 local).
+// Uzbekistan keeps UTC+5 all year, so a fixed zone needs no tz database.
+var LearnerZone = time.FixedZone("Asia/Tashkent", 5*60*60)
+
+// ToExamPayload is the question as a timed exam shows it: no correct choice,
+// no explanation. Both arrive with the review once the exam is handed in.
+func (q *Question) ToExamPayload(locale string) ClientQuestionPayload {
+	p := q.ToClientPayload(locale)
+	p.CorrectChoiceID = ""
+	p.Explanation = ""
+	return p
 }
 
 type QuestionPack struct {

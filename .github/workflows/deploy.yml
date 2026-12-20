@@ -1,141 +1,141 @@
-name: Auto Deploy to Production (api.avtotest.uz)
+name: Deploy (api.avtofast.uz + bot)
 
+# Every push to main: test, build the image (API, bot, migrations), push it
+# to GHCR, prepare the server (deploy/server-setup.sh), migrate, restart the
+# API and the bot, and check the API is healthy.
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
+    branches: [main]
+  workflow_dispatch:
 
-# Prevent overlapping deployments to maintain database and container consistency
 concurrency:
-  group: production_deployment
+  group: production-backend
   cancel-in-progress: false
 
+env:
+  IMAGE: ghcr.io/avtofast/avtofast-back
+
 jobs:
-  ci-check:
-    name: Run Quality Checks
+  test:
+    name: Test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
         with:
-          go-version: '1.26.x'
+          go-version-file: go.mod
           cache: true
+      - name: Vet
+        run: go vet ./...
+      - name: Test (race detector)
+        run: go test -race ./...
 
-      - name: Test under Race Detector
-        run: go test -v -race ./...
-
-  build-and-push:
-    name: Build & Push Container Image
-    needs: ci-check
+  build:
+    name: Build & push image
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Extract Docker Metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=sha-
-            type=semver,pattern={{version}}
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build and Push Docker Image
-        uses: docker/build-push-action@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfile
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   deploy:
-    name: Deploy to Production Server
-    needs: build-and-push
+    name: Deploy to server
+    needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Sync docker-compose.prod.yml to Server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          source: "docker-compose.prod.yml"
-          target: "/opt/avtofast"
+      - name: SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${SSH_PORT:-22}" -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<EOF
+          Host server
+            HostName $SERVER_HOST
+            User ${{ secrets.SERVER_USER }}
+            Port ${SSH_PORT:-22}
+            IdentityFile ~/.ssh/deploy_key
+            ServerAliveInterval 30
+          EOF
 
-      - name: Execute Remote Deployment via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script_stop: true
-          command_timeout: 10m
-          script: |
-            set -e
-            APP_DIR="/opt/avtofast"
-            mkdir -p $APP_DIR
-            mkdir -p $APP_DIR/uploads/questions $APP_DIR/uploads/videos $APP_DIR/uploads/audios
-            chmod -R 777 $APP_DIR/uploads
+      - name: Copy deploy files
+        run: |
+          ssh server 'sudo -n true 2>/dev/null && S=sudo || S=; $S mkdir -p /opt/avtofast/deploy && $S chown "$(id -un)" /opt/avtofast /opt/avtofast/deploy'
+          scp docker-compose.prod.yml server:/opt/avtofast/docker-compose.prod.yml
+          scp deploy/nginx.conf deploy/server-setup.sh server:/opt/avtofast/deploy/
+          scp .env.example server:/opt/avtofast/deploy/env.example
 
-            echo "==> 1. Log in to GitHub Container Registry"
-            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      # The bot token lives only in /opt/avtofast/.env on the server.
+      - name: Prepare server (swap, .env, nginx, certificate)
+        env:
+          LE_EMAIL: ${{ secrets.LE_EMAIL }}
+        run: ssh server "LE_EMAIL='$LE_EMAIL' bash /opt/avtofast/deploy/server-setup.sh </dev/null"
 
-            echo "==> 2. Pull latest container image"
-            IMAGE="ghcr.io/${{ github.repository }}:latest"
-            docker pull $IMAGE
-            export APP_IMAGE="$IMAGE"
+      - name: Pull, migrate, restart
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' "$GHCR_TOKEN" | ssh server "IMAGE=$IMAGE:sha-${{ github.sha }} ACTOR=${{ github.actor }} bash -s" <<'EOF'
+          set -euo pipefail
+          docker info >/dev/null 2>&1 && D=docker || D="sudo docker"
+          read -r TOKEN
+          echo "$TOKEN" | $D login ghcr.io -u "$ACTOR" --password-stdin >/dev/null
+          cd /opt/avtofast
+          export APP_IMAGE=$IMAGE
+          C="$D compose -f docker-compose.prod.yml"
 
-            cd $APP_DIR
+          echo "==> Pull $IMAGE"
+          $D pull -q "$IMAGE"
 
-            echo "==> 3. Ensure database and cache services are running"
-            docker compose -f docker-compose.prod.yml up -d postgres redis
+          echo "==> Database and cache"
+          $C up -d postgres redis
 
-            echo "==> 4. Run Database Migrations"
-            docker compose -f docker-compose.prod.yml run --rm --entrypoint /app/bin/migrate api -dir=up
+          echo "==> Migrations"
+          $C run --rm --no-deps api /app/bin/migrate -dir=up
 
-            echo "==> 5. Rolling restart of API container (Zero Downtime)"
-            docker compose -f docker-compose.prod.yml up -d --no-deps api
+          echo "==> API and bot"
+          $C up -d --no-deps api bot
 
-            echo "==> 6. Verifying Health Endpoint"
+          echo "==> Health check"
+          for i in $(seq 1 20); do
+            if curl -fsS -m 3 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "API is healthy"
+              $D logout ghcr.io >/dev/null || true
+              $D image prune -f >/dev/null
+              exit 0
+            fi
             sleep 3
-            HEALTH_URL="http://127.0.0.1:8080/healthz"
-            for i in {1..15}; do
-              STATUS=$(curl -s -m 3 -o /dev/null -w "%{http_code}" $HEALTH_URL 2>/dev/null || docker exec avtofast_api curl -s -m 3 -o /dev/null -w "%{http_code}" http://localhost:8080/healthz 2>/dev/null || true)
-              if [ "$STATUS" = "200" ]; then
-                echo "==> API is healthy (HTTP 200 OK)"
-                exit 0
-              fi
-              echo "Waiting for health check... ($i/15)"
-              sleep 2
-            done
+          done
+          echo "API did not become healthy:" >&2
+          $D logs --tail 80 avtofast_api >&2
+          exit 1
+          EOF
 
-            echo "==> Health check failed! Check container logs:"
-            docker logs --tail 50 avtofast_api
-            exit 1
+      - name: Public check
+        run: curl -fsS -m 10 https://api.avtofast.uz/healthz

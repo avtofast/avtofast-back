@@ -1,4 +1,4 @@
-.PHONY: build test test-race benchmark run migrate-up migrate-down seed
+.PHONY: bot build test test-race benchmark run migrate-up migrate-down seed
 
 build:
 	@mkdir -p bin
@@ -6,6 +6,7 @@ build:
 	go build -o bin/migrate ./cmd/migrate
 	go build -o bin/seed ./cmd/seed
 	go build -o bin/scraper ./cmd/scraper
+	go build -o bin/bot ./cmd/bot
 
 test:
 	go test -v ./...
@@ -30,3 +31,7 @@ seed:
 
 scrape:
 	go run ./cmd/scraper/main.go
+
+# Telegram bot (long polling; needs TELEGRAM_BOT_TOKEN and Postgres)
+bot:
+	go run ./cmd/bot

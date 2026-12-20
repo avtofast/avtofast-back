@@ -20,6 +20,19 @@ type PracticeUsecase struct {
 	ticketRepo domain.TicketRepository
 	// signRepo serves sign practice; nil without Postgres.
 	signRepo domain.RoadSignRepository
+	planner  QuestionPlanner
+}
+
+// QuestionPlanner chooses the questions for the sessions the learning engine
+// composes: the placement test and the daily lesson.
+type QuestionPlanner interface {
+	DiagnosticQuestions(ctx context.Context, userID int64, packID string) ([]*domain.Question, error)
+	LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
+}
+
+// SetPlanner enables diagnostic and lesson sessions.
+func (u *PracticeUsecase) SetPlanner(p QuestionPlanner) {
+	u.planner = p
 }
 
 // SetRoadSignRepository enables practising the questions behind one sign.
@@ -85,6 +98,23 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 	pack, err := u.contentRepo.GetPackByID(ctx, req.PackID)
 	if err != nil || pack == nil {
 		return nil, errors.New("question pack not found")
+	}
+
+	if req.Mode == domain.PracticeModeDiagnostic || req.Mode == domain.PracticeModeLesson {
+		if u.planner == nil {
+			return nil, errors.New("the learning engine is not available")
+		}
+		var qs []*domain.Question
+		if req.Mode == domain.PracticeModeDiagnostic {
+			qs, err = u.planner.DiagnosticQuestions(ctx, userID, req.PackID)
+		} else {
+			qs, err = u.planner.LessonQuestions(ctx, userID, req.PackID, req.QuestionCount)
+		}
+		if err != nil {
+			return nil, err
+		}
+		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
+		return u.persistSession(ctx, userID, req, pack, qs, nil)
 	}
 
 	if number := req.TicketNumber; number != nil {
@@ -206,9 +236,15 @@ func (u *PracticeUsecase) persistSession(
 		return nil, err
 	}
 
+	// A placement test is a test: the answer comes from the server after
+	// the choice, never with the question.
 	clientQuestions := make([]domain.ClientQuestionPayload, 0, len(questions))
 	for _, q := range questions {
-		clientQuestions = append(clientQuestions, q.ToClientPayload(req.Locale))
+		if req.Mode == domain.PracticeModeDiagnostic {
+			clientQuestions = append(clientQuestions, q.ToExamPayload(req.Locale))
+		} else {
+			clientQuestions = append(clientQuestions, q.ToClientPayload(req.Locale))
+		}
 	}
 
 	return &PracticeSessionResponse{
@@ -223,7 +259,9 @@ func (u *PracticeUsecase) persistSession(
 
 func (u *PracticeUsecase) SubmitAnswer(ctx context.Context, userID int64, sessionPublicID string, sub domain.PracticeAnswerSubmission) (*domain.PracticeAnswerResult, error) {
 	session, err := u.practiceRepo.GetSessionByPublicID(ctx, sessionPublicID)
-	if err != nil || session == nil {
+	// Another learner's session is reported as missing, not as forbidden,
+	// so session ids cannot be probed.
+	if err != nil || session == nil || session.UserID != userID {
 		return nil, errors.New("session not found")
 	}
 
@@ -259,7 +297,7 @@ func (u *PracticeUsecase) SubmitAnswer(ctx context.Context, userID int64, sessio
 		explanationAccess = "full"
 	}
 
-	tr := targetQ.Translations[session.Locale]
+	tr := targetQ.Translation(session.Locale)
 	xp := xpPerIncorrectAnswer
 	if isCorrect {
 		xp = xpPerCorrectAnswer
@@ -301,7 +339,9 @@ const (
 
 func (u *PracticeUsecase) CompleteSession(ctx context.Context, userID int64, sessionPublicID string) (*CompletePracticeSessionResult, error) {
 	session, err := u.practiceRepo.GetSessionByPublicID(ctx, sessionPublicID)
-	if err != nil || session == nil {
+	// Another learner's session is reported as missing, not as forbidden,
+	// so session ids cannot be probed.
+	if err != nil || session == nil || session.UserID != userID {
 		return nil, errors.New("session not found")
 	}
 
@@ -364,7 +404,10 @@ func nextStreak(current int, lastActivity *string, now time.Time) int {
 	if err != nil {
 		return 1
 	}
-	today := now.UTC().Truncate(24 * time.Hour)
+	// Both days are calendar dates in the learner's zone; lastActivity is
+	// written by Postgres as CURRENT_DATE, which the pool also runs in it.
+	local := now.In(domain.LearnerZone)
+	today := time.Date(local.Year(), local.Month(), local.Day(), 0, 0, 0, 0, time.UTC)
 	switch days := int(today.Sub(last.UTC()).Hours() / 24); {
 	case days <= 0:
 		if current < 1 {

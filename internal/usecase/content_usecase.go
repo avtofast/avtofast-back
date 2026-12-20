@@ -53,7 +53,7 @@ func (u *ContentUsecase) GetBootstrap(ctx context.Context) (*BootstrapResponse, 
 	res := &BootstrapResponse{
 		MinimumSupportedAppVersion: "1.0.0",
 		DefaultLocale:              domain.LocaleUzLatn,
-		SupportedLocales:           []string{domain.LocaleUzLatn, domain.LocaleUzCyrl, domain.LocaleRu, domain.LocaleEn},
+		SupportedLocales:           []string{domain.LocaleUzLatn, domain.LocaleUzCyrl, domain.LocaleRu, domain.LocaleKaa},
 		ExamRules: ExamRulesConfig{
 			QuestionCount:    u.cfg.Rules.ExamQuestionCount,
 			DurationSeconds:  u.cfg.Rules.ExamDurationSec,
@@ -157,9 +157,11 @@ func (u *ContentUsecase) GetQuestions(ctx context.Context, packID, locale, categ
 		return nil, "", err
 	}
 
+	// A browsable listing of the bank: never with its answers, or the whole
+	// bank — mock exams included — could be read off in one pass.
 	var payloads []domain.ClientQuestionPayload
 	for _, q := range questions {
-		payloads = append(payloads, q.ToClientPayload(locale))
+		payloads = append(payloads, q.ToExamPayload(locale))
 	}
 
 	return payloads, nextCursor, nil

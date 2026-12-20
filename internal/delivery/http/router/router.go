@@ -32,6 +32,13 @@ type Handlers struct {
 	Admin     *handler.AdminHandler
 	Auth      *handler.AuthHandler
 	Tutor     *handler.TutorHandler
+	Learning  *handler.LearningHandler
+	// WebLogin signs browser users in through the Telegram bot.
+	WebLogin *handler.WebLoginHandler
+	// Translations serves the admin panel's translation review.
+	Translations *handler.TranslationHandler
+	// AdminPanel serves docs/ADMIN_API.md for the admin SPA.
+	AdminPanel *handler.AdminPanelHandler
 }
 
 type RouterConfig struct {
@@ -84,13 +91,6 @@ func SetupRoutes(cfg RouterConfig) {
 	// V1 API Group
 	v1 := app.Group("/v1")
 
-	// Authentication (Telegram WebApp & Guest)
-	if h.Auth != nil {
-		auth := v1.Group("/auth")
-		auth.Post("/telegram", h.Auth.PostTelegramAuth)
-		auth.Post("/guest", h.Auth.PostGuestAuth)
-	}
-
 	// P0 Bootstrap (optional auth)
 	v1.Get("/bootstrap", middleware.OptionalAuthenticate(cfg.AuthUsecase), h.Bootstrap.GetBootstrap)
 
@@ -103,8 +103,23 @@ func SetupRoutes(cfg RouterConfig) {
 	// door to every other one, so they get a tighter limit of their own.
 	auth := v1.Group("/auth", middleware.RateLimit(cfg.RateStore, 30, time.Minute))
 	auth.Post("/session", h.Session.PostSession)
-	auth.Post("/guest", h.Session.PostGuestSession)
 	auth.Post("/refresh", h.Session.PostRefresh)
+	// Telegram Mini App and browser guests. /auth/guest was registered twice;
+	// the Mini App's handler (a 30-day token) is the one that always served
+	// it, and it now sits behind the same limit as the rest.
+	if h.Auth != nil {
+		auth.Post("/telegram", h.Auth.PostTelegramAuth)
+		auth.Post("/guest", h.Auth.PostGuestAuth)
+	} else {
+		auth.Post("/guest", h.Session.PostGuestSession)
+	}
+
+	// Browser sign-in through Telegram. Outside /auth: polling every two
+	// seconds needs its own, looser limit.
+	if h.WebLogin != nil {
+		v1.Post("/web-login", middleware.RateLimit(cfg.RateStore, 10, time.Minute), h.WebLogin.Create)
+		v1.Post("/web-login/poll", middleware.RateLimit(cfg.RateStore, 60, time.Minute), h.WebLogin.Poll)
+	}
 
 	// User profile & onboarding
 	me := v1.Group("/me", userAuth)
@@ -135,6 +150,12 @@ func SetupRoutes(cfg RouterConfig) {
 	v1.Get("/road-signs", userAuth, h.RoadSign.GetRoadSigns)
 
 	// Practice Sessions
+	// Learning engine: what the learner knows, and the placement test.
+	if h.Learning != nil {
+		me.Get("/learning", h.Learning.GetProfile)
+		v1.Post("/diagnostics/:sessionId/complete", userAuth, idemp, h.Learning.CompleteDiagnostic)
+	}
+
 	practice := v1.Group("/practice-sessions", userAuth)
 	practice.Post("", idemp, h.Practice.CreateSession)
 	practice.Post("/:sessionId/answers", idemp, h.Practice.SubmitAnswer)
@@ -192,19 +213,62 @@ func SetupRoutes(cfg RouterConfig) {
 		ai.Post("/tutor", middleware.RateLimit(cfg.RateStore, 20, time.Minute), h.Tutor.PostTutor)
 	}
 
+	// Admin panel sign-in. Registered before the /admin group below: that
+	// group's auth middleware covers its whole prefix, and these two must be
+	// reachable without a token.
+	if h.AdminPanel != nil {
+		v1.Get("/plans", h.AdminPanel.PublicPlans)
+		v1.Post("/admin/auth/request", middleware.RateLimit(cfg.RateStore, 5, 10*time.Minute), h.AdminPanel.RequestCode)
+		v1.Post("/admin/auth/verify", middleware.RateLimit(cfg.RateStore, 10, 10*time.Minute), h.AdminPanel.VerifyCode)
+	}
+
 	// Admin API (Separate audience / roles)
 	adminGroup := v1.Group("/admin", userAuth)
 
 	// Content Admin endpoints
-	adminContent := adminGroup.Group("", middleware.RequireRole(domain.RoleContentAdmin, domain.RoleContentPublisher))
-	adminContent.Post("/content/packs", h.Admin.PostPackDraft)
-	adminContent.Post("/content/packs/:packId/questions", h.Admin.PostDraftQuestion)
-	adminContent.Patch("/questions/:questionId", h.Admin.PatchQuestion)
-	adminContent.Post("/questions/:questionId/validate", h.Admin.ValidateQuestion)
+	// Roles are checked per route: a group with middleware applies it to
+	// the whole /admin prefix, which locked the admin panel's routes behind
+	// the content roles.
+	contentRole := middleware.RequireRole(domain.RoleContentAdmin, domain.RoleContentPublisher)
+	adminGroup.Post("/content/packs", contentRole, h.Admin.PostPackDraft)
+	adminGroup.Post("/content/packs/:packId/questions", contentRole, h.Admin.PostDraftQuestion)
+	// PATCH /questions/:id is the admin panel's (below); the old stub here
+	// answered 200 without saving anything.
+	adminGroup.Post("/questions/:questionId/validate", contentRole, h.Admin.ValidateQuestion)
 
 	// Content Publisher endpoints
-	adminPublish := adminGroup.Group("", middleware.RequireRole(domain.RoleContentPublisher))
-	adminPublish.Post("/content/packs/:packId/publish", h.Admin.PublishPack)
-	adminPublish.Post("/content/packs/:packId/rollback", h.Admin.RollbackPack)
-	adminPublish.Get("/audit-log", h.Admin.GetAuditLog)
+	publisherRole := middleware.RequireRole(domain.RoleContentPublisher)
+	adminGroup.Post("/content/packs/:packId/publish", publisherRole, h.Admin.PublishPack)
+	adminGroup.Post("/content/packs/:packId/rollback", publisherRole, h.Admin.RollbackPack)
+	adminGroup.Get("/audit-log", publisherRole, h.Admin.GetAuditLog)
+
+	// Admin panel (docs/ADMIN_API.md). The /admin group above already
+	// authenticates; each route also requires the admin role.
+	if p := h.AdminPanel; p != nil {
+		admin := middleware.RequireRole(domain.RoleAdmin)
+		v1.Get("/admin/me", admin, p.Me)
+		v1.Get("/admin/stats", admin, p.Stats)
+		v1.Get("/admin/users", admin, p.Users)
+		v1.Get("/admin/users/:id", admin, p.User)
+		v1.Post("/admin/users/:id/subscription", admin, p.GrantSubscription)
+		v1.Get("/admin/results", admin, p.Results)
+		v1.Get("/admin/topics", admin, p.Topics)
+		v1.Get("/admin/questions", admin, p.Questions)
+		v1.Post("/admin/questions", admin, p.CreateQuestion)
+		v1.Get("/admin/questions/:id", admin, p.Question)
+		v1.Patch("/admin/questions/:id", admin, p.UpdateQuestion)
+		v1.Delete("/admin/questions/:id", admin, p.ArchiveQuestion)
+		v1.Post("/admin/questions/:id/restore", admin, p.RestoreQuestion)
+		v1.Post("/admin/media", admin, p.UploadMedia)
+		v1.Get("/admin/plans", admin, p.Plans)
+		v1.Post("/admin/plans", admin, p.CreatePlan)
+		v1.Patch("/admin/plans/:id", admin, p.UpdatePlan)
+		v1.Delete("/admin/plans/:id", admin, p.DeactivatePlan)
+	}
+	if t := h.Translations; t != nil {
+		admin := middleware.RequireRole(domain.RoleAdmin)
+		v1.Get("/admin/translations", admin, t.List)
+		v1.Get("/admin/translations/:id", admin, t.Get)
+		v1.Put("/admin/translations/:id", admin, t.Put)
+	}
 }

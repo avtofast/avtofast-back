@@ -17,7 +17,7 @@ func ValidateClientHeaders() fiber.Handler {
 		locale := c.Get("Accept-Language")
 		if locale != "" {
 			switch locale {
-			case "uz-Latn-UZ", "uz-Cyrl-UZ", "ru", "en":
+			case "uz-Latn-UZ", "uz-Cyrl-UZ", "ru", "kaa", "en":
 				c.Locals("locale", locale)
 			default:
 				c.Locals("locale", "uz-Latn-UZ")

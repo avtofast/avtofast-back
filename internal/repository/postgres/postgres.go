@@ -29,6 +29,10 @@ func NewPool(ctx context.Context, cfg *config.Config) (*DB, error) {
 		return nil, fmt.Errorf("unable to parse pgx config: %w", err)
 	}
 
+	// CURRENT_DATE and timestamptz::date (streaks, the daily goal) count days
+	// in the learners' zone; domain.LearnerZone is the Go side of the same.
+	poolConfig.ConnConfig.RuntimeParams["timezone"] = "Asia/Tashkent"
+
 	// Performance tuning for 50k RPC target
 	poolConfig.MaxConns = cfg.Postgres.MaxConns
 	poolConfig.MinConns = cfg.Postgres.MinConns

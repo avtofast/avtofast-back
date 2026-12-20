@@ -264,7 +264,7 @@ func TestE2E_P0_CompleteFlow(t *testing.T) {
 			"acquisitionSource": "instagram",
 			"knowledgeLevel":    "beginner",
 			"locale":            "uz-Latn-UZ",
-			"targetExamDate":    "2026-10-24",
+			"targetExamDate":    time.Now().AddDate(0, 2, 0).Format("2006-01-02"),
 			"dailyQuestionGoal": 15,
 		}, s.UserToken)
 		assert.Equal(t, fiber.StatusOK, respOk.StatusCode)
@@ -425,12 +425,13 @@ func TestE2E_P0_CompleteFlow(t *testing.T) {
 			"transactionId": "tx_apple_12345",
 			"receiptData":   "base64-apple-receipt",
 		}, s.UserToken)
-		assert.Equal(t, fiber.StatusOK, respVerify.StatusCode)
+		// A client-supplied receipt must never grant premium on its own.
+		assert.Equal(t, fiber.StatusNotImplemented, respVerify.StatusCode)
 
-		var verifyBody map[string]any
-		_ = json.NewDecoder(respVerify.Body).Decode(&verifyBody)
-		assert.Equal(t, "premium", verifyBody["tier"])
-		assert.Equal(t, "active", verifyBody["status"])
+		respAfter := s.doRequest("GET", "/v1/entitlements", nil, s.UserToken)
+		var entBody map[string]any
+		_ = json.NewDecoder(respAfter.Body).Decode(&entBody)
+		assert.NotEqual(t, "premium", entBody["tier"])
 
 		// Restore
 		respRestore := s.doRequest("POST", "/v1/billing/restore", nil, s.UserToken)

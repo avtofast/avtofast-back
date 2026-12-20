@@ -3,8 +3,10 @@ package config
 import (
 	"crypto/ed25519"
 	"encoding/base64"
+	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
@@ -77,6 +79,18 @@ type Config struct {
 		TutorModel      string `yaml:"tutor_model"`
 	} `yaml:"ai"`
 
+	Telegram struct {
+		// BotToken is read from TELEGRAM_BOT_TOKEN. It signs Mini App
+		// initData; without it Telegram sign-in is refused outside development.
+		BotToken string `yaml:"-"`
+		// WebAppURL is the Mini App's https:// address the bot's buttons
+		// open (WEBAPP_URL).
+		WebAppURL string `yaml:"webapp_url"`
+		// BotUsername builds the t.me links browser sign-in hands out
+		// (TELEGRAM_BOT_USERNAME, without the @).
+		BotUsername string `yaml:"bot_username"`
+	} `yaml:"telegram"`
+
 	Rules struct {
 		ExamQuestionCount int `yaml:"exam_question_count"`
 		ExamDurationSec   int `yaml:"exam_duration_sec"`
@@ -115,7 +129,7 @@ func Load(path string) (*Config, error) {
 	cfg.Redis.Addr = "localhost:6379"
 	cfg.Redis.PoolSize = 100
 
-	cfg.JWT.SecretKey = "avtofast-super-secure-dev-secret-key-32b"
+	cfg.JWT.SecretKey = devJWTSecret
 	cfg.JWT.Issuer = "https://api.avtofast.uz/auth"
 	cfg.JWT.Audience = "avtofast-api"
 	cfg.JWT.AccessTTL = 24 * time.Hour
@@ -123,9 +137,10 @@ func Load(path string) (*Config, error) {
 	cfg.Firebase.ProjectID = "avtofast-8fba6"
 
 	cfg.AI.TutorModel = "claude-opus-5-5"
+	cfg.Telegram.BotUsername = "avtofast_bot"
 
 	cfg.Rules.ExamQuestionCount = 20
-	cfg.Rules.ExamDurationSec = 1200
+	cfg.Rules.ExamDurationSec = 1500 // the official theory exam: 20 questions in 25 minutes
 	cfg.Rules.ExamPassCount = 18
 
 	// Load from yaml config if provided
@@ -264,6 +279,17 @@ func Load(path string) (*Config, error) {
 		cfg.AI.TutorModel = m
 	}
 
+	// Telegram
+	if t := os.Getenv("TELEGRAM_BOT_TOKEN"); t != "" {
+		cfg.Telegram.BotToken = t
+	}
+	if u := os.Getenv("TELEGRAM_BOT_USERNAME"); u != "" {
+		cfg.Telegram.BotUsername = strings.TrimPrefix(u, "@")
+	}
+	if u := os.Getenv("WEBAPP_URL"); u != "" {
+		cfg.Telegram.WebAppURL = u
+	}
+
 	// Exam rules
 	if qCount := os.Getenv("EXAM_QUESTION_COUNT"); qCount != "" {
 		if val, err := strconv.Atoi(qCount); err == nil {
@@ -300,4 +326,38 @@ func Load(path string) (*Config, error) {
 	}
 
 	return cfg, nil
+}
+
+// devJWTSecret signs tokens on a developer machine only. It is public (it is
+// in this file), so a production server refuses to start with it.
+const devJWTSecret = "avtofast-super-secure-dev-secret-key-32b"
+
+// exampleJWTSecret was the value .env.example once shipped; copies of it are
+// just as public.
+const exampleJWTSecret = "avtofast-super-secure-production-secret-key-32b"
+
+// IsDevelopment: local machines and tests. Everything else is treated as
+// production and must be configured with real secrets.
+func (c *Config) IsDevelopment() bool {
+	switch c.App.Environment {
+	case "", "development", "dev", "local", "test":
+		return true
+	}
+	return false
+}
+
+// Validate refuses settings that would leave a deployed server open: a
+// publicly known JWT secret lets anyone mint an admin token, and a missing
+// bot token leaves Telegram sign-in unverifiable.
+func (c *Config) Validate() error {
+	if c.IsDevelopment() {
+		return nil
+	}
+	if c.JWT.SecretKey == devJWTSecret || c.JWT.SecretKey == exampleJWTSecret || len(c.JWT.SecretKey) < 32 {
+		return fmt.Errorf("JWT_SECRET must be set to a private value of at least 32 characters in %q", c.App.Environment)
+	}
+	if c.Telegram.BotToken == "" {
+		return fmt.Errorf("TELEGRAM_BOT_TOKEN must be set in %q", c.App.Environment)
+	}
+	return nil
 }

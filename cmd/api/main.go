@@ -21,6 +21,7 @@ import (
 	"github.com/avtofast/avtofast-back/pkg/firebase"
 	"github.com/avtofast/avtofast-back/pkg/jwt"
 	"github.com/avtofast/avtofast-back/pkg/logger"
+	"github.com/avtofast/avtofast-back/pkg/telegram"
 	"github.com/goccy/go-json"
 	"github.com/gofiber/fiber/v2"
 	goredis "github.com/redis/go-redis/v9"
@@ -33,6 +34,10 @@ func main() {
 	cfg, err := config.Load("config/config.yaml")
 	if err != nil {
 		log.Error("Failed to load configuration, using defaults", err)
+	}
+	if err := cfg.Validate(); err != nil {
+		log.Error("Refusing to start with an insecure configuration", err)
+		os.Exit(1)
 	}
 
 	// 1. Database Connection (Postgres with automatic dev/fallback handling)
@@ -57,6 +62,12 @@ func main() {
 	var ticketRepo domain.TicketRepository
 	// Road sign reference; Postgres only, filled by cmd/import-signs.
 	var roadSignRepo domain.RoadSignRepository
+	// Learning engine evidence and placement tests; Postgres only.
+	var learningRepo domain.LearningRepository
+	// Admin panel; Postgres only.
+	var adminRepo domain.AdminRepository
+	// Browser sign-in links; Postgres only (the bot confirms them).
+	var webLoginRepo domain.WebLoginRepository
 
 	db, err := postgres.NewPool(ctx, cfg)
 	if err == nil {
@@ -78,6 +89,9 @@ func main() {
 			legalRepo = postgres.NewLegalRepository(db)
 			ticketRepo = postgres.NewTicketRepository(db, contentRepo.(*postgres.ContentRepository))
 			roadSignRepo = postgres.NewRoadSignRepository(db, contentRepo.(*postgres.ContentRepository))
+			learningRepo = postgres.NewLearningRepository(db)
+			adminRepo = postgres.NewAdminRepository(db)
+			webLoginRepo = postgres.NewWebLoginRepository(db)
 			syncRepo = postgres.NewSyncRepository(
 				db,
 				userRepo.(*postgres.UserRepository),
@@ -182,6 +196,25 @@ func main() {
 	practiceUsecase := usecase.NewPracticeUsecase(practiceRepo, contentRepo, mistakeRepo, dashRepo, entRepo)
 	practiceUsecase.SetTicketRepository(ticketRepo)
 	practiceUsecase.SetRoadSignRepository(roadSignRepo)
+	learningUsecase := usecase.NewLearningUsecase(learningRepo, contentRepo, mistakeRepo, practiceRepo, cfg)
+	practiceUsecase.SetPlanner(learningUsecase)
+	// The admin panel sends sign-in codes through the bot.
+	var translations *handler.TranslationHandler
+	if db != nil && adminRepo != nil {
+		translations = handler.NewTranslationHandler(postgres.NewTranslationRepository(db), "uz-theory-2026-09")
+	}
+	var webLogin *handler.WebLoginHandler
+	if webLoginRepo != nil {
+		webLogin = handler.NewWebLoginHandler(webLoginRepo, userRepo, cfg.JWT.SecretKey, cfg.Telegram.BotUsername)
+	}
+	var adminPanel *handler.AdminPanelHandler
+	if adminRepo != nil {
+		var tg *telegram.Client
+		if cfg.Telegram.BotToken != "" {
+			tg = telegram.NewClient(cfg.Telegram.BotToken)
+		}
+		adminPanel = handler.NewAdminPanelHandler(usecase.NewAdminPanelUsecase(adminRepo, userRepo, dashRepo, learningUsecase, tg, cfg))
+	}
 	topicUsecase := usecase.NewTopicUsecase(contentRepo, practiceRepo, dashRepo)
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
@@ -203,35 +236,47 @@ func main() {
 
 	// 5. HTTP Handlers
 	handlers := &router.Handlers{
-		Session:   handler.NewSessionHandler(sessionUsecase),
-		Bootstrap: handler.NewBootstrapHandler(contentUsecase),
-		Profile:   handler.NewProfileHandler(profileUsecase),
-		Content:   handler.NewContentHandler(contentUsecase),
-		Practice:  handler.NewPracticeHandler(practiceUsecase),
-		Topic:     handler.NewTopicHandler(topicUsecase),
-		Ticket:    handler.NewTicketHandler(ticketRepo),
-		RoadSign:  handler.NewRoadSignHandler(roadSignRepo),
-		MockExam:  handler.NewMockExamHandler(mockExamUsecase),
-		Review:    handler.NewReviewHandler(dashUsecase),
-		Dashboard: handler.NewDashboardHandler(dashUsecase),
-		Sync:      handler.NewSyncHandler(syncUsecase),
-		Billing:   handler.NewBillingHandler(billingUsecase),
-		Social:    handler.NewSocialHandler(cfg),
-		Admin:     handler.NewAdminHandler(adminUsecase),
-		Auth:      handler.NewAuthHandler(userRepo, cfg.JWT.SecretKey),
-		Tutor:     handler.NewTutorHandler(cfg, tutorUsecase, log),
+		Session:      handler.NewSessionHandler(sessionUsecase),
+		Bootstrap:    handler.NewBootstrapHandler(contentUsecase),
+		Profile:      handler.NewProfileHandler(profileUsecase),
+		Content:      handler.NewContentHandler(contentUsecase),
+		Practice:     handler.NewPracticeHandler(practiceUsecase),
+		Topic:        handler.NewTopicHandler(topicUsecase),
+		Ticket:       handler.NewTicketHandler(ticketRepo),
+		RoadSign:     handler.NewRoadSignHandler(roadSignRepo),
+		MockExam:     handler.NewMockExamHandler(mockExamUsecase),
+		Review:       handler.NewReviewHandler(dashUsecase),
+		Dashboard:    handler.NewDashboardHandler(dashUsecase),
+		Sync:         handler.NewSyncHandler(syncUsecase),
+		Billing:      handler.NewBillingHandler(billingUsecase),
+		Social:       handler.NewSocialHandler(cfg),
+		Admin:        handler.NewAdminHandler(adminUsecase),
+		Learning:     handler.NewLearningHandler(learningUsecase),
+		AdminPanel:   adminPanel,
+		WebLogin:     webLogin,
+		Translations: translations,
+		Auth:         handler.NewAuthHandler(userRepo, cfg.JWT.SecretKey, cfg.Telegram.BotToken, cfg.IsDevelopment()),
+		Tutor:        handler.NewTutorHandler(cfg, tutorUsecase, log),
 	}
 
 	// 6. Fiber Configuration tuned for 50k RPC
 	app := fiber.New(fiber.Config{
-		Prefork:               cfg.App.Prefork,
-		ServerHeader:          "AvtoFast-Core",
-		JSONEncoder:           json.Marshal,
-		JSONDecoder:           json.Unmarshal,
-		ReadBufferSize:        4096,
-		WriteBufferSize:       4096,
-		Concurrency:           256 * 1024,
-		DisableStartupMessage: false,
+		Prefork:      cfg.App.Prefork,
+		ServerHeader: "AvtoFast-Core",
+		// Question images from the admin panel are up to 5 MB.
+		BodyLimit: 6 << 20,
+		// Behind nginx every request comes from the proxy; without this the
+		// per-IP rate limits would put all users in one bucket. X-Real-IP is
+		// only believed when the request really comes from a local proxy.
+		ProxyHeader:             "X-Real-IP",
+		EnableTrustedProxyCheck: true,
+		TrustedProxies:          []string{"127.0.0.1", "::1", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"},
+		JSONEncoder:             json.Marshal,
+		JSONDecoder:             json.Unmarshal,
+		ReadBufferSize:          4096,
+		WriteBufferSize:         4096,
+		Concurrency:             256 * 1024,
+		DisableStartupMessage:   false,
 		ErrorHandler: func(c *fiber.Ctx, err error) error {
 			code := fiber.StatusInternalServerError
 			if e, ok := err.(*fiber.Error); ok {

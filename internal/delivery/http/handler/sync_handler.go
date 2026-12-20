@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"errors"
+
 	"github.com/avtofast/avtofast-back/internal/usecase"
 	"github.com/avtofast/avtofast-back/pkg/response"
 	"github.com/gofiber/fiber/v2"
@@ -66,6 +68,9 @@ func (h *BillingHandler) PostVerify(c *fiber.Ctx) error {
 	}
 
 	ent, err := h.billingUsecase.VerifyPurchase(c.Context(), userID, req)
+	if errors.Is(err, usecase.ErrPurchaseVerificationUnavailable) {
+		return response.SendError(c, fiber.StatusNotImplemented, "VERIFICATION_UNAVAILABLE", err.Error(), nil)
+	}
 	if err != nil {
 		return response.BadRequest(c, "VERIFICATION_FAILED", err.Error(), nil)
 	}

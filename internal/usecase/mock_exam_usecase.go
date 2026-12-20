@@ -105,7 +105,7 @@ func (u *MockExamUsecase) CreateExam(ctx context.Context, userID int64, req Crea
 
 	var clientQuestions []domain.ClientQuestionPayload
 	for _, q := range questions {
-		clientQuestions = append(clientQuestions, q.ToClientPayload(req.Locale))
+		clientQuestions = append(clientQuestions, q.ToExamPayload(req.Locale))
 	}
 
 	return &CreateMockExamResponse{
@@ -173,7 +173,7 @@ func (u *MockExamUsecase) SubmitExam(ctx context.Context, userID int64, examPubl
 	correctCount := 0
 
 	for _, q := range exam.Questions {
-		tr := q.Translations[exam.Locale]
+		tr := q.Translation(exam.Locale)
 		selectedChoice, answered := answers[q.ID]
 		isCorrect := answered && selectedChoice == q.CorrectChoiceID
 

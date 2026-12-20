@@ -41,10 +41,11 @@ func (u *AuthUsecase) Authenticate(ctx context.Context, tokenStr string) (*domai
 		return nil, err
 	}
 
-	// Override role if token specifies admin role
+	// A token minted with an elevated role (cmd/token) acts with it for its
+	// own lifetime only. It used to be written to the account, so one such
+	// token — or one signed with a leaked secret — promoted the user forever.
 	if claims.Role != "" && claims.Role != user.Role && claims.Role != domain.RoleUser {
 		user.Role = claims.Role
-		_ = u.userRepo.Update(ctx, user)
 	}
 
 	return user, nil

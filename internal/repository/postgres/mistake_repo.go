@@ -84,7 +84,7 @@ func (r *MistakeRepository) GetDueMistakes(ctx context.Context, userID int64, du
 	                      FROM user_mistakes um
 	                      JOIN questions q ON q.id = um.question_id
 	                      %s
-	                      ORDER BY um.priority DESC, um.next_review_at ASC, q.public_id ASC
+	                      ORDER BY CASE um.priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, um.next_review_at ASC, q.public_id ASC
 	                      LIMIT $%d`, whereClause, argIdx)
 	args = append(args, limit+1)
 
