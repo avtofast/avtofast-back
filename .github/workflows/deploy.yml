@@ -101,14 +101,19 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          printf '%s\n' "$GHCR_TOKEN" | ssh server "IMAGE=$IMAGE:sha-${{ github.sha }} ACTOR=${{ github.actor }} bash -s" <<'EOF'
+          # The default shell stops at the first failure; keep going to report it.
+          set +e
+          {
+            printf '%s\n' "$GHCR_TOKEN"
+            cat <<'EOF'
           set -euo pipefail
-          docker info >/dev/null 2>&1 && D=docker || D="sudo docker"
-          read -r TOKEN
-          echo "$TOKEN" | $D login ghcr.io -u "$ACTOR" --password-stdin >/dev/null
+          if docker info >/dev/null 2>&1; then D=docker; S=; else D="sudo docker"; S=sudo; fi
+          trap 'echo "FAILED (line $LINENO): $BASH_COMMAND"; $D ps -a --format "{{.Names}} {{.Image}} {{.Status}}" || true' ERR
+          echo "$GHCR_TOKEN" | $D login ghcr.io -u "$ACTOR" --password-stdin >/dev/null
+          unset GHCR_TOKEN
           cd /opt/avtofast
-          export APP_IMAGE=$IMAGE
-          C="$D compose -f docker-compose.prod.yml"
+          # sudo drops the environment; pass the image to compose explicitly.
+          C="$S env APP_IMAGE=$IMAGE docker compose -f docker-compose.prod.yml"
 
           echo "==> Pull $IMAGE"
           $D pull -q "$IMAGE"
@@ -132,10 +137,16 @@ jobs:
             fi
             sleep 3
           done
-          echo "API did not become healthy:" >&2
-          $D logs --tail 80 avtofast_api >&2
+          echo "API did not become healthy:"
+          $D logs --tail 60 avtofast_api 2>&1
           exit 1
           EOF
+          } | ssh server "IMAGE=$IMAGE:sha-${{ github.sha }} ACTOR=${{ github.actor }} bash -c 'IFS= read -r GHCR_TOKEN; export GHCR_TOKEN IMAGE ACTOR; exec bash -s'" 2>&1 | tee remote.log
+          status=${PIPESTATUS[1]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Remote deploy failed::$(tail -n 40 remote.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          fi
+          exit "$status"
 
       - name: Public check
         run: curl -fsS -m 10 https://api.avtofast.uz/healthz
