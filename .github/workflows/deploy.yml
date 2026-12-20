@@ -119,7 +119,8 @@ jobs:
           $D pull -q "$IMAGE"
 
           echo "==> Database and cache"
-          $C up -d postgres redis
+          # --wait: on a fresh volume Postgres initialises before it accepts connections.
+          $C up -d --wait --wait-timeout 120 postgres redis
 
           echo "==> Migrations"
           $C run --rm --no-deps api /app/bin/migrate -dir=up
