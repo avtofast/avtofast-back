@@ -113,7 +113,7 @@ This endpoint can be cached for 15 minutes. It lets the app configure itself bef
   "examRules": {
     "questionCount": 20,
     "durationSeconds": 1200,
-    "passCorrectCount": 16
+    "passCorrectCount": 18
   },
   "activeQuestionPack": {
     "id": "uz-theory-2026-09",
@@ -357,7 +357,7 @@ The server selects the questions, fixes order and answer option order, records `
   "status": "in_progress",
   "startedAt": "2026-09-09T12:40:00Z",
   "deadlineAt": "2026-09-09T13:00:00Z",
-  "passCorrectCount": 16,
+  "passCorrectCount": 18,
   "questions": [{ "id": "...", "...": "question payload" }]
 }
 ```
@@ -381,7 +381,7 @@ The server grades from its stored questions and answers. Do not accept client-su
   "status": "completed",
   "correctCount": 18,
   "questionCount": 20,
-  "passCorrectCount": 16,
+  "passCorrectCount": 18,
   "passed": true,
   "scorePercent": 90,
   "completedAt": "2026-09-09T12:57:00Z",

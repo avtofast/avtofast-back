@@ -126,7 +126,7 @@ func Load(path string) (*Config, error) {
 
 	cfg.Rules.ExamQuestionCount = 20
 	cfg.Rules.ExamDurationSec = 1200
-	cfg.Rules.ExamPassCount = 16
+	cfg.Rules.ExamPassCount = 18
 
 	// Load from yaml config if provided
 	if path != "" {

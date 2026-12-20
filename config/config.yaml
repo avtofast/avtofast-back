@@ -35,4 +35,4 @@ features:
 rules:
   exam_question_count: 20
   exam_duration_sec: 1200
-  exam_pass_count: 16
+  exam_pass_count: 18
