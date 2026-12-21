@@ -7,8 +7,8 @@
 #   deploy/sync-content.sh ubuntu@63.180.177.198 ~/.ssh/server.pem
 #
 # Run it from avtofast-back with the local database running (.env), after
-# the first deploy has created the server's database. It refuses to touch a
-# server whose bank is not empty; FORCE=1 replaces it.
+# the first deploy has created the server's database. It loads only into an
+# empty bank: replacing one would delete learners' answers that refer to it.
 set -euo pipefail
 
 TARGET=${1:?usage: deploy/sync-content.sh user@host [ssh-key]}
@@ -32,31 +32,35 @@ args=()
 for t in "${TABLES[@]}"; do args+=(--table="public.$t"); done
 pg_dump -h "${POSTGRES_HOST:-localhost}" -p "${POSTGRES_PORT:-5432}" -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
   --data-only --no-owner --no-privileges "${args[@]}" >"$DUMP"
+# A newer pg_dump writes settings the server's Postgres 16 does not know.
+sed -i '/^SET transaction_timeout/d' "$DUMP"
 echo "    $(du -h "$DUMP" | cut -f1)"
 
 echo "==> Loading it on $TARGET"
-# The remote script reads the dump on stdin, wrapped in one transaction.
-"${SSH[@]}" "$TARGET" "FORCE=${FORCE:-0} TABLES='${TABLES[*]}' bash -c '
+# The remote script reads the dump on stdin, wrapped in one transaction;
+# its other queries get /dev/null so they cannot take part of the dump.
+"${SSH[@]}" "$TARGET" "TABLES='${TABLES[*]}' bash -c '
 set -euo pipefail
 docker info >/dev/null 2>&1 && D=docker || D=\"sudo docker\"
 cd /opt/avtofast
 set -a; . ./.env; set +a
 psql_() { \$D exec -i avtofast_postgres psql -v ON_ERROR_STOP=1 -q -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" \"\$@\"; }
-n=\$(psql_ -At -c \"select count(*) from questions\")
-if [ \"\$n\" != 0 ] && [ \"\$FORCE\" != 1 ]; then
-  echo \"The server already has \$n questions; FORCE=1 replaces them.\" >&2
-  exit 1
-fi
+for t in \$TABLES; do
+  n=\$(psql_ -At -c \"select count(*) from \$t\" </dev/null)
+  if [ \"\$n\" != 0 ]; then
+    echo \"The server already has \$n rows in \$t; nothing loaded.\" >&2
+    exit 1
+  fi
+done
 {
   echo \"BEGIN;\"
-  echo \"TRUNCATE \$(echo \$TABLES | sed \"s/ /, /g\") CASCADE;\"
   # Foreign keys to local accounts (who reviewed a translation) are cleared below.
   echo \"SET LOCAL session_replication_role = replica;\"
   cat
-  echo \"UPDATE question_translations SET reviewed_by = NULL;\"
+  echo \"UPDATE public.question_translations SET reviewed_by = NULL;\"
   echo \"COMMIT;\"
 } | psql_
-echo \"    questions on the server: \$(psql_ -At -c \"select count(*) from questions\")\"
+echo \"    questions on the server: \$(psql_ -At -c \"select count(*) from questions\" </dev/null)\"
 '" <"$DUMP"
 
 echo "==> Copying uploads/ (images, videos)"
