@@ -86,7 +86,7 @@ The app must read flags from `GET /bootstrap` and hide unavailable P1/P2 functio
 | POST | `/practice-sessions/{sessionId}/complete` | user | Finalize practice and award progress |
 | GET | `/review/mistakes` | user | Scheduled incorrect questions for repeat study |
 | POST | `/mock-exams` | user | Create an official-format timed mock exam |
-| PUT | `/mock-exams/{examId}/answers/{questionId}` | user | Persist an in-progress answer; no feedback |
+| PUT | `/mock-exams/{examId}/answers/{questionId}` | user | Record an answer; a verdict only in the `official_20_live` format |
 | POST | `/mock-exams/{examId}/submit` | user | Server-grade score, pass/fail, and detailed review |
 | GET | `/mock-exams` | user | Paginated attempt history |
 | GET | `/dashboard` | user | Streak, XP, readiness, goals, category performance |
@@ -364,7 +364,23 @@ The server selects the questions, fixes order and answer option order, records `
 
 ### `PUT /mock-exams/{examId}/answers/{questionId}`
 
-Persist an answer for resume/sync. Do not return correctness or explanations.
+Persist an answer for resume/sync. In the default `official_20` format answers can be changed and nothing about correctness is returned.
+
+In the `official_20_live` format (requested as `format` when the exam is created) the first answer is final and is judged at once. One wrong answer over the limit (`questionCount - passCorrectCount`) fails the exam: `failed` is true, further answers get `409 EXAM_FAILED`, and the client submits the exam to get the review. Questions never reached are not filed as mistakes.
+
+```json
+{
+  "questionId": "cross-027",
+  "selectedChoiceId": "b",
+  "correctChoiceId": "a",
+  "isCorrect": false,
+  "mistakeCount": 1,
+  "mistakesAllowed": 2,
+  "failed": false
+}
+```
+
+Request:
 
 ```json
 { "selectedChoiceId": "b", "elapsedMs": 10400 }

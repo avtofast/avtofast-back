@@ -109,6 +109,20 @@ func (r *MockExamRepository) SaveExamAnswer(ctx context.Context, examID int64, q
 	return err
 }
 
+// LockExamAnswer does it in one statement, so two answers sent at once cannot
+// both be the first.
+func (r *MockExamRepository) LockExamAnswer(ctx context.Context, examID int64, questionID int64, selectedChoiceID string, elapsedMs int) (string, error) {
+	query := `UPDATE mock_exam_questions
+	          SET elapsed_ms = CASE WHEN selected_choice_id IS NULL THEN $2 ELSE elapsed_ms END,
+	              answered_at = CASE WHEN selected_choice_id IS NULL THEN NOW() ELSE answered_at END,
+	              selected_choice_id = COALESCE(selected_choice_id, $1)
+	          WHERE exam_id = $3 AND question_id = $4
+	          RETURNING selected_choice_id`
+	var recorded string
+	err := r.db.Pool.QueryRow(ctx, query, selectedChoiceID, elapsedMs, examID, questionID).Scan(&recorded)
+	return recorded, err
+}
+
 func (r *MockExamRepository) GetExamAnswers(ctx context.Context, examID int64) (map[int64]string, error) {
 	query := `SELECT question_id, selected_choice_id FROM mock_exam_questions
 	          WHERE exam_id = $1 AND selected_choice_id IS NOT NULL`

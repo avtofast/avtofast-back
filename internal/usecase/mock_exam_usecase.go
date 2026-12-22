@@ -3,6 +3,7 @@ package usecase
 import (
 	"context"
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/avtofast/avtofast-back/internal/config"
@@ -13,6 +14,8 @@ import (
 var (
 	ErrExamExpired   = errors.New("EXAM_EXPIRED")
 	ErrExamCompleted = errors.New("EXAM_ALREADY_COMPLETED")
+	// ErrExamFailed: a live exam past its mistake limit takes no more answers.
+	ErrExamFailed = errors.New("EXAM_FAILED")
 )
 
 // examCompletionXP is paid once for sitting the exam through, on top of the
@@ -118,19 +121,19 @@ func (u *MockExamUsecase) CreateExam(ctx context.Context, userID int64, req Crea
 	}, nil
 }
 
-func (u *MockExamUsecase) SubmitAnswer(ctx context.Context, userID int64, examPublicID string, questionPublicID string, ans domain.MockExamQuestionAnswer) error {
+func (u *MockExamUsecase) SubmitAnswer(ctx context.Context, userID int64, examPublicID string, questionPublicID string, ans domain.MockExamQuestionAnswer) (*domain.MockExamAnswerVerdict, error) {
 	exam, err := u.examRepo.GetExamByPublicID(ctx, examPublicID)
 	if err != nil || exam == nil {
-		return errors.New("exam not found")
+		return nil, errors.New("exam not found")
 	}
 	if exam.UserID != userID {
-		return errors.New("forbidden")
+		return nil, errors.New("forbidden")
 	}
 	if exam.Status != domain.ExamStatusInProgress {
-		return ErrExamCompleted
+		return nil, ErrExamCompleted
 	}
 	if time.Now().UTC().After(exam.DeadlineAt) {
-		return ErrExamExpired
+		return nil, ErrExamExpired
 	}
 
 	var targetQ *domain.Question
@@ -141,10 +144,60 @@ func (u *MockExamUsecase) SubmitAnswer(ctx context.Context, userID int64, examPu
 		}
 	}
 	if targetQ == nil {
-		return errors.New("question not found in exam")
+		return nil, errors.New("question not found in exam")
 	}
 
-	return u.examRepo.SaveExamAnswer(ctx, exam.ID, targetQ.ID, ans.SelectedChoiceID, ans.ElapsedMs)
+	if exam.Format == domain.ExamFormatLive {
+		return u.answerLive(ctx, exam, targetQ, ans)
+	}
+	return nil, u.examRepo.SaveExamAnswer(ctx, exam.ID, targetQ.ID, ans.SelectedChoiceID, ans.ElapsedMs)
+}
+
+// answerLive records a final answer and judges it. Asking again about a
+// question already answered returns the same verdict, so a client that lost
+// the response can safely repeat the request.
+func (u *MockExamUsecase) answerLive(ctx context.Context, exam *domain.MockExam, q *domain.Question, ans domain.MockExamQuestionAnswer) (*domain.MockExamAnswerVerdict, error) {
+	// The answer cannot be taken back, so nonsense must not be recorded.
+	offered := slices.ContainsFunc(q.Translation(exam.Locale).Choices, func(c domain.ChoiceItem) bool { return c.ID == ans.SelectedChoiceID })
+	if !offered {
+		return nil, errors.New("no such choice in this question")
+	}
+
+	answers, err := u.examRepo.GetExamAnswers(ctx, exam.ID)
+	if err != nil {
+		return nil, err
+	}
+	if _, repeated := answers[q.ID]; !repeated && examMistakes(exam, answers) > exam.MistakesAllowed() {
+		return nil, ErrExamFailed
+	}
+
+	recorded, err := u.examRepo.LockExamAnswer(ctx, exam.ID, q.ID, ans.SelectedChoiceID, ans.ElapsedMs)
+	if err != nil {
+		return nil, err
+	}
+	answers[q.ID] = recorded
+	mistakes := examMistakes(exam, answers)
+
+	return &domain.MockExamAnswerVerdict{
+		QuestionID:       q.PublicID,
+		SelectedChoiceID: recorded,
+		CorrectChoiceID:  q.CorrectChoiceID,
+		IsCorrect:        recorded == q.CorrectChoiceID,
+		MistakeCount:     mistakes,
+		MistakesAllowed:  exam.MistakesAllowed(),
+		Failed:           mistakes > exam.MistakesAllowed(),
+	}, nil
+}
+
+// examMistakes counts wrong answers; a question not answered yet is not one.
+func examMistakes(exam *domain.MockExam, answers map[int64]string) int {
+	n := 0
+	for _, q := range exam.Questions {
+		if choice, answered := answers[q.ID]; answered && choice != q.CorrectChoiceID {
+			n++
+		}
+	}
+	return n
 }
 
 func (u *MockExamUsecase) SubmitExam(ctx context.Context, userID int64, examPublicID string) (*domain.MockExamSubmissionResult, error) {
@@ -169,6 +222,10 @@ func (u *MockExamUsecase) SubmitExam(ctx context.Context, userID int64, examPubl
 		return nil, err
 	}
 
+	// A live exam stopped at the mistake limit never showed the rest of its
+	// questions, so they say nothing about the learner.
+	stopped := exam.Format == domain.ExamFormatLive && examMistakes(exam, answers) > exam.MistakesAllowed()
+
 	reviews := make([]domain.MockExamQuestionReview, 0, len(exam.Questions))
 	correctCount := 0
 
@@ -179,7 +236,7 @@ func (u *MockExamUsecase) SubmitExam(ctx context.Context, userID int64, examPubl
 
 		if isCorrect {
 			correctCount++
-		} else {
+		} else if answered || !stopped {
 			// An unanswered question is a gap in the same way a wrong one is,
 			// so both go into the review queue.
 			_ = u.mistakeRepo.UpsertMistake(ctx, userID, q.ID, false)

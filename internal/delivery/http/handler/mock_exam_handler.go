@@ -47,7 +47,7 @@ func (h *MockExamHandler) SubmitAnswer(c *fiber.Ctx) error {
 		return response.BadRequest(c, "INVALID_BODY", "Invalid answer payload", nil)
 	}
 
-	err := h.mockExamUsecase.SubmitAnswer(c.Context(), userID, examID, questionID, ans)
+	verdict, err := h.mockExamUsecase.SubmitAnswer(c.Context(), userID, examID, questionID, ans)
 	if err != nil {
 		if errors.Is(err, usecase.ErrExamExpired) {
 			return response.Conflict(c, "EXAM_EXPIRED", "Exam deadline has expired", nil)
@@ -55,10 +55,16 @@ func (h *MockExamHandler) SubmitAnswer(c *fiber.Ctx) error {
 		if errors.Is(err, usecase.ErrExamCompleted) {
 			return response.Conflict(c, "EXAM_COMPLETED", "Exam is already completed", nil)
 		}
+		if errors.Is(err, usecase.ErrExamFailed) {
+			return response.Conflict(c, "EXAM_FAILED", "The mistake limit is passed; submit the exam", nil)
+		}
 		return response.BadRequest(c, "SUBMISSION_FAILED", err.Error(), nil)
 	}
 
-	// No feedback is returned for exam answers
+	if verdict != nil {
+		return c.JSON(verdict)
+	}
+	// Outside the live format, exam answers get no feedback
 	return c.SendStatus(fiber.StatusOK)
 }
 

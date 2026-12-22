@@ -302,14 +302,14 @@ paths:
           description: Paginated exam attempts
   /mock-exams/{examId}/answers/{questionId}:
     put:
-      summary: Persist in-progress answer
+      summary: Persist in-progress answer; in the official_20_live format the first answer is final and a verdict is returned
       security:
         - BearerAuth: []
       responses:
         '200':
-          description: Answer saved
+          description: Answer saved, with a verdict in the official_20_live format
         '409':
-          description: Exam expired or completed
+          description: Exam expired, completed, or past the mistake limit
   /mock-exams/{examId}/submit:
     post:
       summary: Submit mock exam for server-grade scoring

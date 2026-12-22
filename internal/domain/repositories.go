@@ -83,6 +83,9 @@ type MockExamRepository interface {
 	CreateExam(ctx context.Context, exam *MockExam) error
 	GetExamByPublicID(ctx context.Context, publicID string) (*MockExam, error)
 	SaveExamAnswer(ctx context.Context, examID int64, questionID int64, selectedChoiceID string, elapsedMs int) error
+	// LockExamAnswer records an answer only if the question has none yet, and
+	// returns the one on record: in a live exam the first answer is final.
+	LockExamAnswer(ctx context.Context, examID int64, questionID int64, selectedChoiceID string, elapsedMs int) (string, error)
 	// GetExamAnswers returns what the learner actually selected, keyed by
 	// question id. Grading reads this: an exam is scored from the stored
 	// answers, never from the questions alone.

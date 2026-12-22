@@ -160,8 +160,8 @@ func TestMockExamFlow(t *testing.T) {
 	assert.NotEmpty(t, exam.ID)
 	assert.Equal(t, "in_progress", exam.Status)
 
-	// 2. Submit Answer (no correctness returned for in-progress exams)
-	err = mockExamUsecase.SubmitAnswer(ctx, user.ID, exam.ID, "q-001", domain.MockExamQuestionAnswer{
+	// 2. Submit Answer (the default format returns no correctness)
+	_, err = mockExamUsecase.SubmitAnswer(ctx, user.ID, exam.ID, "q-001", domain.MockExamQuestionAnswer{
 		SelectedChoiceID: "a",
 		ElapsedMs:        3200,
 	})

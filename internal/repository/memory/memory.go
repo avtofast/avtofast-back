@@ -684,6 +684,22 @@ func (m *MemoryStore) SaveExamAnswer(ctx context.Context, examID int64, question
 	return nil
 }
 
+func (m *MemoryStore) LockExamAnswer(ctx context.Context, examID int64, questionID int64, selectedChoiceID string, elapsedMs int) (string, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	key := fmt.Sprintf("%d:%d", examID, questionID)
+	if answer, ok := m.MockExamAnswers[key]; ok {
+		if choice, ok := answer["choice"].(string); ok {
+			return choice, nil
+		}
+	}
+	m.MockExamAnswers[key] = map[string]any{
+		"choice":    selectedChoiceID,
+		"elapsedMs": elapsedMs,
+	}
+	return selectedChoiceID, nil
+}
+
 func (m *MemoryStore) GetExamAnswers(ctx context.Context, examID int64) (map[int64]string, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()

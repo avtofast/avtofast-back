@@ -341,6 +341,30 @@ type MockExamQuestionAnswer struct {
 	ElapsedMs        int    `json:"elapsedMs"`
 }
 
+// ExamFormatLive is the exam as the test centre runs it: every answer is final
+// and judged at once, and one mistake over the limit ends the exam. Clients ask
+// for it by name, so apps built for the older format, where answers can be
+// changed and nothing is shown until the end, keep working unchanged.
+const ExamFormatLive = "official_20_live"
+
+// MistakesAllowed is how many wrong answers still leave a pass within reach.
+func (e *MockExam) MistakesAllowed() int {
+	return max(0, e.QuestionCount-e.PassCorrectCount)
+}
+
+// MockExamAnswerVerdict answers one question of a live exam. SelectedChoiceID
+// is the answer on record, which is the first one given.
+type MockExamAnswerVerdict struct {
+	QuestionID       string `json:"questionId"`
+	SelectedChoiceID string `json:"selectedChoiceId"`
+	CorrectChoiceID  string `json:"correctChoiceId"`
+	IsCorrect        bool   `json:"isCorrect"`
+	MistakeCount     int    `json:"mistakeCount"`
+	MistakesAllowed  int    `json:"mistakesAllowed"`
+	// Failed: the limit is passed and the exam takes no more answers.
+	Failed bool `json:"failed"`
+}
+
 type MockExamQuestionReview struct {
 	QuestionID       string `json:"questionId"`
 	SelectedChoiceID string `json:"selectedChoiceId"`
