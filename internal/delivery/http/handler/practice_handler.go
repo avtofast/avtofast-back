@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"errors"
+
 	"github.com/avtofast/avtofast-back/internal/domain"
 	"github.com/avtofast/avtofast-back/internal/usecase"
 	"github.com/avtofast/avtofast-back/pkg/response"
@@ -27,6 +29,9 @@ func (h *PracticeHandler) CreateSession(c *fiber.Ctx) error {
 	}
 
 	res, err := h.practiceUsecase.CreateSession(c.Context(), userID, req)
+	if errors.Is(err, usecase.ErrNoTrapQuestions) {
+		return response.NotFound(c, err.Error())
+	}
 	if err != nil {
 		return response.BadRequest(c, "SESSION_CREATION_FAILED", err.Error(), nil)
 	}

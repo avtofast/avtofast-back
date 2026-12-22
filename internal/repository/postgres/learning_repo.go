@@ -160,7 +160,12 @@ func (r *LearningRepository) RecentlyCorrect(ctx context.Context, userID int64, 
 	rows, err := r.db.Pool.Query(ctx, `SELECT DISTINCT psq.question_id
 	                                   FROM practice_session_questions psq
 	                                   JOIN practice_sessions ps ON ps.id = psq.session_id
-	                                   WHERE ps.user_id = $1 AND psq.is_correct AND psq.answered_at >= $2`, userID, since)
+	                                   WHERE ps.user_id = $1 AND psq.is_correct AND psq.answered_at >= $2
+	                                   UNION
+	                                   SELECT meq.question_id
+	                                   FROM mock_exam_questions meq
+	                                   JOIN mock_exams me ON me.id = meq.exam_id
+	                                   WHERE me.user_id = $1 AND meq.is_correct AND meq.answered_at >= $2`, userID, since)
 	if err != nil {
 		return nil, err
 	}
@@ -172,6 +177,47 @@ func (r *LearningRepository) RecentlyCorrect(ctx context.Context, userID int64, 
 			return nil, err
 		}
 		out[id] = true
+	}
+	return out, rows.Err()
+}
+
+func (r *LearningRepository) FirstAnswers(ctx context.Context, packID string) ([]domain.FirstAnswers, error) {
+	// Ordered by when the session began, not by answered_at, which moves when
+	// a question is answered again. Judged against today's answer key, so a
+	// corrected question is not held against the learners who had it right.
+	const query = `WITH answers AS (
+	                   SELECT ps.user_id, psq.question_id, ps.created_at AS began,
+	                          COALESCE(psq.first_choice_id, psq.selected_choice_id) AS choice
+	                   FROM practice_session_questions psq
+	                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                   WHERE psq.selected_choice_id IS NOT NULL
+	                   UNION ALL
+	                   SELECT me.user_id, meq.question_id, me.started_at, meq.selected_choice_id
+	                   FROM mock_exam_questions meq
+	                   JOIN mock_exams me ON me.id = meq.exam_id
+	                   WHERE meq.selected_choice_id IS NOT NULL
+	               ), firsts AS (
+	                   SELECT DISTINCT ON (user_id, question_id) question_id, choice
+	                   FROM answers
+	                   ORDER BY user_id, question_id, began
+	               )
+	               SELECT q.id, q.public_id, COUNT(*), COUNT(*) FILTER (WHERE f.choice <> q.correct_choice_id)
+	               FROM firsts f
+	               JOIN questions q ON q.id = f.question_id
+	               WHERE q.pack_id = $1 AND q.status = 'published'
+	               GROUP BY q.id, q.public_id`
+	rows, err := r.db.Pool.Query(ctx, query, packID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []domain.FirstAnswers
+	for rows.Next() {
+		var f domain.FirstAnswers
+		if err := rows.Scan(&f.QuestionID, &f.PublicID, &f.Learners, &f.Wrong); err != nil {
+			return nil, err
+		}
+		out = append(out, f)
 	}
 	return out, rows.Err()
 }

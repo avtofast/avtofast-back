@@ -191,6 +191,17 @@ type LearningProfile struct {
 	// Focus: the topics the next lesson draws its new questions from.
 	Focus      []TopicMastery     `json:"focus"`
 	Diagnostic *DiagnosticSummary `json:"diagnostic"`
+	// TrapQuestionCount is how many trap questions are ready for this learner;
+	// 0 while there are too few answers to tell, and clients then hide the set.
+	TrapQuestionCount int `json:"trapQuestionCount"`
+}
+
+// FirstAnswers is how learners did on one question the first time they met it.
+type FirstAnswers struct {
+	QuestionID int64
+	PublicID   string
+	Learners   int
+	Wrong      int
 }
 
 // DiagnosticSummary is the stored result of a placement test.
@@ -243,8 +254,13 @@ type LearningRepository interface {
 	SaveDiagnostic(ctx context.Context, userID, sessionID int64, d *DiagnosticSummary) error
 	LatestDiagnostic(ctx context.Context, userID int64) (*DiagnosticSummary, error)
 	// RecentlyCorrect returns ids of questions the learner answered right
-	// since the given time, so a lesson does not repeat what is fresh.
+	// since the given time, in practice or a mock exam, so a lesson does not
+	// repeat what is fresh.
 	RecentlyCorrect(ctx context.Context, userID int64, since time.Time) (map[int64]bool, error)
+	// FirstAnswers returns, for each published question of the pack that
+	// anyone has answered, how many learners did and how many of them were
+	// wrong the first time. Each learner counts once per question.
+	FirstAnswers(ctx context.Context, packID string) ([]FirstAnswers, error)
 }
 
 // SessionAnswer is one question of a session and its outcome.

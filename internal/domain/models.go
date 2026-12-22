@@ -49,6 +49,9 @@ const (
 	PracticeModeDiagnostic = "diagnostic"
 	// PracticeModeLesson is "Bugungi dars": due reviews, weakest topics, a mix.
 	PracticeModeLesson = "lesson"
+	// PracticeModeTraps is "Qopqonli savollar": the questions learners most
+	// often get wrong at the first try.
+	PracticeModeTraps = "traps"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the

@@ -271,7 +271,7 @@ Request:
 }
 ```
 
-`mode` is one of `adaptive`, `category`, `mistake_review`, or `daily_goal`. For adaptive mode, select weak categories and spaced-repetition items server-side. Return session metadata and ordered question objects **without answers**:
+`mode` is one of `adaptive`, `category`, `mistake_review`, `daily_goal`, `lesson`, `diagnostic`, or `traps`. For adaptive mode, select weak categories and spaced-repetition items server-side. Return session metadata and ordered question objects **without answers**:
 
 ```json
 {
@@ -281,6 +281,8 @@ Request:
   "questions": [{ "id": "cross-027", "...": "question payload" }]
 }
 ```
+
+`traps` returns the questions learners most often get wrong at the first try, hardest first, without those this learner answered right in the last 3 days. A question is ranked only after 20 different learners have answered it, and the set exists only once 20 questions are ranked. `trapQuestionCount` in `GET /me/learning` says how many are ready for the learner: hide the set while it is 0. Asking for the set when none are ready returns `404`; it is never filled with other questions.
 
 ### `POST /practice-sessions/{sessionId}/answers`
 

@@ -254,6 +254,9 @@ paths:
         With `testIndex` and a `category`, returns exactly that numbered test:
         a fixed, repeatable slice, with no mistake-review or random fill.
         Without it, behaviour is unchanged — a random draw of `questionCount`.
+        Mode `traps` returns the questions learners most often get wrong at
+        the first try, hardest first; 404 while too few answers exist to tell
+        (`trapQuestionCount` in GET /me/learning is then 0).
       security:
         - BearerAuth: []
       responses:

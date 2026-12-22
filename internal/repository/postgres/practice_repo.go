@@ -104,8 +104,10 @@ func (r *PracticeRepository) GetSessionByPublicID(ctx context.Context, publicID 
 }
 
 func (r *PracticeRepository) SaveAnswer(ctx context.Context, sessionID int64, questionID int64, selectedChoiceID string, isCorrect bool, elapsedMs int, answeredAt time.Time) error {
+	// first_choice_id keeps the first answer when a question is answered again.
 	query := `UPDATE practice_session_questions
-	          SET selected_choice_id = $1, is_correct = $2, elapsed_ms = $3, answered_at = $4
+	          SET first_choice_id = COALESCE(first_choice_id, selected_choice_id, $1),
+	              selected_choice_id = $1, is_correct = $2, elapsed_ms = $3, answered_at = $4
 	          WHERE session_id = $5 AND question_id = $6`
 	_, err := r.db.Pool.Exec(ctx, query, selectedChoiceID, isCorrect, elapsedMs, answeredAt, sessionID, questionID)
 	return err

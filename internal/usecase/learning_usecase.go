@@ -50,6 +50,8 @@ type LearningUsecase struct {
 	mu        sync.Mutex
 	weights   map[string]map[string]float64
 	weightsAt map[string]time.Time
+	traps     map[string][]domain.FirstAnswers
+	trapsAt   map[string]time.Time
 }
 
 func NewLearningUsecase(
@@ -67,6 +69,8 @@ func NewLearningUsecase(
 		cfg:         cfg,
 		weights:     map[string]map[string]float64{},
 		weightsAt:   map[string]time.Time{},
+		traps:       map[string][]domain.FirstAnswers{},
+		trapsAt:     map[string]time.Time{},
 	}
 }
 
@@ -128,6 +132,10 @@ func (u *LearningUsecase) Profile(ctx context.Context, userID int64, packID stri
 	if diag != nil || total >= minAnswersForPassChance {
 		p := u.passChance(ctx, packID, groups)
 		profile.PassProbability = &p
+	}
+	// An extra on this profile: if it fails, the set just stays hidden.
+	if traps, err := u.trapsFor(ctx, userID, packID); err == nil {
+		profile.TrapQuestionCount = len(traps)
 	}
 	return profile, nil
 }

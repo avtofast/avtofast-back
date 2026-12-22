@@ -24,10 +24,13 @@ type PracticeUsecase struct {
 }
 
 // QuestionPlanner chooses the questions for the sessions the learning engine
-// composes: the placement test and the daily lesson.
+// composes: the placement test, the daily lesson and the trap questions.
 type QuestionPlanner interface {
 	DiagnosticQuestions(ctx context.Context, userID int64, packID string) ([]*domain.Question, error)
 	LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
+	// TrapQuestions returns ErrNoTrapQuestions rather than filling the set
+	// with questions that are not known to be hard.
+	TrapQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
 }
 
 // SetPlanner enables diagnostic and lesson sessions.
@@ -100,14 +103,17 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		return nil, errors.New("question pack not found")
 	}
 
-	if req.Mode == domain.PracticeModeDiagnostic || req.Mode == domain.PracticeModeLesson {
+	if req.Mode == domain.PracticeModeDiagnostic || req.Mode == domain.PracticeModeLesson || req.Mode == domain.PracticeModeTraps {
 		if u.planner == nil {
 			return nil, errors.New("the learning engine is not available")
 		}
 		var qs []*domain.Question
-		if req.Mode == domain.PracticeModeDiagnostic {
+		switch req.Mode {
+		case domain.PracticeModeDiagnostic:
 			qs, err = u.planner.DiagnosticQuestions(ctx, userID, req.PackID)
-		} else {
+		case domain.PracticeModeTraps:
+			qs, err = u.planner.TrapQuestions(ctx, userID, req.PackID, req.QuestionCount)
+		default:
 			qs, err = u.planner.LessonQuestions(ctx, userID, req.PackID, req.QuestionCount)
 		}
 		if err != nil {
