@@ -149,6 +149,9 @@ func main() {
 		if err != nil {
 			fail("%v", err)
 		}
+		if err := reorder(uz, other, reordered[t.dir]); err != nil {
+			fail("%s: %v", t.dir, err)
+		}
 		r := importLocale(ctx, repo, bank, uz, other, t, *dryRun)
 		fmt.Printf("%s: %d saved, %d already approved by an admin (kept), %d not in the bank (new questions), %d skipped\n",
 			t.locale, r.saved, r.approved, r.notInBank, len(r.skipped))
@@ -413,6 +416,39 @@ func loadTickets(dir string) (map[int][]pdQuestion, error) {
 		}
 	}
 	return out, nil
+}
+
+// reordered lists the tickets whose questions Prepdrive publishes in another
+// order than in Uzbek: language → ticket → Uzbek question ID → its
+// counterpart's ID. Pairing those by position gives a question the text of
+// another one.
+var reordered = map[string]map[int]map[int64]int64{
+	"ru": {61: {
+		5966: 5968, 5959: 5957, 5956: 5954, 5953: 5951, 5982: 5981, 5974: 5976, 2803: 791,
+		5977: 5970, 6003: 6021, 5971: 5973, 6012: 6010, 6009: 6007, 6026: 6027, 6019: 6014,
+		6015: 6017, 6018: 5949, 5950: 5964, 5965: 5986, 5969: 5961, 5962: 5960,
+	}},
+}
+
+// reorder puts the listed tickets of other into the Uzbek order. It fails
+// when a ticket no longer holds the listed questions, rather than guess.
+func reorder(uz, other map[int][]pdQuestion, tickets map[int]map[int64]int64) error {
+	for n, pair := range tickets {
+		byID := map[int64]pdQuestion{}
+		for _, q := range other[n] {
+			byID[q.ID] = q
+		}
+		out := make([]pdQuestion, 0, len(uz[n]))
+		for _, q := range uz[n] {
+			x, ok := byID[pair[q.ID]]
+			if !ok {
+				return fmt.Errorf("ticket %d changed: no counterpart for question %d", n, q.ID)
+			}
+			out = append(out, x)
+		}
+		other[n] = out
+	}
+	return nil
 }
 
 func sortedKeys(m map[int][]pdQuestion) []int {

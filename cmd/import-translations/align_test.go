@@ -46,3 +46,18 @@ func TestAlignRejectsDifferentCounts(t *testing.T) {
 		t.Fatal("different option counts cannot be aligned")
 	}
 }
+
+func TestReorderPairsByID(t *testing.T) {
+	uz := map[int][]pdQuestion{61: {{ID: 1}, {ID: 2}}, 5: {{ID: 7}}}
+	ru := map[int][]pdQuestion{61: {{ID: 20}, {ID: 10}}, 5: {{ID: 70}}}
+	pair := map[int]map[int64]int64{61: {1: 10, 2: 20}}
+	if err := reorder(uz, ru, pair); err != nil {
+		t.Fatal(err)
+	}
+	if ru[61][0].ID != 10 || ru[61][1].ID != 20 || ru[5][0].ID != 70 {
+		t.Fatalf("wrong order: %+v", ru)
+	}
+	if err := reorder(map[int][]pdQuestion{61: {{ID: 3}}}, ru, pair); err == nil {
+		t.Fatal("an unknown question must be an error")
+	}
+}
