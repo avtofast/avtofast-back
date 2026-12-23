@@ -363,7 +363,10 @@ paths:
         - BearerAuth: []
       responses:
         '200':
-          description: Entitlement summary
+          description: >-
+            Entitlement summary. `explainers.state` is `premium`, `trial` or
+            `locked` for the audio and video explanations; the trial ends at
+            `trialEndsAt`.
   /billing/verify:
     post:
       summary: Verify store purchase receipt

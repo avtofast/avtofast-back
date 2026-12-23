@@ -123,7 +123,7 @@ func setupE2ETest(t *testing.T) *TestSuite {
 	mockExamUsecase := usecase.NewMockExamUsecase(mem, mem, mem, mem, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(mem, mem, mem)
 	syncUsecase := usecase.NewSyncUsecase(mem, mem, mem, mem)
-	billingUsecase := usecase.NewBillingUsecase(mem, mem)
+	billingUsecase := usecase.NewBillingUsecase(mem, mem, mem)
 	adminUsecase := usecase.NewAdminUsecase(mem, mem, cfg)
 	// No Firebase project in tests: the exchange endpoint must refuse rather
 	// than accept an unverified token, and the guest and refresh paths are
@@ -418,6 +418,11 @@ func TestE2E_P0_CompleteFlow(t *testing.T) {
 	t.Run("Billing verification and entitlements", func(t *testing.T) {
 		respEnt := s.doRequest("GET", "/v1/entitlements", nil, s.UserToken)
 		assert.Equal(t, fiber.StatusOK, respEnt.StatusCode)
+		var trial struct {
+			Explainers domain.ExplainerAccess `json:"explainers"`
+		}
+		require.NoError(t, json.NewDecoder(respEnt.Body).Decode(&trial))
+		assert.Equal(t, domain.ExplainerTrial, trial.Explainers.State)
 
 		respVerify := s.doRequest("POST", "/v1/billing/verify", map[string]any{
 			"platform":      "ios",

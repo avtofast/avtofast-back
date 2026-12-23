@@ -11,10 +11,15 @@ import (
 type BillingUsecase struct {
 	entRepo    domain.EntitlementRepository
 	deviceRepo domain.DeviceRepository
+	userRepo   domain.UserRepository
 }
 
-func NewBillingUsecase(entRepo domain.EntitlementRepository, deviceRepo domain.DeviceRepository) *BillingUsecase {
-	return &BillingUsecase{entRepo: entRepo, deviceRepo: deviceRepo}
+func NewBillingUsecase(
+	entRepo domain.EntitlementRepository,
+	deviceRepo domain.DeviceRepository,
+	userRepo domain.UserRepository,
+) *BillingUsecase {
+	return &BillingUsecase{entRepo: entRepo, deviceRepo: deviceRepo, userRepo: userRepo}
 }
 
 type EntitlementResponse struct {
@@ -23,6 +28,8 @@ type EntitlementResponse struct {
 	ProductID *string         `json:"productId"`
 	ExpiresAt *string         `json:"expiresAt"`
 	Features  map[string]bool `json:"features"`
+	// Explainers says whether the audio and video explanations are open.
+	Explainers domain.ExplainerAccess `json:"explainers"`
 }
 
 func (u *BillingUsecase) GetEntitlement(ctx context.Context, userID int64) (*EntitlementResponse, error) {
@@ -41,7 +48,23 @@ func (u *BillingUsecase) GetEntitlement(ctx context.Context, userID int64) (*Ent
 		str := ent.ExpiresAt.Format(time.RFC3339)
 		res.ExpiresAt = &str
 	}
+	res.Explainers, err = u.explainerAccess(ctx, userID, ent)
+	if err != nil {
+		return nil, err
+	}
 	return res, nil
+}
+
+func (u *BillingUsecase) explainerAccess(ctx context.Context, userID int64, ent *domain.Entitlement) (domain.ExplainerAccess, error) {
+	user, err := u.userRepo.GetByID(ctx, userID)
+	if err != nil {
+		return domain.ExplainerAccess{}, err
+	}
+	if user == nil {
+		return domain.ExplainerAccess{}, errors.New("user not found")
+	}
+	premium := ent.Tier == domain.TierPremium && ent.Status == "active"
+	return domain.NewExplainerAccess(premium, user.CreatedAt, time.Now()), nil
 }
 
 type BillingVerifyRequest struct {

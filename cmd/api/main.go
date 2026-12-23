@@ -219,7 +219,7 @@ func main() {
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
 	syncUsecase := usecase.NewSyncUsecase(syncRepo, contentRepo, mistakeRepo, dashRepo)
-	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo)
+	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, userRepo)
 	adminUsecase := usecase.NewAdminUsecase(contentRepo, auditRepo, cfg)
 
 	// AI tutor: without a key the endpoint answers 503 rather than guessing.
