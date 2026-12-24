@@ -3,6 +3,7 @@ package e2e_test
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"testing"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
@@ -216,10 +217,12 @@ func TestE2E_QuestionMediaPathsAreResolvable(t *testing.T) {
 			Image *struct {
 				URL string `json:"url"`
 			} `json:"image"`
-			VideoURL string `json:"videoUrl"`
 		} `json:"items"`
 	}
-	require.NoError(t, json.NewDecoder(resp.Body).Decode(&body))
+	raw, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+	assert.NotContains(t, string(raw), "videos/abc.mp4", "the bank's clips carry another product's watermark")
+	require.NoError(t, json.Unmarshal(raw, &body))
 
 	var found bool
 	for _, item := range body.Items {
@@ -230,7 +233,6 @@ func TestE2E_QuestionMediaPathsAreResolvable(t *testing.T) {
 		require.NotNil(t, item.Image)
 		assert.Equal(t, "/medias/questions/abc.webp", item.Image.URL,
 			"a client joining this to the API origin must reach the file")
-		assert.Equal(t, "/medias/videos/abc.mp4", item.VideoURL)
 	}
 	assert.True(t, found, "the seeded media question should be listed")
 }

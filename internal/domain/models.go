@@ -177,12 +177,11 @@ type ClientQuestionPayload struct {
 	Category       string          `json:"category"`
 	Difficulty     string          `json:"difficulty"`
 	Image          *QuestionImage  `json:"image,omitempty"`
-	VideoURL       string          `json:"videoUrl,omitempty"`
 	AudioURL       string          `json:"audioUrl,omitempty"`
 	// AudioLocked: a spoken explanation exists, but it needs Premium.
 	AudioLocked    bool            `json:"audioLocked,omitempty"`
-	// ExplainerVideoURL is the filmed explanation, with a voice. VideoURL is
-	// the bank's own short silent clip, which is always free.
+	// ExplainerVideoURL is our own filmed explanation. The bank's short clips
+	// (Question.VideoURL) carry another product's watermark and never go out.
 	ExplainerVideoURL    string    `json:"explainerVideoUrl,omitempty"`
 	ExplainerVideoLocked bool      `json:"explainerVideoLocked,omitempty"`
 	Source         *QuestionSource `json:"source,omitempty"`
@@ -244,7 +243,6 @@ func (q *Question) ToClientPayload(locale string) ClientQuestionPayload {
 		Category:       q.Category,
 		Difficulty:     q.Difficulty,
 		Image:          image,
-		VideoURL:       PublicMediaPath(q.VideoURL),
 		AudioURL:       PublicMediaPath(q.AudioURL),
 		Source:         q.Source,
 		Prompt:         tr.Prompt,
