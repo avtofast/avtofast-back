@@ -89,6 +89,9 @@ type Config struct {
 		// BotUsername builds the t.me links browser sign-in hands out
 		// (TELEGRAM_BOT_USERNAME, without the @).
 		BotUsername string `yaml:"bot_username"`
+		// AdminURL is the admin panel the bot links to when a receipt
+		// arrives (ADMIN_URL).
+		AdminURL string `yaml:"admin_url"`
 	} `yaml:"telegram"`
 
 	Rules struct {
@@ -138,6 +141,7 @@ func Load(path string) (*Config, error) {
 
 	cfg.AI.TutorModel = "claude-opus-5-5"
 	cfg.Telegram.BotUsername = "avtofast_bot"
+	cfg.Telegram.AdminURL = "https://admin.avtofast.uz"
 
 	cfg.Rules.ExamQuestionCount = 20
 	cfg.Rules.ExamDurationSec = 1500 // the official theory exam: 20 questions in 25 minutes
@@ -288,6 +292,9 @@ func Load(path string) (*Config, error) {
 	}
 	if u := os.Getenv("WEBAPP_URL"); u != "" {
 		cfg.Telegram.WebAppURL = u
+	}
+	if u := os.Getenv("ADMIN_URL"); u != "" {
+		cfg.Telegram.AdminURL = u
 	}
 
 	// Exam rules

@@ -7,7 +7,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
+	"os"
+	"strings"
 	"time"
 )
 
@@ -20,9 +23,14 @@ type Client struct {
 }
 
 func NewClient(token string) *Client {
+	base := apiBase
+	// A local stand-in, so a development bot never touches the real one.
+	if v := os.Getenv("TELEGRAM_API_BASE"); v != "" {
+		base = strings.TrimRight(v, "/")
+	}
 	// Long polling holds a request open for up to the poll timeout; the
 	// client timeout must outlast it.
-	return &Client{token: token, base: apiBase, http: &http.Client{Timeout: 70 * time.Second}}
+	return &Client{token: token, base: base, http: &http.Client{Timeout: 70 * time.Second}}
 }
 
 // APIError is an error Telegram returned. Code 403 means the user blocked
@@ -107,12 +115,28 @@ type Contact struct {
 	UserID      int64  `json:"user_id,omitempty"`
 }
 
+// PhotoSize is one size of a photo; Telegram lists them smallest first.
+type PhotoSize struct {
+	FileID       string `json:"file_id"`
+	FileUniqueID string `json:"file_unique_id"`
+	FileSize     int64  `json:"file_size,omitempty"`
+}
+
+type Document struct {
+	FileID       string `json:"file_id"`
+	FileUniqueID string `json:"file_unique_id"`
+	MimeType     string `json:"mime_type,omitempty"`
+	FileSize     int64  `json:"file_size,omitempty"`
+}
+
 type Message struct {
-	MessageID int64    `json:"message_id"`
-	From      *User    `json:"from,omitempty"`
-	Chat      Chat     `json:"chat"`
-	Text      string   `json:"text,omitempty"`
-	Contact   *Contact `json:"contact,omitempty"`
+	MessageID int64       `json:"message_id"`
+	From      *User       `json:"from,omitempty"`
+	Chat      Chat        `json:"chat"`
+	Text      string      `json:"text,omitempty"`
+	Contact   *Contact    `json:"contact,omitempty"`
+	Photo     []PhotoSize `json:"photo,omitempty"`
+	Document  *Document   `json:"document,omitempty"`
 }
 
 type CallbackQuery struct {
@@ -132,11 +156,17 @@ type WebAppInfo struct {
 	URL string `json:"url"`
 }
 
+// CopyText is what a button puts on the clipboard.
+type CopyText struct {
+	Text string `json:"text"`
+}
+
 type InlineButton struct {
 	Text         string      `json:"text"`
 	CallbackData string      `json:"callback_data,omitempty"`
 	URL          string      `json:"url,omitempty"`
 	WebApp       *WebAppInfo `json:"web_app,omitempty"`
+	CopyText     *CopyText   `json:"copy_text,omitempty"`
 }
 
 type InlineKeyboard struct {
@@ -196,6 +226,47 @@ func (c *Client) SendMessage(ctx context.Context, chatID int64, text string, mar
 		payload["reply_markup"] = markup
 	}
 	return c.call(ctx, "sendMessage", payload, nil)
+}
+
+// CopyMessage repeats a message in another chat, with its photo or file.
+func (c *Client) CopyMessage(ctx context.Context, toChat, fromChat, messageID int64, caption string, markup any) error {
+	payload := map[string]any{
+		"chat_id": toChat, "from_chat_id": fromChat, "message_id": messageID, "caption": caption, "parse_mode": "HTML",
+	}
+	if markup != nil {
+		payload["reply_markup"] = markup
+	}
+	return c.call(ctx, "copyMessage", payload, nil)
+}
+
+// Download fetches a file a user sent to the bot, up to max bytes.
+func (c *Client) Download(ctx context.Context, fileID string, max int64) ([]byte, error) {
+	var f struct {
+		FilePath string `json:"file_path"`
+	}
+	if err := c.call(ctx, "getFile", map[string]any{"file_id": fileID}, &f); err != nil {
+		return nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, fmt.Sprintf("%s/file/bot%s/%s", c.base, c.token, f.FilePath), nil)
+	if err != nil {
+		return nil, fmt.Errorf("telegram: bad file path")
+	}
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("telegram: file download failed")
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("telegram: file download: HTTP %d", resp.StatusCode)
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, max+1))
+	if err != nil {
+		return nil, fmt.Errorf("telegram: file download failed")
+	}
+	if int64(len(data)) > max {
+		return nil, fmt.Errorf("telegram: file is over %d bytes", max)
+	}
+	return data, nil
 }
 
 func (c *Client) AnswerCallbackQuery(ctx context.Context, id, text string) error {

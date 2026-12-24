@@ -12,7 +12,7 @@ import (
 	"unicode"
 )
 
-var keep = regexp.MustCompile(`^(Avtofast|Telegram|AI|Google|Apple|Payme|Click|QR|ID|PDF|iOS|Android|Prepdrive|XP)$`)
+var keep = regexp.MustCompile(`^(Avtofast|Telegram|AI|Google|Apple|Payme|Click|Premium|QR|ID|PDF|iOS|Android|Prepdrive|XP)$`)
 
 // Russian loanwords keep their Russian spelling; suffixes follow as usual.
 var loanStems = []struct {

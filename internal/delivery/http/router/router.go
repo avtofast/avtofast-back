@@ -37,6 +37,7 @@ type Handlers struct {
 	WebLogin *handler.WebLoginHandler
 	// Translations serves the admin panel's translation review.
 	Translations *handler.TranslationHandler
+	CardPayments *handler.CardPaymentHandler
 	// AdminPanel serves docs/ADMIN_API.md for the admin SPA.
 	AdminPanel *handler.AdminPanelHandler
 }
@@ -264,6 +265,15 @@ func SetupRoutes(cfg RouterConfig) {
 		v1.Post("/admin/plans", admin, p.CreatePlan)
 		v1.Patch("/admin/plans/:id", admin, p.UpdatePlan)
 		v1.Delete("/admin/plans/:id", admin, p.DeactivatePlan)
+	}
+	if p := h.CardPayments; p != nil {
+		admin := middleware.RequireRole(domain.RoleAdmin)
+		v1.Get("/admin/payments", admin, p.List)
+		v1.Get("/admin/payments/:id/receipt", admin, p.Receipt)
+		v1.Post("/admin/payments/:id/approve", admin, p.Approve)
+		v1.Post("/admin/payments/:id/reject", admin, p.Reject)
+		v1.Get("/admin/payment-card", admin, p.Card)
+		v1.Put("/admin/payment-card", admin, p.SetCard)
 	}
 	if t := h.Translations; t != nil {
 		admin := middleware.RequireRole(domain.RoleAdmin)

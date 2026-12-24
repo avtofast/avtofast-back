@@ -283,3 +283,49 @@ One item, same shape.
 order. `status` is `approved` (checked) or `machine` (saved but not yet
 checked). `200` with the updated item; `422 VALIDATION_FAILED` with field
 messages (`prompt`, `choices`, `explanation`, `status`).
+
+## Payments (card transfer through the bot)
+
+A learner picks a tariff in the bot, gets the card, transfers the money and
+sends the receipt; an admin confirms it here. Links that open the tariffs at
+once: `t.me/avtofast_bot?start=premium`, with a tariff
+`?start=premium_month`, with a tag for an ad `?start=premium_instagram` (kept
+as the learner's `start_source`). Nothing is on sale until a card is set.
+
+States: `waiting` (has the card, no receipt yet), `review` (receipt to check),
+`approved`, `rejected`. A new receipt after a rejection reopens the payment.
+
+### `GET /v1/admin/payments?status=review&page=1&limit=50`
+`review` is oldest receipt first, the others newest first. `counts` has the
+number in every state.
+```json
+{
+  "items": [
+    {
+      "id": "cpay_01J…", "user": { "id": "usr_…", "displayName": "Ali" }, "username": "ali", "phone": "+998…",
+      "planCode": "month", "durationDays": 30, "amountUzs": 119000, "status": "review",
+      "receiptMime": "image/jpeg", "receiptAt": "…", "receiptReused": false,
+      "rejectReason": "", "decidedAt": null, "createdAt": "…", "premiumUntil": null
+    }
+  ],
+  "total": 1, "page": 1, "limit": 50,
+  "counts": { "waiting": 3, "review": 1, "approved": 12, "rejected": 0 }
+}
+```
+`receiptReused`: the very same file was sent for another payment too.
+
+### `GET /v1/admin/payments/:id/receipt`
+The photo or PDF itself, fetched from Telegram.
+
+### `POST /v1/admin/payments/:id/approve`
+Gives the days once, records the revenue and tells the learner. Works from any
+state but `approved` (`409 ALREADY_DECIDED`).
+
+### `POST /v1/admin/payments/:id/reject`
+`{ "reason": "…" }` (optional, up to 300 characters; the learner sees it).
+Both answer `{ "payment": {…}, "notified": true }`; `notified` is false when the
+bot could not write to the learner.
+
+### `GET` / `PUT /v1/admin/payment-card`
+`{ "card": { "number": "16 digits", "holder": "…" } }`, `null` until set. `PUT`
+takes `{ "number", "holder" }`.

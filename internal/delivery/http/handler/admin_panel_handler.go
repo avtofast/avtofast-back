@@ -15,6 +15,14 @@ import (
 // AdminPanelHandler serves docs/ADMIN_API.md.
 type AdminPanelHandler struct {
 	uc *usecase.AdminPanelUsecase
+	// Buying Premium in the bot; nil: not offered.
+	cards  domain.CardPaymentRepository
+	payURL string
+}
+
+// SetCardPayments lets the learner app send buyers to the bot.
+func (h *AdminPanelHandler) SetCardPayments(cards domain.CardPaymentRepository, botUsername string) {
+	h.cards, h.payURL = cards, "https://t.me/"+botUsername+"?start=premium"
 }
 
 func NewAdminPanelHandler(uc *usecase.AdminPanelUsecase) *AdminPanelHandler {
@@ -233,8 +241,15 @@ func (h *AdminPanelHandler) PublicPlans(c *fiber.Ctx) error {
 	if err != nil {
 		return h.fail(c, err)
 	}
-	c.Set("Cache-Control", "public, max-age=300")
-	return c.JSON(fiber.Map{"items": p})
+	out := fiber.Map{"items": p}
+	// Where to pay, once an admin has set the card.
+	if h.cards != nil {
+		if card, err := h.cards.Card(c.Context()); err == nil && card != nil {
+			out["payUrl"] = h.payURL
+		}
+	}
+	c.Set("Cache-Control", "public, max-age=60")
+	return c.JSON(out)
 }
 
 func (h *AdminPanelHandler) CreatePlan(c *fiber.Ctx) error {

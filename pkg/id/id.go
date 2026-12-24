@@ -29,6 +29,7 @@ const (
 	PrefixPurchase  = "pur_"
 	PrefixAnalysis  = "ai_"
 	PrefixAudit     = "aud_"
+	PrefixCardPay   = "cpay_"
 )
 
 // New generates a ULID with the given prefix, e.g. "usr_01J..."

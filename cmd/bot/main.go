@@ -66,6 +66,7 @@ func main() {
 		cfg.Telegram.WebAppURL,
 		log,
 	)
+	b.SellByCard(postgres.NewCardPaymentRepository(db), postgres.NewAdminRepository(db), cfg.Telegram.AdminURL)
 	if err := b.Setup(ctx); err != nil {
 		log.Error("Bot setup failed", err)
 		os.Exit(1)

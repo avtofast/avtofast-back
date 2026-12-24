@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/alicebob/miniredis/v2"
+	"github.com/avtofast/avtofast-back/internal/bot"
 	"github.com/avtofast/avtofast-back/internal/config"
 	"github.com/avtofast/avtofast-back/internal/delivery/http/handler"
 	"github.com/avtofast/avtofast-back/internal/delivery/http/router"
@@ -209,12 +210,19 @@ func main() {
 		webLogin = handler.NewWebLoginHandler(webLoginRepo, userRepo, cfg.JWT.SecretKey, cfg.Telegram.BotUsername)
 	}
 	var adminPanel *handler.AdminPanelHandler
+	var cardPayments *handler.CardPaymentHandler
 	if adminRepo != nil {
 		var tg *telegram.Client
 		if cfg.Telegram.BotToken != "" {
 			tg = telegram.NewClient(cfg.Telegram.BotToken)
 		}
 		adminPanel = handler.NewAdminPanelHandler(usecase.NewAdminPanelUsecase(adminRepo, userRepo, dashRepo, learningUsecase, tg, cfg))
+		// Premium by card transfer is sold in the bot, so it needs the bot.
+		if tg != nil {
+			cards := postgres.NewCardPaymentRepository(db)
+			adminPanel.SetCardPayments(cards, cfg.Telegram.BotUsername)
+			cardPayments = handler.NewCardPaymentHandler(cards, tg, bot.NewNotifier(tg, cfg.Telegram.WebAppURL), log)
+		}
 	}
 	topicUsecase := usecase.NewTopicUsecase(contentRepo, practiceRepo, dashRepo)
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
@@ -257,6 +265,7 @@ func main() {
 		AdminPanel:   adminPanel,
 		WebLogin:     webLogin,
 		Translations: translations,
+		CardPayments: cardPayments,
 		Auth:         handler.NewAuthHandler(userRepo, cfg.JWT.SecretKey, cfg.Telegram.BotToken, cfg.IsDevelopment()),
 		Tutor:        handler.NewTutorHandler(cfg, tutorUsecase, log),
 	}

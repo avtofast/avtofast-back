@@ -29,6 +29,11 @@ type Bot struct {
 	webLogin  domain.WebLoginRepository // nil: browser sign-in is off
 	webAppURL string
 	log       *logger.Logger
+
+	// Selling Premium by card transfer; nil: off.
+	cards    domain.CardPaymentRepository
+	plans    planLister
+	adminURL string
 }
 
 func New(tg *telegram.Client, users domain.UserRepository, repo domain.BotRepository, learning domain.LearningRepository,
@@ -60,6 +65,7 @@ func (b *Bot) Setup(ctx context.Context) error {
 		if err := b.tg.SetMyCommands(ctx, []telegram.BotCommand{
 			{Command: "start", Description: tr(l.lang, "cmd_start")},
 			{Command: "dars", Description: tr(l.lang, "cmd_lesson")},
+			{Command: "premium", Description: tr(l.lang, "cmd_premium")},
 			{Command: "eslatma", Description: tr(l.lang, "cmd_reminder")},
 			{Command: "yordam", Description: tr(l.lang, "cmd_help")},
 		}, l.code); err != nil {
@@ -188,6 +194,10 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 		if code := webLoginCode(text); code != "" {
 			return b.askWebLogin(ctx, m.Chat.ID, code, lang)
 		}
+		// From an ad or the app's Premium button: straight to buying.
+		if rest, ok := premiumStart(text); ok && b.card(ctx) != nil {
+			return b.startPremium(ctx, m.Chat.ID, user.ID, lang, rest)
+		}
 		if err := b.tg.SendMessage(ctx, m.Chat.ID, WelcomeText(lang, m.From.FirstName), nil); err != nil {
 			return b.handleSendErr(ctx, m.Chat.ID, err)
 		}
@@ -202,7 +212,14 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 		return err
 	}
 	lang := b.langFor(ctx, user.ID, m.From.LanguageCode)
+	if len(m.Photo) > 0 || m.Document != nil {
+		if handled, err := b.onReceipt(ctx, m, user, lang); handled || err != nil {
+			return err
+		}
+	}
 	switch command {
+	case "/premium":
+		return b.offerPremium(ctx, m.Chat.ID, lang)
 	case "/eslatma":
 		return b.tg.SendMessage(ctx, m.Chat.ID, tr(lang, "ask_reminder"), reminderKeyboard(lang))
 	case "/yordam":
@@ -210,6 +227,11 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 	}
 	if text == tr(langUz, "later") || text == tr(langRu, "later") {
 		if err := b.tg.SendMessage(ctx, m.Chat.ID, tr(lang, "phone_later"), telegram.RemoveKeyboard{RemoveKeyboard: true}); err != nil {
+			return err
+		}
+	}
+	if command == "" {
+		if handled, err := b.remindReceipt(ctx, m.Chat.ID, user.ID, lang); handled || err != nil {
 			return err
 		}
 	}
@@ -278,6 +300,9 @@ func (b *Bot) menuKeyboard(ctx context.Context, userID int64, lang string) *tele
 		}
 		rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_open_app"), WebApp: &telegram.WebAppInfo{URL: b.appURL("")}}})
 	}
+	if b.card(ctx) != nil {
+		rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_premium"), CallbackData: "pay:menu"}})
+	}
 	rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_reminder"), CallbackData: "remind:menu"}})
 	return &telegram.InlineKeyboard{InlineKeyboard: rows}
 }
@@ -306,6 +331,9 @@ func (b *Bot) onCallback(ctx context.Context, q *telegram.CallbackQuery) error {
 	switch data := q.Data; {
 	case strings.HasPrefix(data, "weblogin:"):
 		return b.onWebLoginDecision(ctx, q, user.ID, lang)
+	case strings.HasPrefix(data, "pay:"):
+		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")
+		return b.onPay(ctx, chatID, user.ID, strings.TrimPrefix(data, "pay:"), lang)
 	case data == "remind:menu":
 		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")
 		return b.tg.SendMessage(ctx, chatID, tr(lang, "ask_reminder"), reminderKeyboard(lang))

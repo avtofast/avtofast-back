@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
 )
@@ -105,5 +106,63 @@ func TestCyrillicLanguage(t *testing.T) {
 	}
 	if got := tr(langOz, "rem_due", 3); !strings.HasPrefix(got, "<b>3 та савол</b>") {
 		t.Fatalf("tr(oz, rem_due) = %q", got)
+	}
+}
+
+func TestPremiumStart(t *testing.T) {
+	cases := map[string]struct {
+		rest string
+		ok   bool
+	}{
+		"/start premium":           {"", true},
+		"/start premium_month":     {"month", true},
+		"/start premium_instagram": {"instagram", true},
+		"/start premiumx":          {"", false},
+		"/start instagram":         {"", false},
+		"/start":                   {"", false},
+	}
+	for in, want := range cases {
+		if rest, ok := premiumStart(in); rest != want.rest || ok != want.ok {
+			t.Errorf("premiumStart(%q) = %q, %v", in, rest, ok)
+		}
+	}
+}
+
+func TestDecisionText(t *testing.T) {
+	until := time.Date(2027, 1, 23, 20, 0, 0, 0, time.UTC) // already the 24th in Tashkent
+	ok := DecisionText(&domain.CardPayment{Status: domain.CardApproved, PremiumUntil: &until, Locale: "ru"})
+	if !strings.Contains(ok, "24.01.2027") || !strings.Contains(ok, "подтверждён") {
+		t.Fatalf("approved: %q", ok)
+	}
+	no := DecisionText(&domain.CardPayment{Status: domain.CardRejected, RejectReason: "summa <kam>"})
+	if !strings.Contains(no, "Sabab: summa &lt;kam&gt;") {
+		t.Fatalf("rejected: %q", no)
+	}
+	if got := DecisionText(&domain.CardPayment{Status: domain.CardRejected}); strings.Contains(got, "Sabab") {
+		t.Fatalf("no reason was given: %q", got)
+	}
+}
+
+func TestMoneyAndCard(t *testing.T) {
+	if got := money(1190000); got != "1 190 000" {
+		t.Fatalf("money = %q", got)
+	}
+	if got := money(900); got != "900" {
+		t.Fatalf("money = %q", got)
+	}
+	if got := groupDigits("1111222233334444"); got != "1111 2222 3333 4444" {
+		t.Fatalf("groupDigits = %q", got)
+	}
+}
+
+func TestCardTextInCyrillic(t *testing.T) {
+	got := tr(langOz, "pay_card", 30, "119 000", "1111 2222 3333 4444", "TEST KARTA", "119 000")
+	for _, want := range []string{"<code>1111 2222 3333 4444</code>", "TEST KARTA", "Payme, Click", "<b>30 кун — 119 000 сўм</b>", "Premium"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("%q is missing from %q", want, got)
+		}
+	}
+	if got := tr(langOz, "help"); !strings.Contains(got, "/premium") {
+		t.Errorf("the command was changed: %q", got)
 	}
 }
