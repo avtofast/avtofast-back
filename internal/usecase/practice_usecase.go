@@ -36,6 +36,23 @@ func (u *PracticeUsecase) SetExplainers(audio domain.AudioCatalog, access Explai
 	u.audio, u.access = audio, access
 }
 
+// Audio finds the recordings of questions the learner already has on screen:
+// Premium bought in the middle of a test opens them there and then.
+func (u *PracticeUsecase) Audio(ctx context.Context, userID int64, locale string, ids []string) map[string]string {
+	questions := make([]domain.ClientQuestionPayload, len(ids))
+	for i, id := range ids {
+		questions[i].ID = id
+	}
+	u.addAudio(ctx, userID, locale, questions)
+	out := map[string]string{}
+	for _, q := range questions {
+		if q.AudioURL != "" {
+			out[q.ID] = q.AudioURL
+		}
+	}
+	return out
+}
+
 // addAudio puts the recordings on the questions. Without access a question
 // only says that it has one. Questions work without audio, so an access check
 // that fails leaves it out rather than stopping the session.

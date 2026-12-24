@@ -47,6 +47,7 @@ type MemoryStore struct {
 	UserStats         map[int64]*domain.UserStats
 	SyncEvents        map[string]*domain.SyncEventItem
 	AuditLogs         []*domain.AuditLog
+	Payments          map[string]*domain.Payment // publicID -> payment
 
 	// Caching & Idempotency
 	Idempotency map[string][]byte
@@ -77,6 +78,7 @@ func New() *MemoryStore {
 		UserStats:         make(map[int64]*domain.UserStats),
 		SyncEvents:        make(map[string]*domain.SyncEventItem),
 		AuditLogs:         make([]*domain.AuditLog, 0),
+		Payments:          make(map[string]*domain.Payment),
 		Idempotency:       make(map[string][]byte),
 		Cache:             make(map[string][]byte),
 		RateLimits:        make(map[string]int),

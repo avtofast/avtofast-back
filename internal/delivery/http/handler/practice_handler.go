@@ -2,6 +2,7 @@ package handler
 
 import (
 	"errors"
+	"strings"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
 	"github.com/avtofast/avtofast-back/internal/usecase"
@@ -37,6 +38,15 @@ func (h *PracticeHandler) CreateSession(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusCreated).JSON(res)
+}
+
+// GetAudio: GET /v1/explainers/audio?locale=&ids=a,b → { items: { id: url } }.
+func (h *PracticeHandler) GetAudio(c *fiber.Ctx) error {
+	ids := strings.Split(c.Query("ids"), ",")
+	if len(ids) > 100 {
+		return response.BadRequest(c, "TOO_MANY_IDS", "At most 100 questions at a time", nil)
+	}
+	return c.JSON(fiber.Map{"items": h.practiceUsecase.Audio(c.Context(), c.Locals("userId").(int64), c.Query("locale"), ids)})
 }
 
 func (h *PracticeHandler) SubmitAnswer(c *fiber.Ctx) error {

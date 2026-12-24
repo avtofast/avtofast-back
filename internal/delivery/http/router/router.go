@@ -28,6 +28,7 @@ type Handlers struct {
 	Dashboard *handler.DashboardHandler
 	Sync      *handler.SyncHandler
 	Billing   *handler.BillingHandler
+	Payment   *handler.PaymentHandler
 	Social    *handler.SocialHandler
 	Admin     *handler.AdminHandler
 	Auth      *handler.AuthHandler
@@ -158,6 +159,7 @@ func SetupRoutes(cfg RouterConfig) {
 
 	practice := v1.Group("/practice-sessions", userAuth)
 	practice.Post("", idemp, h.Practice.CreateSession)
+	v1.Get("/explainers/audio", userAuth, h.Practice.GetAudio)
 	practice.Post("/:sessionId/answers", idemp, h.Practice.SubmitAnswer)
 	practice.Post("/:sessionId/complete", idemp, h.Practice.CompleteSession)
 
@@ -185,6 +187,12 @@ func SetupRoutes(cfg RouterConfig) {
 	billing := v1.Group("/billing", userAuth, rateLimiter)
 	billing.Post("/verify", idemp, h.Billing.PostVerify)
 	billing.Post("/restore", idemp, h.Billing.PostRestore)
+	if h.Payment != nil {
+		billing.Post("/payments", middleware.RateLimit(cfg.RateStore, 20, time.Minute), idemp, h.Payment.Start)
+		billing.Get("/payments/:id", h.Payment.Get)
+		// Signed by WLCM, so it needs no session.
+		v1.Post("/webhooks/wlcm", h.Payment.Webhook)
+	}
 
 	// Devices
 	v1.Put("/devices/:deviceId/push-token", userAuth, idemp, h.Billing.PutDevicePushToken)

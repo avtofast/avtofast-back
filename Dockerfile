@@ -24,6 +24,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o /app/bin/
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o /app/bin/token ./cmd/token
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o /app/bin/bot ./cmd/bot
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o /app/bin/admin ./cmd/admin
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o /app/bin/wlcm ./cmd/wlcm
 
 # --- Stage 2: Production Minimal Runtime ---
 FROM alpine:3.20
@@ -44,6 +45,7 @@ COPY --from=builder /app/bin/scraper /app/bin/scraper
 COPY --from=builder /app/bin/token /app/bin/token
 COPY --from=builder /app/bin/bot /app/bin/bot
 COPY --from=builder /app/bin/admin /app/bin/admin
+COPY --from=builder /app/bin/wlcm /app/bin/wlcm
 
 # Copy database migrations and default config
 COPY --from=builder /app/migrations /app/migrations

@@ -14,11 +14,12 @@ import (
 
 // AdminPanelHandler serves docs/ADMIN_API.md.
 type AdminPanelHandler struct {
-	uc *usecase.AdminPanelUsecase
+	payProviders []string
+	uc           *usecase.AdminPanelUsecase
 }
 
 func NewAdminPanelHandler(uc *usecase.AdminPanelUsecase) *AdminPanelHandler {
-	return &AdminPanelHandler{uc: uc}
+	return &AdminPanelHandler{payProviders: []string{}, uc: uc}
 }
 
 // fail maps use case errors onto the API's error envelope.
@@ -227,6 +228,10 @@ func (h *AdminPanelHandler) Plans(c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{"items": p})
 }
 
+// SetPayProviders says which ways to pay are open; none until payments are
+// configured.
+func (h *AdminPanelHandler) SetPayProviders(p []string) { h.payProviders = p }
+
 // PublicPlans: GET /v1/plans, for the learner app's paywall.
 func (h *AdminPanelHandler) PublicPlans(c *fiber.Ctx) error {
 	p, err := h.uc.Plans(c.Context(), true)
@@ -234,7 +239,7 @@ func (h *AdminPanelHandler) PublicPlans(c *fiber.Ctx) error {
 		return h.fail(c, err)
 	}
 	c.Set("Cache-Control", "public, max-age=300")
-	return c.JSON(fiber.Map{"items": p})
+	return c.JSON(fiber.Map{"items": p, "providers": h.payProviders})
 }
 
 func (h *AdminPanelHandler) CreatePlan(c *fiber.Ctx) error {

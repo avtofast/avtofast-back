@@ -91,6 +91,16 @@ type Config struct {
 		BotUsername string `yaml:"bot_username"`
 	} `yaml:"telegram"`
 
+	// WLCM takes the payments (Payme, Click, Uzum). Without all three secrets
+	// nothing is sold and the app says that payment opens soon.
+	WLCM struct {
+		BaseURL       string   `yaml:"base_url"`
+		APIKey        string   `yaml:"-"`
+		APISecret     string   `yaml:"-"`
+		WebhookSecret string   `yaml:"-"`
+		Providers     []string `yaml:"providers"`
+	} `yaml:"wlcm"`
+
 	Rules struct {
 		ExamQuestionCount int `yaml:"exam_question_count"`
 		ExamDurationSec   int `yaml:"exam_duration_sec"`
@@ -138,6 +148,8 @@ func Load(path string) (*Config, error) {
 
 	cfg.AI.TutorModel = "claude-opus-5-5"
 	cfg.Telegram.BotUsername = "avtofast_bot"
+
+	cfg.WLCM.Providers = []string{"payme", "click", "uzum"}
 
 	cfg.Rules.ExamQuestionCount = 20
 	cfg.Rules.ExamDurationSec = 1500 // the official theory exam: 20 questions in 25 minutes
@@ -290,6 +302,17 @@ func Load(path string) (*Config, error) {
 		cfg.Telegram.WebAppURL = u
 	}
 
+	// Payments
+	if u := os.Getenv("WLCM_API_BASE_GATEWAY"); u != "" {
+		cfg.WLCM.BaseURL = u
+	}
+	cfg.WLCM.APIKey = strings.TrimSpace(os.Getenv("WLCM_API_KEY"))
+	cfg.WLCM.APISecret = strings.TrimSpace(os.Getenv("WLCM_API_SECRET"))
+	cfg.WLCM.WebhookSecret = strings.TrimSpace(os.Getenv("WLCM_WEBHOOK_SECRET"))
+	if p := os.Getenv("WLCM_PROVIDERS"); p != "" {
+		cfg.WLCM.Providers = strings.FieldsFunc(p, func(r rune) bool { return r == ',' || r == ' ' })
+	}
+
 	// Exam rules
 	if qCount := os.Getenv("EXAM_QUESTION_COUNT"); qCount != "" {
 		if val, err := strconv.Atoi(qCount); err == nil {
@@ -326,6 +349,11 @@ func Load(path string) (*Config, error) {
 	}
 
 	return cfg, nil
+}
+
+// PaymentsEnabled: every secret a payment needs is there.
+func (c *Config) PaymentsEnabled() bool {
+	return c.WLCM.APIKey != "" && c.WLCM.APISecret != "" && c.WLCM.WebhookSecret != ""
 }
 
 // devJWTSecret signs tokens on a developer machine only. It is public (it is

@@ -23,6 +23,7 @@ import (
 	"github.com/avtofast/avtofast-back/pkg/jwt"
 	"github.com/avtofast/avtofast-back/pkg/logger"
 	"github.com/avtofast/avtofast-back/pkg/telegram"
+	"github.com/avtofast/avtofast-back/pkg/wlcm"
 	"github.com/goccy/go-json"
 	"github.com/gofiber/fiber/v2"
 	goredis "github.com/redis/go-redis/v9"
@@ -69,6 +70,8 @@ func main() {
 	var adminRepo domain.AdminRepository
 	// Browser sign-in links; Postgres only (the bot confirms them).
 	var webLoginRepo domain.WebLoginRepository
+	// Payments; Postgres only.
+	var paymentRepo domain.PaymentRepository
 
 	db, err := postgres.NewPool(ctx, cfg)
 	if err == nil {
@@ -93,6 +96,7 @@ func main() {
 			learningRepo = postgres.NewLearningRepository(db)
 			adminRepo = postgres.NewAdminRepository(db)
 			webLoginRepo = postgres.NewWebLoginRepository(db)
+			paymentRepo = postgres.NewPaymentRepository(db)
 			syncRepo = postgres.NewSyncRepository(
 				db,
 				userRepo.(*postgres.UserRepository),
@@ -216,6 +220,26 @@ func main() {
 		}
 		adminPanel = handler.NewAdminPanelHandler(usecase.NewAdminPanelUsecase(adminRepo, userRepo, dashRepo, learningUsecase, tg, cfg))
 	}
+	// Premium is sold only when the gateway's secrets are set and there is a
+	// database to keep the payments in.
+	var payment *handler.PaymentHandler
+	if cfg.PaymentsEnabled() && paymentRepo != nil && adminPanel != nil {
+		payments := usecase.NewPaymentUsecase(
+			paymentRepo,
+			wlcm.Gateway{Client: wlcm.NewClient(cfg.WLCM.BaseURL, cfg.WLCM.APIKey, cfg.WLCM.APISecret)},
+			adminRepo, userRepo,
+			usecase.PaymentConfig{Providers: cfg.WLCM.Providers, WebAppURL: cfg.Telegram.WebAppURL, BotUsername: cfg.Telegram.BotUsername},
+			log,
+		)
+		payment = handler.NewPaymentHandler(payments, cfg.WLCM.WebhookSecret, log)
+		adminPanel.SetPayProviders(cfg.WLCM.Providers)
+		watchCtx, stopWatch := context.WithCancel(context.Background())
+		defer stopWatch()
+		go payments.Watch(watchCtx, 5*time.Minute)
+		log.Info("Payments enabled", map[string]any{"providers": cfg.WLCM.Providers})
+	} else {
+		log.Info("WLCM is not configured; Premium is not on sale")
+	}
 	topicUsecase := usecase.NewTopicUsecase(contentRepo, practiceRepo, dashRepo)
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
@@ -251,6 +275,7 @@ func main() {
 		Dashboard:    handler.NewDashboardHandler(dashUsecase),
 		Sync:         handler.NewSyncHandler(syncUsecase),
 		Billing:      handler.NewBillingHandler(billingUsecase),
+		Payment:      payment,
 		Social:       handler.NewSocialHandler(cfg),
 		Admin:        handler.NewAdminHandler(adminUsecase),
 		Learning:     handler.NewLearningHandler(learningUsecase),

@@ -27,6 +27,7 @@ const (
 	PrefixRequest   = "req_"
 	PrefixDevice    = "dev_"
 	PrefixPurchase  = "pur_"
+	PrefixPayment   = "pay_"
 	PrefixAnalysis  = "ai_"
 	PrefixAudit     = "aud_"
 )

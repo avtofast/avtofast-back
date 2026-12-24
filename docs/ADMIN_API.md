@@ -226,7 +226,9 @@ Deactivates (`active: false`); plans are never hard-deleted because payments
 refer to them. `200` with the item.
 
 ### `GET /v1/plans` (public, no auth)
-Active plans, sorted, for the learner app's paywall. Same item shape.
+Active plans, sorted, for the learner app's paywall. Same item shape, plus
+`providers` (`["payme", "click", "uzum"]`): the ways to pay, empty until WLCM is
+configured. Buying is `POST /v1/billing/payments`; see docs/PAYMENTS.md.
 
 ## Translations (Uzbek Cyrillic, Russian, Karakalpak)
 
