@@ -14,6 +14,7 @@ import (
 	"github.com/avtofast/avtofast-back/internal/delivery/http/router"
 	"github.com/avtofast/avtofast-back/internal/domain"
 	"github.com/avtofast/avtofast-back/internal/repository/claude"
+	"github.com/avtofast/avtofast-back/internal/repository/files"
 	"github.com/avtofast/avtofast-back/internal/repository/memory"
 	"github.com/avtofast/avtofast-back/internal/repository/postgres"
 	redisrepo "github.com/avtofast/avtofast-back/internal/repository/redis"
@@ -220,6 +221,7 @@ func main() {
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
 	syncUsecase := usecase.NewSyncUsecase(syncRepo, contentRepo, mistakeRepo, dashRepo)
 	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, userRepo)
+	practiceUsecase.SetExplainers(files.NewAudioCatalog("uploads"), billingUsecase)
 	adminUsecase := usecase.NewAdminUsecase(contentRepo, auditRepo, cfg)
 
 	// AI tutor: without a key the endpoint answers 503 rather than guessing.

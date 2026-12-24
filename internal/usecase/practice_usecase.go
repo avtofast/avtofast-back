@@ -21,6 +21,42 @@ type PracticeUsecase struct {
 	// signRepo serves sign practice; nil without Postgres.
 	signRepo domain.RoadSignRepository
 	planner  QuestionPlanner
+	// audio and access serve the spoken explanations; nil without them.
+	audio  domain.AudioCatalog
+	access ExplainerGate
+}
+
+// ExplainerGate says whether a learner may open the audio explanations.
+type ExplainerGate interface {
+	ExplainerAccess(ctx context.Context, userID int64) (domain.ExplainerAccess, error)
+}
+
+// SetExplainers adds spoken explanations to the questions that have one.
+func (u *PracticeUsecase) SetExplainers(audio domain.AudioCatalog, access ExplainerGate) {
+	u.audio, u.access = audio, access
+}
+
+// addAudio puts the recordings on the questions. Without access a question
+// only says that it has one. Questions work without audio, so an access check
+// that fails leaves it out rather than stopping the session.
+func (u *PracticeUsecase) addAudio(ctx context.Context, userID int64, locale string, questions []domain.ClientQuestionPayload) {
+	if u.audio == nil || u.access == nil {
+		return
+	}
+	access, err := u.access.ExplainerAccess(ctx, userID)
+	if err != nil {
+		return
+	}
+	for i := range questions {
+		url := u.audio.AudioURL(questions[i].ID, locale)
+		switch {
+		case url == "":
+		case access.State == domain.ExplainerLocked:
+			questions[i].AudioLocked = true
+		default:
+			questions[i].AudioURL = url
+		}
+	}
 }
 
 // QuestionPlanner chooses the questions for the sessions the learning engine
@@ -251,6 +287,10 @@ func (u *PracticeUsecase) persistSession(
 		} else {
 			clientQuestions = append(clientQuestions, q.ToClientPayload(req.Locale))
 		}
+	}
+
+	if req.Mode != domain.PracticeModeDiagnostic {
+		u.addAudio(ctx, userID, req.Locale, clientQuestions)
 	}
 
 	return &PracticeSessionResponse{

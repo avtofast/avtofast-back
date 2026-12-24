@@ -55,6 +55,15 @@ func (u *BillingUsecase) GetEntitlement(ctx context.Context, userID int64) (*Ent
 	return res, nil
 }
 
+// ExplainerAccess says whether this learner may open the explanations now.
+func (u *BillingUsecase) ExplainerAccess(ctx context.Context, userID int64) (domain.ExplainerAccess, error) {
+	res, err := u.GetEntitlement(ctx, userID)
+	if err != nil {
+		return domain.ExplainerAccess{}, err
+	}
+	return res.Explainers, nil
+}
+
 func (u *BillingUsecase) explainerAccess(ctx context.Context, userID int64, ent *domain.Entitlement) (domain.ExplainerAccess, error) {
 	user, err := u.userRepo.GetByID(ctx, userID)
 	if err != nil {

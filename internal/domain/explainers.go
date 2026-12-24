@@ -44,3 +44,20 @@ func explainerTrialStart(joined time.Time) time.Time {
 	}
 	return joined
 }
+
+// AudioCatalog finds the spoken explanation of a question, "" if there is none.
+type AudioCatalog interface {
+	AudioURL(questionID, locale string) string
+}
+
+// SpokenLanguage is the language the explanations are read in for a locale,
+// "" where they are not recorded. Uzbek sounds the same in either script.
+func SpokenLanguage(locale string) string {
+	switch locale {
+	case LocaleUzLatn, LocaleUzCyrl:
+		return "uz"
+	case LocaleRu:
+		return "ru"
+	}
+	return ""
+}

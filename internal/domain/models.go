@@ -179,6 +179,8 @@ type ClientQuestionPayload struct {
 	Image          *QuestionImage  `json:"image,omitempty"`
 	VideoURL       string          `json:"videoUrl,omitempty"`
 	AudioURL       string          `json:"audioUrl,omitempty"`
+	// AudioLocked: a spoken explanation exists, but it needs Premium.
+	AudioLocked    bool            `json:"audioLocked,omitempty"`
 	Source         *QuestionSource `json:"source,omitempty"`
 	Prompt         string          `json:"prompt"`
 	Choices        []ChoiceItem    `json:"choices"`
