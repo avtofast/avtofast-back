@@ -181,6 +181,10 @@ type ClientQuestionPayload struct {
 	AudioURL       string          `json:"audioUrl,omitempty"`
 	// AudioLocked: a spoken explanation exists, but it needs Premium.
 	AudioLocked    bool            `json:"audioLocked,omitempty"`
+	// ExplainerVideoURL is the filmed explanation, with a voice. VideoURL is
+	// the bank's own short silent clip, which is always free.
+	ExplainerVideoURL    string    `json:"explainerVideoUrl,omitempty"`
+	ExplainerVideoLocked bool      `json:"explainerVideoLocked,omitempty"`
 	Source         *QuestionSource `json:"source,omitempty"`
 	Prompt         string          `json:"prompt"`
 	Choices        []ChoiceItem    `json:"choices"`

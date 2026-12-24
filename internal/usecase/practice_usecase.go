@@ -21,26 +21,29 @@ type PracticeUsecase struct {
 	// signRepo serves sign practice; nil without Postgres.
 	signRepo domain.RoadSignRepository
 	planner  QuestionPlanner
-	// audio and access serve the spoken explanations; nil without them.
-	audio  domain.AudioCatalog
-	access ExplainerGate
+	// explainers and access serve the spoken and filmed explanations; nil
+	// without them.
+	explainers domain.ExplainerCatalog
+	access     ExplainerGate
 }
 
-// ExplainerGate says whether a learner may open the audio explanations.
+// ExplainerGate says whether a learner may open the spoken and filmed
+// explanations.
 type ExplainerGate interface {
 	ExplainerAccess(ctx context.Context, userID int64) (domain.ExplainerAccess, error)
 }
 
-// SetExplainers adds spoken explanations to the questions that have one.
-func (u *PracticeUsecase) SetExplainers(audio domain.AudioCatalog, access ExplainerGate) {
-	u.audio, u.access = audio, access
+// SetExplainers adds spoken and filmed explanations to the questions that have
+// one.
+func (u *PracticeUsecase) SetExplainers(explainers domain.ExplainerCatalog, access ExplainerGate) {
+	u.explainers, u.access = explainers, access
 }
 
-// addAudio puts the recordings on the questions. Without access a question
-// only says that it has one. Questions work without audio, so an access check
-// that fails leaves it out rather than stopping the session.
-func (u *PracticeUsecase) addAudio(ctx context.Context, userID int64, locale string, questions []domain.ClientQuestionPayload) {
-	if u.audio == nil || u.access == nil {
+// addExplainers puts the recordings and films on the questions. Without access
+// a question only says that it has one. Questions work without them, so an
+// access check that fails leaves them out rather than stopping the session.
+func (u *PracticeUsecase) addExplainers(ctx context.Context, userID int64, locale string, questions []domain.ClientQuestionPayload) {
+	if u.explainers == nil || u.access == nil {
 		return
 	}
 	access, err := u.access.ExplainerAccess(ctx, userID)
@@ -48,14 +51,16 @@ func (u *PracticeUsecase) addAudio(ctx context.Context, userID int64, locale str
 		return
 	}
 	for i := range questions {
-		url := u.audio.AudioURL(questions[i].ID, locale)
-		switch {
-		case url == "":
-		case access.State == domain.ExplainerLocked:
-			questions[i].AudioLocked = true
-		default:
-			questions[i].AudioURL = url
+		q := &questions[i]
+		audio, video := u.explainers.AudioURL(q.ID, locale), u.explainers.VideoURL(q.ID, locale)
+		if access.State == domain.ExplainerLocked {
+			q.AudioLocked, q.ExplainerVideoLocked = audio != "", video != ""
+			continue
 		}
+		if audio != "" {
+			q.AudioURL = audio
+		}
+		q.ExplainerVideoURL = video
 	}
 }
 
@@ -290,7 +295,7 @@ func (u *PracticeUsecase) persistSession(
 	}
 
 	if req.Mode != domain.PracticeModeDiagnostic {
-		u.addAudio(ctx, userID, req.Locale, clientQuestions)
+		u.addExplainers(ctx, userID, req.Locale, clientQuestions)
 	}
 
 	return &PracticeSessionResponse{

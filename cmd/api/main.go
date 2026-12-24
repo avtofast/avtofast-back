@@ -229,7 +229,7 @@ func main() {
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
 	syncUsecase := usecase.NewSyncUsecase(syncRepo, contentRepo, mistakeRepo, dashRepo)
 	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, userRepo)
-	practiceUsecase.SetExplainers(files.NewAudioCatalog("uploads"), billingUsecase)
+	practiceUsecase.SetExplainers(files.NewExplainerCatalog("uploads"), billingUsecase)
 	adminUsecase := usecase.NewAdminUsecase(contentRepo, auditRepo, cfg)
 
 	// AI tutor: without a key the endpoint answers 503 rather than guessing.

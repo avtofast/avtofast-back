@@ -45,9 +45,11 @@ func explainerTrialStart(joined time.Time) time.Time {
 	return joined
 }
 
-// AudioCatalog finds the spoken explanation of a question, "" if there is none.
-type AudioCatalog interface {
+// ExplainerCatalog finds the spoken and the filmed explanation of a question,
+// "" if there is none.
+type ExplainerCatalog interface {
 	AudioURL(questionID, locale string) string
+	VideoURL(questionID, locale string) string
 }
 
 // SpokenLanguage is the language the explanations are read in for a locale,
@@ -60,4 +62,19 @@ func SpokenLanguage(locale string) string {
 		return "ru"
 	}
 	return ""
+}
+
+// FilmedLanguages are the versions of a film to look for, best first. A film
+// has words on screen, so Cyrillic Uzbek has its own; until that one is made
+// the Latin film, with the same voice, stands in.
+func FilmedLanguages(locale string) []string {
+	switch locale {
+	case LocaleUzLatn:
+		return []string{"uz"}
+	case LocaleUzCyrl:
+		return []string{"oz", "uz"}
+	case LocaleRu:
+		return []string{"ru"}
+	}
+	return nil
 }

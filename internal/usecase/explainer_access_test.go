@@ -60,11 +60,12 @@ func TestExplainerAccessFollowsJoinDateAndPremium(t *testing.T) {
 	assert.Equal(t, domain.ExplainerPremium, state(now.AddDate(0, 0, -4)))
 }
 
-type audioStub map[string]string
+type explainerStub map[string]string
 
-func (a audioStub) AudioURL(id, locale string) string { return a[id+"|"+locale] }
+func (a explainerStub) AudioURL(id, locale string) string { return a[id+"|"+locale] }
+func (a explainerStub) VideoURL(id, locale string) string { return a["film "+id+"|"+locale] }
 
-func TestSessionCarriesAudioOnlyWithAccess(t *testing.T) {
+func TestSessionCarriesExplainersOnlyWithAccess(t *testing.T) {
 	ctx := context.Background()
 	mem, _ := setupTestEnvironment(t)
 	user, err := mem.GetOrCreateByProvider(ctx, "telegram", "2", "", "", "Learner")
@@ -73,7 +74,7 @@ func TestSessionCarriesAudioOnlyWithAccess(t *testing.T) {
 	domain.ExplainerTrialFrom = time.Now().AddDate(0, -2, 0)
 
 	uc := usecase.NewPracticeUsecase(mem, mem, mem, mem, mem)
-	uc.SetExplainers(audioStub{"q-001|" + domain.LocaleUzLatn: "/medias/x.m4a"}, usecase.NewBillingUsecase(mem, mem, mem))
+	uc.SetExplainers(explainerStub{"q-001|" + domain.LocaleUzLatn: "/medias/x.m4a", "film q-001|" + domain.LocaleUzLatn: "/medias/x.mp4"}, usecase.NewBillingUsecase(mem, mem, mem))
 	questions := func(joined time.Time, locale string) map[string]domain.ClientQuestionPayload {
 		user.CreatedAt = joined
 		mem.Users[user.ID] = user
@@ -88,12 +89,18 @@ func TestSessionCarriesAudioOnlyWithAccess(t *testing.T) {
 	open := questions(time.Now(), domain.LocaleUzLatn)
 	assert.Equal(t, "/medias/x.m4a", open["q-001"].AudioURL)
 	assert.False(t, open["q-001"].AudioLocked)
+	assert.Equal(t, "/medias/x.mp4", open["q-001"].ExplainerVideoURL)
+	assert.False(t, open["q-001"].ExplainerVideoLocked)
+	assert.Empty(t, open["q-002"].ExplainerVideoURL)
 	assert.Empty(t, open["q-002"].AudioURL)
 	assert.False(t, open["q-002"].AudioLocked)
 
 	over := questions(time.Now().AddDate(0, 0, -10), domain.LocaleUzLatn)
 	assert.Empty(t, over["q-001"].AudioURL, "the address is not given away after the trial")
 	assert.True(t, over["q-001"].AudioLocked)
+	assert.Empty(t, over["q-001"].ExplainerVideoURL)
+	assert.True(t, over["q-001"].ExplainerVideoLocked)
+	assert.False(t, over["q-002"].ExplainerVideoLocked)
 	assert.False(t, over["q-002"].AudioLocked)
 
 	assert.Empty(t, questions(time.Now(), domain.LocaleRu)["q-001"].AudioURL)
