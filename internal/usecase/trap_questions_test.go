@@ -57,7 +57,7 @@ type trapEnv struct {
 func newTrapEnv(t *testing.T) *trapEnv {
 	mem, cfg := setupTestEnvironment(t)
 	repo := &trapAnswers{known: map[int64]map[int64]bool{}}
-	learning := usecase.NewLearningUsecase(repo, mem, mem, mem, cfg)
+	learning := usecase.NewLearningUsecase(repo, mem, mem, mem, mem, cfg)
 	practice := usecase.NewPracticeUsecase(mem, mem, mem, mem, mem)
 	practice.SetPlanner(learning)
 	return &trapEnv{mem: mem, repo: repo, learning: learning, practice: practice}

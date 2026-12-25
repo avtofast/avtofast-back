@@ -61,7 +61,7 @@ func (r *BotRepository) DueReminders(ctx context.Context, hhmm string, today str
 	const query = `SELECT b.user_id, b.chat_id, split_part(u.display_name, ' ', 1),
 	                      (SELECT COUNT(*) FROM user_mistakes um WHERE um.user_id = b.user_id AND um.next_review_at <= NOW()),
 	                      COALESCE(s.streak_days, 0),
-	                      COALESCE(o.daily_question_goal, 10),
+	                      COALESCE(o.daily_question_goal, 20),
 	                      EXISTS (SELECT 1 FROM user_diagnostics d WHERE d.user_id = b.user_id),
 	                      COALESCE(up.locale, ''), COALESCE(b.language_code, '')
 	               FROM bot_users b

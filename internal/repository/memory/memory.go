@@ -47,6 +47,7 @@ type MemoryStore struct {
 	UserStats         map[int64]*domain.UserStats
 	SyncEvents        map[string]*domain.SyncEventItem
 	AuditLogs         []*domain.AuditLog
+	ExplainerOpens    map[int64]map[string]time.Time // userID -> questionID -> opened at
 
 	// Caching & Idempotency
 	Idempotency map[string][]byte
@@ -77,6 +78,7 @@ func New() *MemoryStore {
 		UserStats:         make(map[int64]*domain.UserStats),
 		SyncEvents:        make(map[string]*domain.SyncEventItem),
 		AuditLogs:         make([]*domain.AuditLog, 0),
+		ExplainerOpens:    make(map[int64]map[string]time.Time),
 		Idempotency:       make(map[string][]byte),
 		Cache:             make(map[string][]byte),
 		RateLimits:        make(map[string]int),
@@ -94,9 +96,55 @@ var _ domain.MistakeRepository = (*MemoryStore)(nil)
 var _ domain.DashboardRepository = (*MemoryStore)(nil)
 var _ domain.SyncRepository = (*MemoryStore)(nil)
 var _ domain.AuditRepository = (*MemoryStore)(nil)
+var _ domain.ExplainerOpenRepository = (*MemoryStore)(nil)
 var _ domain.IdempotencyStore = (*MemoryStore)(nil)
 var _ domain.RateLimiterStore = (*MemoryStore)(nil)
 var _ domain.CacheStore = (*MemoryStore)(nil)
+
+// Explanations opened for free
+func (m *MemoryStore) explainerUse(userID int64, today time.Time) domain.ExplainerUse {
+	use := domain.ExplainerUse{Total: len(m.ExplainerOpens[userID])}
+	for _, at := range m.ExplainerOpens[userID] {
+		if !at.Before(today) {
+			use.Today++
+		}
+	}
+	return use
+}
+
+func (m *MemoryStore) ExplainerUse(ctx context.Context, userID int64, today time.Time) (domain.ExplainerUse, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	return m.explainerUse(userID, today), nil
+}
+
+func (m *MemoryStore) OpenedExplainers(ctx context.Context, userID int64, questionIDs []string) (map[string]bool, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	open := map[string]bool{}
+	for _, id := range questionIDs {
+		if _, ok := m.ExplainerOpens[userID][id]; ok {
+			open[id] = true
+		}
+	}
+	return open, nil
+}
+
+func (m *MemoryStore) OpenExplainer(ctx context.Context, userID int64, questionID string, today time.Time) (bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, ok := m.ExplainerOpens[userID][questionID]; ok {
+		return true, nil
+	}
+	if domain.NewExplainerAccess(false, m.explainerUse(userID, today)).FreeLeft == 0 {
+		return false, nil
+	}
+	if m.ExplainerOpens[userID] == nil {
+		m.ExplainerOpens[userID] = map[string]time.Time{}
+	}
+	m.ExplainerOpens[userID][questionID] = time.Now()
+	return true, nil
+}
 
 // User Repository
 func (m *MemoryStore) GetByID(ctx context.Context, id int64) (*domain.User, error) {
@@ -211,6 +259,7 @@ func (m *MemoryStore) DeleteUser(ctx context.Context, userID int64) error {
 	delete(m.NotificationPrefs, userID)
 	delete(m.Entitlements, userID)
 	delete(m.UserStats, userID)
+	delete(m.ExplainerOpens, userID)
 
 	for publicID, device := range m.Devices {
 		if device.UserID == userID {

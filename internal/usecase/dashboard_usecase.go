@@ -27,10 +27,7 @@ func (u *DashboardUsecase) GetDashboard(ctx context.Context, userID int64) (*dom
 	}
 
 	onboarding, _ := u.userRepo.GetOnboarding(ctx, userID)
-	targetDaily := 10
-	if onboarding != nil && onboarding.DailyQuestionGoal > 0 {
-		targetDaily = onboarding.DailyQuestionGoal
-	}
+	targetDaily := onboarding.DailyGoal()
 
 	// The review queue is a headline number on two screens, so it is counted
 	// in full rather than capped at a page of results.

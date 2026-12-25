@@ -11,15 +11,15 @@ import (
 type BillingUsecase struct {
 	entRepo    domain.EntitlementRepository
 	deviceRepo domain.DeviceRepository
-	userRepo   domain.UserRepository
+	opens      domain.ExplainerOpenRepository
 }
 
 func NewBillingUsecase(
 	entRepo domain.EntitlementRepository,
 	deviceRepo domain.DeviceRepository,
-	userRepo domain.UserRepository,
+	opens domain.ExplainerOpenRepository,
 ) *BillingUsecase {
-	return &BillingUsecase{entRepo: entRepo, deviceRepo: deviceRepo, userRepo: userRepo}
+	return &BillingUsecase{entRepo: entRepo, deviceRepo: deviceRepo, opens: opens}
 }
 
 type EntitlementResponse struct {
@@ -65,15 +65,40 @@ func (u *BillingUsecase) ExplainerAccess(ctx context.Context, userID int64) (dom
 }
 
 func (u *BillingUsecase) explainerAccess(ctx context.Context, userID int64, ent *domain.Entitlement) (domain.ExplainerAccess, error) {
-	user, err := u.userRepo.GetByID(ctx, userID)
+	if ent.Tier == domain.TierPremium && ent.Status == "active" {
+		return domain.NewExplainerAccess(true, domain.ExplainerUse{}), nil
+	}
+	use, err := u.opens.ExplainerUse(ctx, userID, domain.StartOfDay(time.Now()))
 	if err != nil {
 		return domain.ExplainerAccess{}, err
 	}
-	if user == nil {
-		return domain.ExplainerAccess{}, errors.New("user not found")
+	return domain.NewExplainerAccess(false, use), nil
+}
+
+// OpenedExplainers says which of these questions the learner has already
+// opened for free.
+func (u *BillingUsecase) OpenedExplainers(ctx context.Context, userID int64, questionIDs []string) (map[string]bool, error) {
+	return u.opens.OpenedExplainers(ctx, userID, questionIDs)
+}
+
+// ErrExplainerLocked: the free questions are used up and there is no Premium.
+var ErrExplainerLocked = errors.New("the free explanations are used up for now")
+
+// OpenExplainer opens one question's explanations, taking it off the free
+// allowance unless the learner has Premium, and returns what is left.
+func (u *BillingUsecase) OpenExplainer(ctx context.Context, userID int64, questionID string) (domain.ExplainerAccess, error) {
+	access, err := u.ExplainerAccess(ctx, userID)
+	if err != nil || access.State == domain.ExplainerPremium {
+		return access, err
 	}
-	premium := ent.Tier == domain.TierPremium && ent.Status == "active"
-	return domain.NewExplainerAccess(premium, user.CreatedAt, time.Now()), nil
+	open, err := u.opens.OpenExplainer(ctx, userID, questionID, domain.StartOfDay(time.Now()))
+	if err != nil {
+		return access, err
+	}
+	if !open {
+		return access, ErrExplainerLocked
+	}
+	return u.ExplainerAccess(ctx, userID)
 }
 
 type BillingVerifyRequest struct {

@@ -114,6 +114,26 @@ func (h *ProfileHandler) PutOnboarding(c *fiber.Ctx) error {
 	return c.JSON(ob)
 }
 
+// PutDailyGoal changes how many questions a day the learner aims for, and with
+// it the length of the day's lesson.
+func (h *ProfileHandler) PutDailyGoal(c *fiber.Ctx) error {
+	userID := c.Locals("userId").(int64)
+	var req struct {
+		Questions int `json:"questions"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return response.BadRequest(c, "INVALID_BODY", "Invalid JSON payload", nil)
+	}
+	if req.Questions < 1 || req.Questions > domain.MaxDailyGoal {
+		return response.BadRequest(c, "INVALID_GOAL", "questions must be between 1 and 100", nil)
+	}
+	ob, err := h.profileUsecase.SetDailyGoal(c.Context(), userID, req.Questions)
+	if err != nil {
+		return response.Internal(c, "Failed to save the daily goal")
+	}
+	return c.JSON(ob)
+}
+
 type PatchPreferencesRequest struct {
 	Locale                string `json:"locale"`
 	Theme                 string `json:"theme"`

@@ -1,48 +1,73 @@
 package domain
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
-// ExplainerTrialDays is how long everyone has the spoken and animated
-// explanations for free. After that they are Premium.
-const ExplainerTrialDays = 3
+// Without Premium a learner opens the spoken and filmed explanations of this
+// many questions, on whatever days they like, and after those of one more
+// question a day. Counted in questions, not days: somebody who signs up and
+// comes back a week later still has all of them.
+const (
+	ExplainerFreeQuestions = 10
+	ExplainerFreePerDay    = 1
+)
 
-// ExplainerTrialFrom is when the trial was introduced. Learners who joined
-// earlier start theirs then, not on the day they signed up.
-var ExplainerTrialFrom = time.Date(2026, 12, 24, 0, 0, 0, 0, time.FixedZone("UZT", 5*60*60))
-
-// Why a learner can, or cannot, open the explanations.
+// Why a learner can, or cannot, open one more question's explanations.
 const (
 	ExplainerPremium = "premium"
-	ExplainerTrial   = "trial"
+	ExplainerFree    = "free"
 	ExplainerLocked  = "locked"
 )
 
 type ExplainerAccess struct {
-	State       string    `json:"state"`
-	TrialEndsAt time.Time `json:"trialEndsAt"`
+	State string `json:"state"`
+	// FreeLeft is how many more questions can be opened now, without Premium.
+	FreeLeft int `json:"freeLeft"`
+	// Daily: the first ones are used up, it is one a day from here.
+	Daily bool `json:"daily"`
 }
 
-// NewExplainerAccess applies the trial rule at one moment.
-func NewExplainerAccess(premium bool, joined, now time.Time) ExplainerAccess {
-	a := ExplainerAccess{
-		State:       ExplainerLocked,
-		TrialEndsAt: explainerTrialStart(joined).AddDate(0, 0, ExplainerTrialDays).UTC(),
+// ExplainerUse is how many questions a learner has opened for free: ever, and
+// since the start of today.
+type ExplainerUse struct {
+	Total, Today int
+}
+
+// NewExplainerAccess applies the free allowance. A day on which one of the
+// first ones was opened is not also a day for the daily one.
+func NewExplainerAccess(premium bool, use ExplainerUse) ExplainerAccess {
+	if premium {
+		return ExplainerAccess{State: ExplainerPremium}
 	}
-	switch {
-	case premium:
-		a.State = ExplainerPremium
-	case now.Before(a.TrialEndsAt):
-		a.State = ExplainerTrial
+	a := ExplainerAccess{State: ExplainerLocked, Daily: use.Total >= ExplainerFreeQuestions}
+	if a.Daily {
+		a.FreeLeft = max(0, ExplainerFreePerDay-use.Today)
+	} else {
+		a.FreeLeft = ExplainerFreeQuestions - use.Total
+	}
+	if a.FreeLeft > 0 {
+		a.State = ExplainerFree
 	}
 	return a
 }
 
-// explainerTrialStart is when this learner's trial began.
-func explainerTrialStart(joined time.Time) time.Time {
-	if joined.Before(ExplainerTrialFrom) {
-		return ExplainerTrialFrom
-	}
-	return joined
+// StartOfDay is when the learners' day began.
+func StartOfDay(now time.Time) time.Time {
+	local := now.In(LearnerZone)
+	return time.Date(local.Year(), local.Month(), local.Day(), 0, 0, 0, 0, LearnerZone)
+}
+
+// ExplainerOpenRepository keeps the questions opened for free. today is the
+// start of the learner's day.
+type ExplainerOpenRepository interface {
+	ExplainerUse(ctx context.Context, userID int64, today time.Time) (ExplainerUse, error)
+	// OpenedExplainers says which of these questions are already open.
+	OpenedExplainers(ctx context.Context, userID int64, questionIDs []string) (map[string]bool, error)
+	// OpenExplainer opens a question if the allowance has room, and says
+	// whether it is open. Two at once cannot both take the last one.
+	OpenExplainer(ctx context.Context, userID int64, questionID string, today time.Time) (bool, error)
 }
 
 // ExplainerCatalog finds the spoken and the filmed explanation of a question,

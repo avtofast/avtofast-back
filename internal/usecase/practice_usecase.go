@@ -27,10 +27,11 @@ type PracticeUsecase struct {
 	access     ExplainerGate
 }
 
-// ExplainerGate says whether a learner may open the spoken and filmed
-// explanations.
+// ExplainerGate decides who may open the spoken and filmed explanations.
 type ExplainerGate interface {
 	ExplainerAccess(ctx context.Context, userID int64) (domain.ExplainerAccess, error)
+	OpenedExplainers(ctx context.Context, userID int64, questionIDs []string) (map[string]bool, error)
+	OpenExplainer(ctx context.Context, userID int64, questionID string) (domain.ExplainerAccess, error)
 }
 
 // SetExplainers adds spoken and filmed explanations to the questions that have
@@ -39,9 +40,10 @@ func (u *PracticeUsecase) SetExplainers(explainers domain.ExplainerCatalog, acce
 	u.explainers, u.access = explainers, access
 }
 
-// addExplainers puts the recordings and films on the questions. Without access
-// a question only says that it has one. Questions work without them, so an
-// access check that fails leaves them out rather than stopping the session.
+// addExplainers puts the recordings and films on the questions. One the
+// learner has not opened yet only says that it is there; OpenExplainer gives
+// its address. Questions work without them, so an access check that fails
+// leaves them out rather than stopping the session.
 func (u *PracticeUsecase) addExplainers(ctx context.Context, userID int64, locale string, questions []domain.ClientQuestionPayload) {
 	if u.explainers == nil || u.access == nil {
 		return
@@ -50,10 +52,21 @@ func (u *PracticeUsecase) addExplainers(ctx context.Context, userID int64, local
 	if err != nil {
 		return
 	}
+	premium := access.State == domain.ExplainerPremium
+	var opened map[string]bool
+	if !premium {
+		ids := make([]string, len(questions))
+		for i := range questions {
+			ids[i] = questions[i].ID
+		}
+		if opened, err = u.access.OpenedExplainers(ctx, userID, ids); err != nil {
+			return
+		}
+	}
 	for i := range questions {
 		q := &questions[i]
 		audio, video := u.explainers.AudioURL(q.ID, locale), u.explainers.VideoURL(q.ID, locale)
-		if access.State == domain.ExplainerLocked {
+		if !premium && !opened[q.ID] {
 			q.AudioLocked, q.ExplainerVideoLocked = audio != "", video != ""
 			continue
 		}
@@ -62,6 +75,37 @@ func (u *PracticeUsecase) addExplainers(ctx context.Context, userID int64, local
 		}
 		q.ExplainerVideoURL = video
 	}
+}
+
+// OpenedExplainer is one question's explanations, and what the learner can
+// still open after it.
+type OpenedExplainer struct {
+	AudioURL string                 `json:"audioUrl,omitempty"`
+	VideoURL string                 `json:"videoUrl,omitempty"`
+	Access   domain.ExplainerAccess `json:"access"`
+}
+
+// ErrNoExplainer: this question has no recording and no film in this language.
+var ErrNoExplainer = errors.New("this question has no audio or video explanation")
+
+// OpenExplainer opens a question's explanations for good. Without Premium it
+// takes one off the free allowance; ErrExplainerLocked when none is left.
+func (u *PracticeUsecase) OpenExplainer(ctx context.Context, userID int64, questionID, locale string) (*OpenedExplainer, error) {
+	if u.explainers == nil || u.access == nil {
+		return nil, ErrNoExplainer
+	}
+	if locale == "" {
+		locale = domain.LocaleUzLatn
+	}
+	res := &OpenedExplainer{AudioURL: u.explainers.AudioURL(questionID, locale), VideoURL: u.explainers.VideoURL(questionID, locale)}
+	if res.AudioURL == "" && res.VideoURL == "" {
+		return nil, ErrNoExplainer
+	}
+	var err error
+	if res.Access, err = u.access.OpenExplainer(ctx, userID, questionID); err != nil {
+		return nil, err
+	}
+	return res, nil
 }
 
 // QuestionPlanner chooses the questions for the sessions the learning engine
@@ -132,7 +176,11 @@ type PracticeSessionResponse struct {
 }
 
 func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req CreatePracticeSessionRequest) (*PracticeSessionResponse, error) {
-	if req.QuestionCount <= 0 || req.QuestionCount > 50 {
+	// A lesson without a size is as long as the learner's daily goal, which
+	// the planner knows.
+	if req.Mode == domain.PracticeModeLesson {
+		req.QuestionCount = min(max(req.QuestionCount, 0), domain.MaxDailyGoal)
+	} else if req.QuestionCount <= 0 || req.QuestionCount > 50 {
 		req.QuestionCount = 10
 	}
 	if req.Locale == "" {

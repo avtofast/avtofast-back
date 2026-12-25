@@ -128,6 +128,7 @@ func SetupRoutes(cfg RouterConfig) {
 	me.Patch("", idemp, h.Profile.PatchMe)
 	me.Delete("", h.Profile.DeleteMe)
 	me.Put("/onboarding", idemp, h.Profile.PutOnboarding)
+	me.Put("/daily-goal", idemp, h.Profile.PutDailyGoal)
 	me.Patch("/preferences", idemp, h.Profile.PatchPreferences)
 	me.Get("/notification-preferences", h.Profile.GetNotificationPreferences)
 	me.Patch("/notification-preferences", idemp, h.Profile.PatchNotificationPreferences)
@@ -161,6 +162,8 @@ func SetupRoutes(cfg RouterConfig) {
 	practice.Post("", idemp, h.Practice.CreateSession)
 	practice.Post("/:sessionId/answers", idemp, h.Practice.SubmitAnswer)
 	practice.Post("/:sessionId/complete", idemp, h.Practice.CompleteSession)
+	// Opening the same question again costs nothing, so no idempotency key.
+	v1.Post("/explainers/:questionId/open", userAuth, h.Practice.OpenExplainer)
 
 	// Mistake Review Queue
 	v1.Get("/review/mistakes", userAuth, h.Review.GetMistakes)

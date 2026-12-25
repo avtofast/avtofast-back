@@ -24,7 +24,6 @@ import (
 
 // Lesson make-up for "Bugungi dars".
 const (
-	LessonSize          = 20
 	lessonReviewShare   = 0.3 // due mistakes
 	lessonFocusShare    = 0.5 // weakest topics
 	lessonFocusTopics   = 2
@@ -42,6 +41,7 @@ var (
 
 type LearningUsecase struct {
 	learnRepo   domain.LearningRepository // nil without Postgres
+	userRepo    domain.UserRepository     // for the daily goal
 	contentRepo domain.ContentRepository
 	mistakeRepo domain.MistakeRepository
 	practice    domain.PracticeRepository
@@ -56,6 +56,7 @@ type LearningUsecase struct {
 
 func NewLearningUsecase(
 	learnRepo domain.LearningRepository,
+	userRepo domain.UserRepository,
 	contentRepo domain.ContentRepository,
 	mistakeRepo domain.MistakeRepository,
 	practice domain.PracticeRepository,
@@ -63,6 +64,7 @@ func NewLearningUsecase(
 ) *LearningUsecase {
 	return &LearningUsecase{
 		learnRepo:   learnRepo,
+		userRepo:    userRepo,
 		contentRepo: contentRepo,
 		mistakeRepo: mistakeRepo,
 		practice:    practice,
@@ -219,10 +221,12 @@ func (u *LearningUsecase) DiagnosticQuestions(ctx context.Context, userID int64,
 }
 
 // LessonQuestions: "Bugungi dars" — due mistakes, then the weakest topics,
-// then a mix from the rest, shuffled together.
+// then a mix from the rest, shuffled together. Without a size it is as long as
+// the learner's daily goal.
 func (u *LearningUsecase) LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error) {
-	if size <= 0 || size > 50 {
-		size = LessonSize
+	if size <= 0 || size > domain.MaxDailyGoal {
+		goal, _ := u.userRepo.GetOnboarding(ctx, userID)
+		size = min(goal.DailyGoal(), domain.MaxDailyGoal)
 	}
 	picked := map[int64]bool{}
 	var out []*domain.Question

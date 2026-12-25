@@ -70,6 +70,8 @@ func main() {
 	var adminRepo domain.AdminRepository
 	// Browser sign-in links; Postgres only (the bot confirms them).
 	var webLoginRepo domain.WebLoginRepository
+	// The explanations each learner opened for free.
+	var explainerOpens domain.ExplainerOpenRepository
 
 	db, err := postgres.NewPool(ctx, cfg)
 	if err == nil {
@@ -94,6 +96,7 @@ func main() {
 			learningRepo = postgres.NewLearningRepository(db)
 			adminRepo = postgres.NewAdminRepository(db)
 			webLoginRepo = postgres.NewWebLoginRepository(db)
+			explainerOpens = postgres.NewExplainerOpenRepository(db)
 			syncRepo = postgres.NewSyncRepository(
 				db,
 				userRepo.(*postgres.UserRepository),
@@ -118,6 +121,7 @@ func main() {
 		entRepo = mem
 		deviceRepo = mem
 		auditRepo = mem
+		explainerOpens = mem
 
 		// Seed active pack in memory
 		now := time.Now().UTC()
@@ -198,7 +202,7 @@ func main() {
 	practiceUsecase := usecase.NewPracticeUsecase(practiceRepo, contentRepo, mistakeRepo, dashRepo, entRepo)
 	practiceUsecase.SetTicketRepository(ticketRepo)
 	practiceUsecase.SetRoadSignRepository(roadSignRepo)
-	learningUsecase := usecase.NewLearningUsecase(learningRepo, contentRepo, mistakeRepo, practiceRepo, cfg)
+	learningUsecase := usecase.NewLearningUsecase(learningRepo, userRepo, contentRepo, mistakeRepo, practiceRepo, cfg)
 	practiceUsecase.SetPlanner(learningUsecase)
 	// The admin panel sends sign-in codes through the bot.
 	var translations *handler.TranslationHandler
@@ -228,7 +232,7 @@ func main() {
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
 	syncUsecase := usecase.NewSyncUsecase(syncRepo, contentRepo, mistakeRepo, dashRepo)
-	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, userRepo)
+	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, explainerOpens)
 	practiceUsecase.SetExplainers(files.NewExplainerCatalog("uploads"), billingUsecase)
 	adminUsecase := usecase.NewAdminUsecase(contentRepo, auditRepo, cfg)
 

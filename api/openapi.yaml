@@ -125,6 +125,15 @@ paths:
       responses:
         '200':
           description: Onboarding saved
+  /me/daily-goal:
+    put:
+      summary: Change the daily goal
+      description: '`questions`, 1 to 100. The day''s lesson is as long as the goal.'
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Onboarding with the new goal
   /me/preferences:
     patch:
       summary: Update preferences
@@ -364,9 +373,31 @@ paths:
       responses:
         '200':
           description: >-
-            Entitlement summary. `explainers.state` is `premium`, `trial` or
-            `locked` for the audio and video explanations; the trial ends at
-            `trialEndsAt`.
+            Entitlement summary. `explainers.state` is `premium`, `free` or
+            `locked` for the audio and video explanations. Without Premium
+            the first 10 questions are free, then one a day: `freeLeft` more
+            can be opened now, and `daily` says the first 10 are used up.
+  /explainers/{questionId}/open:
+    post:
+      summary: Open a question's audio and video explanations
+      description: >-
+        Takes one off the free allowance unless the learner has Premium. An
+        opened question stays open; opening it again costs nothing.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: questionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: '`audioUrl`, `videoUrl` (where there is one) and the updated `access`'
+        '403':
+          description: '`EXPLAINER_LOCKED`: nothing free is left for now'
+        '404':
+          description: The question has no audio or video in this language
   /billing/verify:
     post:
       summary: Verify store purchase receipt

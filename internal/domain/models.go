@@ -74,6 +74,28 @@ type User struct {
 	UpdatedAt   time.Time `json:"updatedAt"`
 }
 
+// The daily goal, in questions: the default until the learner chooses, and the
+// most that can be asked for. Today's lesson is as long as the goal.
+const (
+	DefaultDailyGoal = 20
+	MaxDailyGoal     = 100
+)
+
+// StudyMinutes is about how long that many questions take with their
+// explanations, at 45 seconds each. The app offers 15, 30 and 60 minutes as
+// 20, 40 and 80 questions.
+func StudyMinutes(questions int) int {
+	return max(1, (questions*3+2)/4)
+}
+
+// DailyGoal is the learner's goal, or the default when none was chosen.
+func (o *UserOnboarding) DailyGoal() int {
+	if o == nil || o.DailyQuestionGoal <= 0 {
+		return DefaultDailyGoal
+	}
+	return o.DailyQuestionGoal
+}
+
 type UserOnboarding struct {
 	ID                int64  `json:"-"`
 	UserID            int64  `json:"-"`
@@ -171,24 +193,25 @@ type Question struct {
 
 // ClientQuestionPayload returns targeted translation with media, choices and explanation
 type ClientQuestionPayload struct {
-	ID             string          `json:"id"`
-	PackId         string          `json:"packId"`
-	ContentVersion string          `json:"contentVersion"`
-	Category       string          `json:"category"`
-	Difficulty     string          `json:"difficulty"`
-	Image          *QuestionImage  `json:"image,omitempty"`
-	AudioURL       string          `json:"audioUrl,omitempty"`
-	// AudioLocked: a spoken explanation exists, but it needs Premium.
-	AudioLocked    bool            `json:"audioLocked,omitempty"`
+	ID             string         `json:"id"`
+	PackId         string         `json:"packId"`
+	ContentVersion string         `json:"contentVersion"`
+	Category       string         `json:"category"`
+	Difficulty     string         `json:"difficulty"`
+	Image          *QuestionImage `json:"image,omitempty"`
+	AudioURL       string         `json:"audioUrl,omitempty"`
+	// AudioLocked: a spoken explanation exists, but this learner has not
+	// opened it (POST /explainers/{id}/open).
+	AudioLocked bool `json:"audioLocked,omitempty"`
 	// ExplainerVideoURL is our own filmed explanation. The bank's short clips
 	// (Question.VideoURL) carry another product's watermark and never go out.
-	ExplainerVideoURL    string    `json:"explainerVideoUrl,omitempty"`
-	ExplainerVideoLocked bool      `json:"explainerVideoLocked,omitempty"`
-	Source         *QuestionSource `json:"source,omitempty"`
-	Prompt         string          `json:"prompt"`
-	Choices        []ChoiceItem    `json:"choices"`
-	CorrectChoiceID string         `json:"correctChoiceId,omitempty"`
-	Explanation    string          `json:"explanation,omitempty"`
+	ExplainerVideoURL    string          `json:"explainerVideoUrl,omitempty"`
+	ExplainerVideoLocked bool            `json:"explainerVideoLocked,omitempty"`
+	Source               *QuestionSource `json:"source,omitempty"`
+	Prompt               string          `json:"prompt"`
+	Choices              []ChoiceItem    `json:"choices"`
+	CorrectChoiceID      string          `json:"correctChoiceId,omitempty"`
+	Explanation          string          `json:"explanation,omitempty"`
 }
 
 // MediaMountPath is where question media is served from. Media is stored with
@@ -237,18 +260,18 @@ func (q *Question) ToClientPayload(locale string) ClientQuestionPayload {
 	}
 
 	return ClientQuestionPayload{
-		ID:             q.PublicID,
-		PackId:         q.PackID,
-		ContentVersion: q.ContentVersion,
-		Category:       q.Category,
-		Difficulty:     q.Difficulty,
-		Image:          image,
-		AudioURL:       PublicMediaPath(q.AudioURL),
-		Source:         q.Source,
-		Prompt:         tr.Prompt,
-		Choices:        tr.Choices,
+		ID:              q.PublicID,
+		PackId:          q.PackID,
+		ContentVersion:  q.ContentVersion,
+		Category:        q.Category,
+		Difficulty:      q.Difficulty,
+		Image:           image,
+		AudioURL:        PublicMediaPath(q.AudioURL),
+		Source:          q.Source,
+		Prompt:          tr.Prompt,
+		Choices:         tr.Choices,
 		CorrectChoiceID: q.CorrectChoiceID,
-		Explanation:    tr.Explanation,
+		Explanation:     tr.Explanation,
 	}
 }
 
@@ -418,7 +441,7 @@ type UserStats struct {
 // how it is cut into numbered tests, and how far the learner has got through
 // them.
 type TopicSummary struct {
-	Category      string `json:"category"`
+	Category string `json:"category"`
 	// Title, group and source come from the syllabus (Topics), so a client
 	// can list topics without its own copy of their names.
 	Title         string `json:"title"`

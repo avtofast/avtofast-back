@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
 	"github.com/avtofast/avtofast-back/pkg/id"
@@ -152,6 +153,29 @@ func (u *ProfileUsecase) SaveOnboarding(ctx context.Context, userID int64, ob *d
 	}
 	ob.UserID = userID
 	return u.userRepo.SaveOnboarding(ctx, ob)
+}
+
+// SetDailyGoal changes only how much the learner wants to do a day. Somebody
+// who skipped the onboarding gets the answers the app offers by default.
+func (u *ProfileUsecase) SetDailyGoal(ctx context.Context, userID int64, questions int) (*domain.UserOnboarding, error) {
+	saved, err := u.userRepo.GetOnboarding(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	ob := domain.UserOnboarding{
+		AcquisitionSource: "other",
+		KnowledgeLevel:    "beginner",
+		Locale:            domain.LocaleUzLatn,
+		TargetExamDate:    time.Now().In(domain.LearnerZone).AddDate(0, 0, 21).Format("2006-01-02"),
+	}
+	if saved != nil {
+		ob = *saved
+	}
+	ob.DailyQuestionGoal = questions
+	if err := u.SaveOnboarding(ctx, userID, &ob); err != nil {
+		return nil, err
+	}
+	return &ob, nil
 }
 
 func (u *ProfileUsecase) UpdatePreferences(ctx context.Context, userID int64, prefs *domain.UserPreferences) error {

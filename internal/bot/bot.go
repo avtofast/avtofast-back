@@ -447,7 +447,8 @@ func ReminderText(t domain.ReminderTarget) string {
 	case t.DueMistakes > 0:
 		lead = tr(lang, "rem_due", t.DueMistakes)
 	default:
-		lead = tr(lang, "rem_lesson", max(t.DailyGoal, 10))
+		goal := max(t.DailyGoal, 10)
+		lead = tr(lang, "rem_lesson", goal, domain.StudyMinutes(goal))
 	}
 	if name != "" {
 		lead = name + ", " + lowerFirst(lead)

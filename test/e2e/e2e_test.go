@@ -418,11 +418,11 @@ func TestE2E_P0_CompleteFlow(t *testing.T) {
 	t.Run("Billing verification and entitlements", func(t *testing.T) {
 		respEnt := s.doRequest("GET", "/v1/entitlements", nil, s.UserToken)
 		assert.Equal(t, fiber.StatusOK, respEnt.StatusCode)
-		var trial struct {
+		var ent struct {
 			Explainers domain.ExplainerAccess `json:"explainers"`
 		}
-		require.NoError(t, json.NewDecoder(respEnt.Body).Decode(&trial))
-		assert.Equal(t, domain.ExplainerTrial, trial.Explainers.State)
+		require.NoError(t, json.NewDecoder(respEnt.Body).Decode(&ent))
+		assert.Equal(t, domain.ExplainerAccess{State: domain.ExplainerFree, FreeLeft: domain.ExplainerFreeQuestions}, ent.Explainers)
 
 		respVerify := s.doRequest("POST", "/v1/billing/verify", map[string]any{
 			"platform":      "ios",

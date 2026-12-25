@@ -42,7 +42,7 @@ var texts = map[string]map[string]string{
 		"own_phone_only":   "Iltimos, o'zingizning raqamingizni pastdagi tugma orqali yuboring.",
 		"phone_saved":      "✅ Rahmat, raqamingiz saqlandi.",
 		"menu_diagnostic":  "🎯 <b>Avval bilim darajangizni aniqlaymiz.</b>\n16 ta savol, taxminan 8 daqiqa. Natijaga qarab shaxsiy reja tuziladi.",
-		"menu_lesson":      "📚 <b>Bugungi darsingiz tayyor.</b>\nTakrorlash, zaif mavzular va aralash savollar — taxminan 15 daqiqa.",
+		"menu_lesson":      "📚 <b>Bugungi darsingiz tayyor.</b>\nTakrorlash, zaif mavzular va aralash savollar.",
 		"no_app_url":       "\n\n<i>Ilova manzili hali sozlanmagan.</i>",
 		"btn_lesson":       "📚 Bugungi dars",
 		"btn_diagnostic":   "🎯 Diagnostikani boshlash",
@@ -61,11 +61,11 @@ var texts = map[string]map[string]string{
 		"hello_name": "Assalomu alaykum, %s! 👋",
 		"welcome": "\n\n<b>Avtofast</b> — haydovchilik guvohnomasi imtihoniga yodlab emas, <b>tushunib</b> tayyorlanish uchun.\n\n" +
 			"1️⃣ 8 daqiqalik diagnostika — bilimingizni aniqlaymiz\n" +
-			"2️⃣ Har kuni ~15 daqiqalik shaxsiy dars — zaif mavzularingizdan\n" +
+			"2️⃣ Har kuni shaxsiy dars — zaif mavzularingizdan\n" +
 			"3️⃣ Xato qilgan savollar o'z vaqtida qaytadi — esdan chiqmaydi",
 		"rem_diagnostic":    "Bilim darajangizni hali aniqlamadik. 16 ta savol — 8 daqiqa, keyin shaxsiy reja tayyor bo'ladi.",
 		"rem_due":           "<b>%d ta savol</b> takrorlashni kutmoqda. Hozir takrorlasangiz, uzoq esda qoladi 🧠",
-		"rem_lesson":        "Bugungi darsingiz tayyor — %d ta savol, taxminan 15 daqiqa.",
+		"rem_lesson":        "Bugungi darsingiz tayyor — %d ta savol, taxminan %d daqiqa.",
 		"rem_streak":        "\n\n🔥 %d kunlik seriyangizni uzmang!",
 		"rem_btn_diag":      "🎯 Diagnostikani boshlash",
 		"rem_btn_due":       "🔁 Takrorlash",
@@ -111,7 +111,7 @@ var texts = map[string]map[string]string{
 		"own_phone_only":   "Пожалуйста, отправьте свой номер кнопкой ниже.",
 		"phone_saved":      "✅ Спасибо, номер сохранён.",
 		"menu_diagnostic":  "🎯 <b>Сначала определим ваш уровень.</b>\n16 вопросов, около 8 минут. По результату составим личный план.",
-		"menu_lesson":      "📚 <b>Урок на сегодня готов.</b>\nПовторение, слабые темы и вопросы вперемешку — около 15 минут.",
+		"menu_lesson":      "📚 <b>Урок на сегодня готов.</b>\nПовторение, слабые темы и вопросы вперемешку.",
 		"no_app_url":       "\n\n<i>Адрес приложения ещё не настроен.</i>",
 		"btn_lesson":       "📚 Урок на сегодня",
 		"btn_diagnostic":   "🎯 Пройти диагностику",
@@ -130,11 +130,11 @@ var texts = map[string]map[string]string{
 		"hello_name": "Здравствуйте, %s! 👋",
 		"welcome": "\n\n<b>Avtofast</b> — подготовка к экзамену на права: не зубрить, а <b>понимать</b>.\n\n" +
 			"1️⃣ Диагностика за 8 минут — определим ваш уровень\n" +
-			"2️⃣ Каждый день ~15 минут — личный урок по слабым темам\n" +
+			"2️⃣ Каждый день личный урок по слабым темам\n" +
 			"3️⃣ Вопросы с ошибками возвращаются вовремя — и запоминаются",
 		"rem_diagnostic":    "Мы ещё не определили ваш уровень. 16 вопросов — 8 минут, и личный план готов.",
 		"rem_due":           "<b>%d вопр.</b> ждут повторения. Повторите сейчас — запомнится надолго 🧠",
-		"rem_lesson":        "Урок на сегодня готов — %d вопросов, около 15 минут.",
+		"rem_lesson":        "Урок на сегодня готов — %d вопросов, около %d минут.",
 		"rem_streak":        "\n\n🔥 Не прерывайте серию: %d дн. подряд!",
 		"rem_btn_diag":      "🎯 Пройти диагностику",
 		"rem_btn_due":       "🔁 Повторить",
