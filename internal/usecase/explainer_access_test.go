@@ -156,7 +156,7 @@ func TestDailyGoalSetsLessonLength(t *testing.T) {
 	assert.Zero(t, planner.size, "the planner decides from the goal")
 
 	goal := func() int {
-		d, err := usecase.NewDashboardUsecase(mem, mem, mem).GetDashboard(ctx, user.ID)
+		d, err := usecase.NewDashboardUsecase(mem, mem, mem, mem).GetDashboard(ctx, user.ID)
 		require.NoError(t, err)
 		return d.DailyGoal.Target
 	}
@@ -177,7 +177,8 @@ type sizePlanner struct {
 	size int
 }
 
-func (p *sizePlanner) LessonQuestions(ctx context.Context, _ int64, packID string, size int) ([]*domain.Question, error) {
+func (p *sizePlanner) LessonQuestions(ctx context.Context, _ int64, packID string, size int) ([]*domain.Question, *domain.LessonStatus, error) {
 	p.size = size
-	return p.mem.GetRandomQuestions(ctx, packID, 2, "")
+	qs, err := p.mem.GetRandomQuestions(ctx, packID, 2, "")
+	return qs, &domain.LessonStatus{}, err
 }

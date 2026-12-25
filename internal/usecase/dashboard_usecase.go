@@ -2,6 +2,7 @@ package usecase
 
 import (
 	"context"
+	"time"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
 )
@@ -10,13 +11,15 @@ type DashboardUsecase struct {
 	dashRepo    domain.DashboardRepository
 	mistakeRepo domain.MistakeRepository
 	userRepo    domain.UserRepository
+	practice    domain.PracticeRepository
 }
 
-func NewDashboardUsecase(dashRepo domain.DashboardRepository, mistakeRepo domain.MistakeRepository, userRepo domain.UserRepository) *DashboardUsecase {
+func NewDashboardUsecase(dashRepo domain.DashboardRepository, mistakeRepo domain.MistakeRepository, userRepo domain.UserRepository, practice domain.PracticeRepository) *DashboardUsecase {
 	return &DashboardUsecase{
 		dashRepo:    dashRepo,
 		mistakeRepo: mistakeRepo,
 		userRepo:    userRepo,
+		practice:    practice,
 	}
 }
 
@@ -28,6 +31,11 @@ func (u *DashboardUsecase) GetDashboard(ctx context.Context, userID int64) (*dom
 
 	onboarding, _ := u.userRepo.GetOnboarding(ctx, userID)
 	targetDaily := onboarding.DailyGoal()
+
+	lessonAnswers, err := u.practice.LessonAnswers(ctx, userID, domain.StartOfDay(time.Now()))
+	if err != nil {
+		return nil, err
+	}
 
 	// The review queue is a headline number on two screens, so it is counted
 	// in full rather than capped at a page of results.
@@ -62,6 +70,7 @@ func (u *DashboardUsecase) GetDashboard(ctx context.Context, userID int64) (*dom
 		Level:                 stats.Level,
 		StreakDays:            stats.StreakDays,
 		DailyGoal:             domain.DailyGoalStatus{Completed: completedToday, Target: targetDaily},
+		Lesson:                domain.NewLessonStatus(len(lessonAnswers), targetDaily),
 		ReadinessScore:        readinessScore(stats, acc),
 		AccuracyPercent:       acc,
 		CompletedMockExams:    stats.CompletedMockExams,

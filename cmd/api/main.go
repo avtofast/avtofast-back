@@ -230,7 +230,7 @@ func main() {
 	}
 	topicUsecase := usecase.NewTopicUsecase(contentRepo, practiceRepo, dashRepo)
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
-	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo)
+	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo, practiceRepo)
 	syncUsecase := usecase.NewSyncUsecase(syncRepo, contentRepo, mistakeRepo, dashRepo)
 	billingUsecase := usecase.NewBillingUsecase(entRepo, deviceRepo, explainerOpens)
 	practiceUsecase.SetExplainers(files.NewExplainerCatalog("uploads"), billingUsecase)

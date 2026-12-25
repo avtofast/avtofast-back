@@ -121,7 +121,7 @@ func setupE2ETest(t *testing.T) *TestSuite {
 	contentUsecase := usecase.NewContentUsecase(mem, mem, cfg)
 	practiceUsecase := usecase.NewPracticeUsecase(mem, mem, mem, mem, mem)
 	mockExamUsecase := usecase.NewMockExamUsecase(mem, mem, mem, mem, cfg)
-	dashUsecase := usecase.NewDashboardUsecase(mem, mem, mem)
+	dashUsecase := usecase.NewDashboardUsecase(mem, mem, mem, mem)
 	syncUsecase := usecase.NewSyncUsecase(mem, mem, mem, mem)
 	billingUsecase := usecase.NewBillingUsecase(mem, mem, mem)
 	adminUsecase := usecase.NewAdminUsecase(mem, mem, cfg)

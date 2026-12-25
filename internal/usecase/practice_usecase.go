@@ -112,7 +112,9 @@ func (u *PracticeUsecase) OpenExplainer(ctx context.Context, userID int64, quest
 // composes: the placement test, the daily lesson and the trap questions.
 type QuestionPlanner interface {
 	DiagnosticQuestions(ctx context.Context, userID int64, packID string) ([]*domain.Question, error)
-	LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
+	// LessonQuestions gives the next part of today's lesson, or size
+	// questions when a size is asked for, and says how far the learner was.
+	LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, *domain.LessonStatus, error)
 	// TrapQuestions returns ErrNoTrapQuestions rather than filling the set
 	// with questions that are not known to be hard.
 	TrapQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
@@ -167,17 +169,19 @@ type CreatePracticeSessionRequest struct {
 }
 
 type PracticeSessionResponse struct {
-	ID           string                         `json:"id"`
-	Mode         string                         `json:"mode"`
-	PackVersion  string                         `json:"packVersion"`
-	TestIndex    *int                           `json:"testIndex,omitempty"`
-	TicketNumber *int                           `json:"ticketNumber,omitempty"`
-	Questions    []domain.ClientQuestionPayload `json:"questions"`
+	ID           string `json:"id"`
+	Mode         string `json:"mode"`
+	PackVersion  string `json:"packVersion"`
+	TestIndex    *int   `json:"testIndex,omitempty"`
+	TicketNumber *int   `json:"ticketNumber,omitempty"`
+	// Lesson is how far today's lesson was when this part of it began.
+	Lesson    *domain.LessonStatus           `json:"lesson,omitempty"`
+	Questions []domain.ClientQuestionPayload `json:"questions"`
 }
 
 func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req CreatePracticeSessionRequest) (*PracticeSessionResponse, error) {
-	// A lesson without a size is as long as the learner's daily goal, which
-	// the planner knows.
+	// A lesson without a size is the next part of today's, which the planner
+	// knows.
 	if req.Mode == domain.PracticeModeLesson {
 		req.QuestionCount = min(max(req.QuestionCount, 0), domain.MaxDailyGoal)
 	} else if req.QuestionCount <= 0 || req.QuestionCount > 50 {
@@ -197,19 +201,25 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 			return nil, errors.New("the learning engine is not available")
 		}
 		var qs []*domain.Question
+		var lesson *domain.LessonStatus
 		switch req.Mode {
 		case domain.PracticeModeDiagnostic:
 			qs, err = u.planner.DiagnosticQuestions(ctx, userID, req.PackID)
 		case domain.PracticeModeTraps:
 			qs, err = u.planner.TrapQuestions(ctx, userID, req.PackID, req.QuestionCount)
 		default:
-			qs, err = u.planner.LessonQuestions(ctx, userID, req.PackID, req.QuestionCount)
+			qs, lesson, err = u.planner.LessonQuestions(ctx, userID, req.PackID, req.QuestionCount)
 		}
 		if err != nil {
 			return nil, err
 		}
 		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
-		return u.persistSession(ctx, userID, req, pack, qs, nil)
+		res, err := u.persistSession(ctx, userID, req, pack, qs, nil)
+		if err != nil {
+			return nil, err
+		}
+		res.Lesson = lesson
+		return res, nil
 	}
 
 	if number := req.TicketNumber; number != nil {

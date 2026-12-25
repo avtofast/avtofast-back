@@ -128,7 +128,7 @@ paths:
   /me/daily-goal:
     put:
       summary: Change the daily goal
-      description: '`questions`, 1 to 100. The day''s lesson is as long as the goal.'
+      description: '`questions`, 1 to 100. The day''s lesson is as long as the goal, in parts of 20.'
       security:
         - BearerAuth: []
       responses:
@@ -334,6 +334,7 @@ paths:
   /dashboard:
     get:
       summary: Dashboard snapshot
+      description: '`lesson` is today''s lesson: `answered` of `target` questions, given `partSize` at a time.'
       security:
         - BearerAuth: []
       responses:

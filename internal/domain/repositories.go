@@ -70,6 +70,9 @@ type PracticeRepository interface {
 	// completion records the learner's real score instead of assuming every
 	// question was reached.
 	GetSessionTally(ctx context.Context, sessionID int64) (answered int, correct int, err error)
+	// LessonAnswers returns the ids of the questions answered in lessons
+	// since the given time, one for each answer.
+	LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error)
 	// GetTopicTestResults returns the learner's best score and attempt count
 	// for each numbered test they have completed in one category, keyed by
 	// test index.

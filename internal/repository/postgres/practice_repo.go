@@ -113,6 +113,27 @@ func (r *PracticeRepository) SaveAnswer(ctx context.Context, sessionID int64, qu
 	return err
 }
 
+func (r *PracticeRepository) LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error) {
+	rows, err := r.db.Pool.Query(ctx, `SELECT psq.question_id
+	                                   FROM practice_sessions ps
+	                                   JOIN practice_session_questions psq ON psq.session_id = ps.id
+	                                   WHERE ps.user_id = $1 AND ps.mode = $2 AND psq.answered_at >= $3`,
+		userID, domain.PracticeModeLesson, since)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
+}
+
 // GetTopicTestResults collapses every completed attempt at every numbered test
 // in one category into one row per test. Aggregating in SQL rather than reading
 // the sessions back keeps the topic screen a single round trip however many

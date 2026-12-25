@@ -617,6 +617,24 @@ func (m *MemoryStore) SaveAnswer(ctx context.Context, sessionID int64, questionI
 	return nil
 }
 
+func (m *MemoryStore) LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	var ids []int64
+	for _, s := range m.PracticeSessions {
+		if s.UserID != userID || s.Mode != domain.PracticeModeLesson {
+			continue
+		}
+		for _, q := range s.Questions {
+			at, ok := m.PracticeAnswers[fmt.Sprintf("%d:%d", s.ID, q.ID)]["answeredAt"].(time.Time)
+			if ok && !at.Before(since) {
+				ids = append(ids, q.ID)
+			}
+		}
+	}
+	return ids, nil
+}
+
 func (m *MemoryStore) GetTopicTestResults(ctx context.Context, userID int64, packID, category string) (map[int]domain.TopicTest, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()

@@ -482,6 +482,7 @@ type DashboardSnapshot struct {
 	Level              int             `json:"level"`
 	StreakDays         int             `json:"streakDays"`
 	DailyGoal          DailyGoalStatus `json:"dailyGoal"`
+	Lesson             LessonStatus    `json:"lesson"`
 	ReadinessScore     int             `json:"readinessScore"`
 	AccuracyPercent    int             `json:"accuracyPercent"`
 	CompletedMockExams int             `json:"completedMockExams"`

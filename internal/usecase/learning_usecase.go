@@ -221,14 +221,24 @@ func (u *LearningUsecase) DiagnosticQuestions(ctx context.Context, userID int64,
 }
 
 // LessonQuestions: "Bugungi dars" — due mistakes, then the weakest topics,
-// then a mix from the rest, shuffled together. Without a size it is as long as
-// the learner's daily goal.
-func (u *LearningUsecase) LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error) {
+// then a mix from the rest, shuffled together. The day's lesson is as long as
+// the learner's daily goal and is given a part at a time: without a size this
+// is the next part. A question answered in today's lesson does not come back
+// in it. The status is the lesson's before this part.
+func (u *LearningUsecase) LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, *domain.LessonStatus, error) {
+	goal, _ := u.userRepo.GetOnboarding(ctx, userID)
+	answered, err := u.practice.LessonAnswers(ctx, userID, domain.StartOfDay(time.Now()))
+	if err != nil {
+		return nil, nil, err
+	}
+	status := domain.NewLessonStatus(len(answered), goal.DailyGoal())
 	if size <= 0 || size > domain.MaxDailyGoal {
-		goal, _ := u.userRepo.GetOnboarding(ctx, userID)
-		size = min(goal.DailyGoal(), domain.MaxDailyGoal)
+		size = status.NextPart()
 	}
 	picked := map[int64]bool{}
+	for _, id := range answered {
+		picked[id] = true
+	}
 	var out []*domain.Question
 	add := func(qs []*domain.Question, limit int) {
 		for _, q := range qs {
@@ -275,16 +285,23 @@ func (u *LearningUsecase) LessonQuestions(ctx context.Context, userID int64, pac
 	}
 
 	// 3. Interleaving: the rest from across the syllabus.
-	if len(out) < size {
-		if qs, err := u.contentRepo.GetRandomQuestions(ctx, packID, (size-len(out))*2, ""); err == nil {
-			add(withoutFresh(qs, fresh), size-len(out))
+	// A draw can bring back mostly what is already taken, and a part must be
+	// whole, so it is drawn again, the last time with what is fresh.
+	for try := 0; try < 4 && len(out) < size; try++ {
+		qs, err := u.contentRepo.GetRandomQuestions(ctx, packID, (size-len(out))*3, "")
+		if err != nil {
+			break
 		}
+		if try < 3 {
+			qs = withoutFresh(qs, fresh)
+		}
+		add(qs, size-len(out))
 	}
 	if len(out) == 0 {
-		return nil, errors.New("no questions available for a lesson")
+		return nil, nil, errors.New("no questions available for a lesson")
 	}
 	rand.Shuffle(len(out), func(i, j int) { out[i], out[j] = out[j], out[i] })
-	return out, nil
+	return out, &status, nil
 }
 
 func withoutFresh(qs []*domain.Question, fresh map[int64]bool) []*domain.Question {
