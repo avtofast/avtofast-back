@@ -27,6 +27,8 @@ type QuestionRecord struct {
 	// Whether the latest answer and the one before it were right.
 	Last, Previous bool
 	LastAt         time.Time
+	// Set on saved questions only.
+	SavedAt time.Time
 }
 
 func (r QuestionRecord) State() QuestionState {

@@ -277,3 +277,36 @@ func (r *LearningRepository) QuestionRecords(ctx context.Context, userID int64, 
 	}
 	return out, rows.Err()
 }
+
+func (r *LearningRepository) SaveQuestion(ctx context.Context, userID int64, questionID string) (bool, error) {
+	// The update keeps the time it was first saved and still counts the row,
+	// so a question saved already is not taken for a missing one.
+	tag, err := r.db.Pool.Exec(ctx, `INSERT INTO saved_questions (user_id, question_id)
+	                                 SELECT $1, id FROM questions WHERE public_id = $2 AND status = 'published'
+	                                 ON CONFLICT (user_id, question_id) DO UPDATE SET saved_at = saved_questions.saved_at`, userID, questionID)
+	return tag.RowsAffected() > 0, err
+}
+
+func (r *LearningRepository) UnsaveQuestion(ctx context.Context, userID int64, questionID string) error {
+	_, err := r.db.Pool.Exec(ctx, `DELETE FROM saved_questions s USING questions q
+	                               WHERE s.user_id = $1 AND q.id = s.question_id AND q.public_id = $2`, userID, questionID)
+	return err
+}
+
+func (r *LearningRepository) SavedQuestions(ctx context.Context, userID int64) (map[int64]time.Time, error) {
+	rows, err := r.db.Pool.Query(ctx, `SELECT question_id, saved_at FROM saved_questions WHERE user_id = $1`, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]time.Time{}
+	for rows.Next() {
+		var id int64
+		var at time.Time
+		if err := rows.Scan(&id, &at); err != nil {
+			return nil, err
+		}
+		out[id] = at
+	}
+	return out, rows.Err()
+}

@@ -47,8 +47,11 @@ func (u *LearningUsecase) StateQuestions(ctx context.Context, userID int64, pack
 	} else {
 		slices.SortStableFunc(records, func(a, b domain.QuestionRecord) int { return a.LastAt.Compare(b.LastAt) })
 	}
-	records = records[:min(len(records), size)]
+	return u.inOrder(ctx, records[:min(len(records), size)])
+}
 
+// inOrder loads the records' questions, in the records' order.
+func (u *LearningUsecase) inOrder(ctx context.Context, records []domain.QuestionRecord) ([]*domain.Question, error) {
 	ids := make([]string, len(records))
 	rank := make(map[int64]int, len(records))
 	for i, r := range records {

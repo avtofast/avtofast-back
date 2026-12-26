@@ -58,6 +58,8 @@ const (
 	PracticeModeNew   = "new"
 	PracticeModeWrong = "wrong"
 	PracticeModeOnce  = "once"
+	// PracticeModeSaved is "Saqlanganlar": the questions the learner saved.
+	PracticeModeSaved = "saved"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the

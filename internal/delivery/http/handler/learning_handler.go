@@ -3,6 +3,7 @@ package handler
 import (
 	"errors"
 
+	"github.com/avtofast/avtofast-back/internal/domain"
 	"github.com/avtofast/avtofast-back/internal/usecase"
 	"github.com/avtofast/avtofast-back/pkg/response"
 	"github.com/gofiber/fiber/v2"
@@ -49,6 +50,44 @@ func (h *LearningHandler) GetCoverage(c *fiber.Ctx) error {
 		return response.Internal(c, "Failed to load the coverage")
 	}
 	return c.JSON(coverage)
+}
+
+// GetSaved: GET /v1/me/saved-questions?packId=…&locale=… — the questions the
+// learner saved, latest first, with where they stand on each.
+func (h *LearningHandler) GetSaved(c *fiber.Ctx) error {
+	userID := c.Locals("userId").(int64)
+	packID := c.Query("packId")
+	if packID == "" {
+		return response.BadRequest(c, "MISSING_PACK_ID", "packId is required", nil)
+	}
+	items, err := h.learning.SavedList(c.Context(), userID, packID, c.Query("locale", domain.LocaleUzLatn))
+	if errors.Is(err, usecase.ErrLearningUnavailable) {
+		return response.SendError(c, fiber.StatusServiceUnavailable, "LEARNING_UNAVAILABLE", err.Error(), nil)
+	}
+	if err != nil {
+		return response.Internal(c, "Failed to load the saved questions")
+	}
+	return c.JSON(fiber.Map{"items": items})
+}
+
+// PutSaved: PUT /v1/me/saved-questions/:questionId
+func (h *LearningHandler) PutSaved(c *fiber.Ctx) error { return h.setSaved(c, true) }
+
+// DeleteSaved: DELETE /v1/me/saved-questions/:questionId
+func (h *LearningHandler) DeleteSaved(c *fiber.Ctx) error { return h.setSaved(c, false) }
+
+func (h *LearningHandler) setSaved(c *fiber.Ctx, saved bool) error {
+	userID := c.Locals("userId").(int64)
+	err := h.learning.SaveQuestion(c.Context(), userID, c.Params("questionId"), saved)
+	switch {
+	case errors.Is(err, usecase.ErrQuestionNotFound):
+		return response.NotFound(c, err.Error())
+	case errors.Is(err, usecase.ErrLearningUnavailable):
+		return response.SendError(c, fiber.StatusServiceUnavailable, "LEARNING_UNAVAILABLE", err.Error(), nil)
+	case err != nil:
+		return response.Internal(c, "Failed to change the saved questions")
+	}
+	return c.SendStatus(fiber.StatusNoContent)
 }
 
 // CompleteDiagnostic: POST /v1/diagnostics/:sessionId/complete — scores a

@@ -264,6 +264,11 @@ type LearningRepository interface {
 	// QuestionRecords returns every published question of the pack with the
 	// learner's answers to it, across practice and mock exams.
 	QuestionRecords(ctx context.Context, userID int64, packID string) ([]QuestionRecord, error)
+	// SaveQuestion reports false when there is no such published question.
+	SaveQuestion(ctx context.Context, userID int64, questionID string) (bool, error)
+	UnsaveQuestion(ctx context.Context, userID int64, questionID string) error
+	// SavedQuestions returns when each saved question was saved.
+	SavedQuestions(ctx context.Context, userID int64) (map[int64]time.Time, error)
 }
 
 // SessionAnswer is one question of a session and its outcome.

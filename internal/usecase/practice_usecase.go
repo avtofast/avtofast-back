@@ -121,6 +121,8 @@ type QuestionPlanner interface {
 	TrapQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
 	// StateQuestions returns ErrNoQuestionsInState when there are none.
 	StateQuestions(ctx context.Context, userID int64, packID string, state domain.QuestionState, category string, size int) ([]*domain.Question, error)
+	// SavedForPractice returns ErrNoQuestionsInState when nothing is saved.
+	SavedForPractice(ctx context.Context, userID int64, packID, first string, size int) ([]*domain.Question, error)
 }
 
 // questionStates: the practice modes that serve the learner's own questions in
@@ -177,6 +179,8 @@ type CreatePracticeSessionRequest struct {
 	// SignCode asks for the questions that cite one road sign ("3.27").
 	SignCode      *string `json:"signCode"`
 	QuestionCount int     `json:"questionCount"`
+	// QuestionID is the question a "saved" session starts from.
+	QuestionID string `json:"questionId"`
 }
 
 type PracticeSessionResponse struct {
@@ -231,6 +235,18 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		}
 		res.Lesson = lesson
 		return res, nil
+	}
+
+	if req.Mode == domain.PracticeModeSaved {
+		if u.planner == nil {
+			return nil, errors.New("the learning engine is not available")
+		}
+		qs, err := u.planner.SavedForPractice(ctx, userID, req.PackID, req.QuestionID, req.QuestionCount)
+		if err != nil {
+			return nil, err
+		}
+		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
+		return u.persistSession(ctx, userID, req, pack, qs, nil)
 	}
 
 	if state, ok := questionStates[req.Mode]; ok {

@@ -15,6 +15,7 @@ import (
 type coverageRecords struct {
 	trapAnswers
 	records []domain.QuestionRecord
+	saved   map[int64]time.Time
 }
 
 func (r *coverageRecords) QuestionRecords(context.Context, int64, string) ([]domain.QuestionRecord, error) {

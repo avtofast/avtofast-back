@@ -277,6 +277,45 @@ paths:
         '200':
           description: total, strong, once, wrong, new and topics
 
+  /me/saved-questions:
+    get:
+      summary: The questions the learner saved, latest first
+      description: >-
+        `items`: id, category, prompt in `locale`, savedAt, and state (`new`,
+        `wrong`, `once` or `strong`, as in GET /me/coverage).
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: packId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: locale
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Saved questions
+  /me/saved-questions/{questionId}:
+    put:
+      summary: Save a question; saving it again changes nothing
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Saved
+        '404':
+          description: No such published question
+    delete:
+      summary: Take a question off the saved ones
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Not saved any more
+
   /practice-sessions:
     post:
       summary: Create adaptive/category/mistake practice session
@@ -290,6 +329,8 @@ paths:
         Modes `new`, `wrong` and `once` return the learner's own questions by
         where they stand on each (see GET /me/coverage), of one topic with a
         `category`; 404 when there are none.
+        Mode `saved` returns the learner's saved questions, `questionId` first
+        when given, then the longest unseen; 404 when nothing is saved.
       security:
         - BearerAuth: []
       responses:

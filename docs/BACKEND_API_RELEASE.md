@@ -286,6 +286,8 @@ Request:
 
 `new`, `wrong` and `once` return the learner's own questions by where they stand on each, up to `questionCount`, of one topic when `category` is given: never answered (at random), answered wrong the last time, and right the last time but not yet twice in a row (both longest unseen first). `GET /me/coverage?packId=…` says how many there are of each, plus `strong` (the latest two answers right), for the whole pack and for each topic. When none are left the session request returns `404`.
 
+`saved` returns the questions the learner saved, up to `questionCount`: the one in `questionId` first when it is given and saved, then the longest unseen. `404` when nothing is saved. `PUT` and `DELETE /me/saved-questions/{questionId}` save a question and take it off (`204`, safe to repeat); `GET /me/saved-questions?packId=…&locale=…` lists them, latest first. A question stays saved however it is answered.
+
 ### `POST /practice-sessions/{sessionId}/answers`
 
 Request:

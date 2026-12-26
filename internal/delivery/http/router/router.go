@@ -156,6 +156,10 @@ func SetupRoutes(cfg RouterConfig) {
 	if h.Learning != nil {
 		me.Get("/learning", h.Learning.GetProfile)
 		me.Get("/coverage", h.Learning.GetCoverage)
+		// Saving twice changes nothing, so no idempotency key.
+		me.Get("/saved-questions", h.Learning.GetSaved)
+		me.Put("/saved-questions/:questionId", h.Learning.PutSaved)
+		me.Delete("/saved-questions/:questionId", h.Learning.DeleteSaved)
 		v1.Post("/diagnostics/:sessionId/complete", userAuth, idemp, h.Learning.CompleteDiagnostic)
 	}
 
