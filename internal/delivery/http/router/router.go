@@ -155,6 +155,7 @@ func SetupRoutes(cfg RouterConfig) {
 	// Learning engine: what the learner knows, and the placement test.
 	if h.Learning != nil {
 		me.Get("/learning", h.Learning.GetProfile)
+		me.Get("/coverage", h.Learning.GetCoverage)
 		v1.Post("/diagnostics/:sessionId/complete", userAuth, idemp, h.Learning.CompleteDiagnostic)
 	}
 

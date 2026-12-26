@@ -29,7 +29,7 @@ func (h *PracticeHandler) CreateSession(c *fiber.Ctx) error {
 	}
 
 	res, err := h.practiceUsecase.CreateSession(c.Context(), userID, req)
-	if errors.Is(err, usecase.ErrNoTrapQuestions) {
+	if errors.Is(err, usecase.ErrNoTrapQuestions) || errors.Is(err, usecase.ErrNoQuestionsInState) {
 		return response.NotFound(c, err.Error())
 	}
 	if err != nil {

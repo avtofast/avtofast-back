@@ -256,6 +256,27 @@ paths:
         '200':
           description: Tests in order, each with questionCount, attempts and bestCorrect
 
+  /me/coverage:
+    get:
+      summary: How much of the question bank the learner has worked through
+      description: >-
+        Every published question is in one state, from the learner's latest
+        answers in practice and mock exams: `new` (never answered), `wrong`
+        (the latest answer was wrong), `once` (the latest was right, the one
+        before it was not or does not exist) or `strong` (the latest two were
+        right). The same counts come for each topic, in syllabus order.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: packId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: total, strong, once, wrong, new and topics
+
   /practice-sessions:
     post:
       summary: Create adaptive/category/mistake practice session
@@ -266,6 +287,9 @@ paths:
         Mode `traps` returns the questions learners most often get wrong at
         the first try, hardest first; 404 while too few answers exist to tell
         (`trapQuestionCount` in GET /me/learning is then 0).
+        Modes `new`, `wrong` and `once` return the learner's own questions by
+        where they stand on each (see GET /me/coverage), of one topic with a
+        `category`; 404 when there are none.
       security:
         - BearerAuth: []
       responses:

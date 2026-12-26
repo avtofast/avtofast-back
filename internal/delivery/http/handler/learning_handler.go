@@ -32,6 +32,25 @@ func (h *LearningHandler) GetProfile(c *fiber.Ctx) error {
 	return c.JSON(profile)
 }
 
+// GetCoverage: GET /v1/me/coverage?packId=… — how many of the bank's questions
+// the learner knows, got right once, got wrong and has not met, whole and by
+// topic.
+func (h *LearningHandler) GetCoverage(c *fiber.Ctx) error {
+	userID := c.Locals("userId").(int64)
+	packID := c.Query("packId")
+	if packID == "" {
+		return response.BadRequest(c, "MISSING_PACK_ID", "packId is required", nil)
+	}
+	coverage, err := h.learning.Coverage(c.Context(), userID, packID)
+	if errors.Is(err, usecase.ErrLearningUnavailable) {
+		return response.SendError(c, fiber.StatusServiceUnavailable, "LEARNING_UNAVAILABLE", err.Error(), nil)
+	}
+	if err != nil {
+		return response.Internal(c, "Failed to load the coverage")
+	}
+	return c.JSON(coverage)
+}
+
 // CompleteDiagnostic: POST /v1/diagnostics/:sessionId/complete — scores a
 // placement test taken as a practice session in mode "diagnostic".
 func (h *LearningHandler) CompleteDiagnostic(c *fiber.Ctx) error {

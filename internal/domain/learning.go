@@ -261,6 +261,9 @@ type LearningRepository interface {
 	// anyone has answered, how many learners did and how many of them were
 	// wrong the first time. Each learner counts once per question.
 	FirstAnswers(ctx context.Context, packID string) ([]FirstAnswers, error)
+	// QuestionRecords returns every published question of the pack with the
+	// learner's answers to it, across practice and mock exams.
+	QuestionRecords(ctx context.Context, userID int64, packID string) ([]QuestionRecord, error)
 }
 
 // SessionAnswer is one question of a session and its outcome.

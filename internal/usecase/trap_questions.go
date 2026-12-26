@@ -112,14 +112,12 @@ func (u *LearningUsecase) TrapQuestions(ctx context.Context, userID int64, packI
 		ids[i] = s.PublicID
 		rank[s.QuestionID] = i
 	}
-	qs, err := u.contentRepo.GetQuestionsByIDs(ctx, ids)
+	qs, err := u.questionsInOrder(ctx, ids, rank)
 	if err != nil {
 		return nil, err
 	}
 	if len(qs) == 0 {
 		return nil, ErrNoTrapQuestions
 	}
-	// The bank returns them in its own order.
-	slices.SortFunc(qs, func(a, b *domain.Question) int { return cmp.Compare(rank[a.ID], rank[b.ID]) })
 	return qs, nil
 }

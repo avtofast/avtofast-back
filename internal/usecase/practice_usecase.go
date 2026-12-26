@@ -109,7 +109,8 @@ func (u *PracticeUsecase) OpenExplainer(ctx context.Context, userID int64, quest
 }
 
 // QuestionPlanner chooses the questions for the sessions the learning engine
-// composes: the placement test, the daily lesson and the trap questions.
+// composes: the placement test, the daily lesson, the trap questions, and the
+// learner's own questions by state.
 type QuestionPlanner interface {
 	DiagnosticQuestions(ctx context.Context, userID int64, packID string) ([]*domain.Question, error)
 	// LessonQuestions gives the next part of today's lesson, or size
@@ -118,6 +119,16 @@ type QuestionPlanner interface {
 	// TrapQuestions returns ErrNoTrapQuestions rather than filling the set
 	// with questions that are not known to be hard.
 	TrapQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
+	// StateQuestions returns ErrNoQuestionsInState when there are none.
+	StateQuestions(ctx context.Context, userID int64, packID string, state domain.QuestionState, category string, size int) ([]*domain.Question, error)
+}
+
+// questionStates: the practice modes that serve the learner's own questions in
+// one state.
+var questionStates = map[string]domain.QuestionState{
+	domain.PracticeModeNew:   domain.QuestionNew,
+	domain.PracticeModeWrong: domain.QuestionWrong,
+	domain.PracticeModeOnce:  domain.QuestionOnce,
 }
 
 // SetPlanner enables diagnostic and lesson sessions.
@@ -220,6 +231,22 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		}
 		res.Lesson = lesson
 		return res, nil
+	}
+
+	if state, ok := questionStates[req.Mode]; ok {
+		if u.planner == nil {
+			return nil, errors.New("the learning engine is not available")
+		}
+		category := ""
+		if req.Category != nil {
+			category = *req.Category
+		}
+		qs, err := u.planner.StateQuestions(ctx, userID, req.PackID, state, category, req.QuestionCount)
+		if err != nil {
+			return nil, err
+		}
+		req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil
+		return u.persistSession(ctx, userID, req, pack, qs, nil)
 	}
 
 	if number := req.TicketNumber; number != nil {

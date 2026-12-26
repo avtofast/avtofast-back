@@ -221,3 +221,59 @@ func (r *LearningRepository) FirstAnswers(ctx context.Context, packID string) ([
 	}
 	return out, rows.Err()
 }
+
+func (r *LearningRepository) QuestionRecords(ctx context.Context, userID int64, packID string) ([]domain.QuestionRecord, error) {
+	const query = `WITH answers AS (
+	                   SELECT psq.question_id, psq.is_correct AS correct, psq.answered_at AS at, psq.id
+	                   FROM practice_session_questions psq
+	                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                   WHERE ps.user_id = $1 AND psq.answered_at IS NOT NULL AND psq.is_correct IS NOT NULL
+	                   UNION ALL
+	                   -- "Bilmayman" in a finished placement test counts as
+	                   -- wrong, as it does in TopicAnswers.
+	                   SELECT psq.question_id, FALSE, ps.completed_at, psq.id
+	                   FROM practice_session_questions psq
+	                   JOIN practice_sessions ps ON ps.id = psq.session_id
+	                   WHERE ps.user_id = $1 AND ps.mode = 'diagnostic' AND ps.status = 'completed'
+	                     AND psq.answered_at IS NULL
+	                   UNION ALL
+	                   SELECT meq.question_id, meq.is_correct, meq.answered_at, meq.id
+	                   FROM mock_exam_questions meq
+	                   JOIN mock_exams me ON me.id = meq.exam_id
+	                   WHERE me.user_id = $1 AND meq.answered_at IS NOT NULL AND meq.is_correct IS NOT NULL
+	               ), ranked AS (
+	                   SELECT question_id, correct, at,
+	                          ROW_NUMBER() OVER (PARTITION BY question_id ORDER BY at DESC, id DESC) AS rn
+	                   FROM answers
+	               ), latest AS (
+	                   SELECT question_id, COUNT(*) AS answers, MAX(at) AS at,
+	                          BOOL_OR(correct) FILTER (WHERE rn = 1) AS last,
+	                          BOOL_OR(correct) FILTER (WHERE rn = 2) AS previous
+	                   FROM ranked
+	                   GROUP BY question_id
+	               )
+	               SELECT q.id, q.public_id, q.category, COALESCE(l.answers, 0),
+	                      COALESCE(l.last, FALSE), COALESCE(l.previous, FALSE), l.at
+	               FROM questions q
+	               LEFT JOIN latest l ON l.question_id = q.id
+	               WHERE q.pack_id = $2 AND q.status = 'published'
+	               ORDER BY q.id`
+	rows, err := r.db.Pool.Query(ctx, query, userID, packID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []domain.QuestionRecord
+	for rows.Next() {
+		var q domain.QuestionRecord
+		var at *time.Time
+		if err := rows.Scan(&q.QuestionID, &q.PublicID, &q.Category, &q.Answers, &q.Last, &q.Previous, &at); err != nil {
+			return nil, err
+		}
+		if at != nil {
+			q.LastAt = *at
+		}
+		out = append(out, q)
+	}
+	return out, rows.Err()
+}

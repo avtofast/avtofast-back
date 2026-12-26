@@ -52,6 +52,12 @@ const (
 	// PracticeModeTraps is "Qopqonli savollar": the questions learners most
 	// often get wrong at the first try.
 	PracticeModeTraps = "traps"
+	// The three below are the learner's own questions by where they stand on
+	// each (QuestionState): never answered, wrong the last time, and right
+	// only once so far.
+	PracticeModeNew   = "new"
+	PracticeModeWrong = "wrong"
+	PracticeModeOnce  = "once"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the
