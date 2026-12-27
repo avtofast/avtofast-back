@@ -220,18 +220,32 @@ func (u *LearningUsecase) DiagnosticQuestions(ctx context.Context, userID int64,
 	return out, nil
 }
 
+// LessonStatus says how far the learner is with today's lesson.
+func (u *LearningUsecase) LessonStatus(ctx context.Context, userID int64) (domain.LessonStatus, error) {
+	_, status, err := u.lessonToday(ctx, userID)
+	return status, err
+}
+
+// lessonToday gives today's lesson answers with it.
+func (u *LearningUsecase) lessonToday(ctx context.Context, userID int64) ([]int64, domain.LessonStatus, error) {
+	goal, _ := u.userRepo.GetOnboarding(ctx, userID)
+	answered, err := u.practice.LessonAnswers(ctx, userID, domain.StartOfDay(time.Now()))
+	if err != nil {
+		return nil, domain.LessonStatus{}, err
+	}
+	return answered, domain.NewLessonStatus(len(answered), goal.DailyGoal()), nil
+}
+
 // LessonQuestions: "Bugungi dars" — due mistakes, then the weakest topics,
 // then a mix from the rest, shuffled together. The day's lesson is as long as
 // the learner's daily goal and is given a part at a time: without a size this
 // is the next part. A question answered in today's lesson does not come back
 // in it. The status is the lesson's before this part.
 func (u *LearningUsecase) LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, *domain.LessonStatus, error) {
-	goal, _ := u.userRepo.GetOnboarding(ctx, userID)
-	answered, err := u.practice.LessonAnswers(ctx, userID, domain.StartOfDay(time.Now()))
+	answered, status, err := u.lessonToday(ctx, userID)
 	if err != nil {
 		return nil, nil, err
 	}
-	status := domain.NewLessonStatus(len(answered), goal.DailyGoal())
 	if size <= 0 || size > domain.MaxDailyGoal {
 		size = status.NextPart()
 	}

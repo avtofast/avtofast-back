@@ -64,6 +64,19 @@ func (r *DashboardRepository) UpdateUserStats(ctx context.Context, stats *domain
 	return err
 }
 
+// TouchStreak follows the same rule as nextStreak in the practice usecase, in
+// one statement, so that it cannot undo points being added at the same time.
+func (r *DashboardRepository) TouchStreak(ctx context.Context, userID int64) error {
+	_, err := r.db.Pool.Exec(ctx, `INSERT INTO user_stats (user_id, streak_days, last_activity_date)
+	          VALUES ($1, 1, CURRENT_DATE)
+	          ON CONFLICT (user_id) DO UPDATE SET
+	            streak_days = CASE WHEN user_stats.last_activity_date = CURRENT_DATE - 1 THEN user_stats.streak_days + 1 ELSE 1 END,
+	            last_activity_date = CURRENT_DATE,
+	            updated_at = NOW()
+	          WHERE user_stats.last_activity_date IS NULL OR user_stats.last_activity_date < CURRENT_DATE`, userID)
+	return err
+}
+
 func (r *DashboardRepository) GetCategoryAccuracy(ctx context.Context, userID int64) ([]domain.WeakCategoryInfo, error) {
 	query := `SELECT q.category,
 	                 COUNT(psq.id) as total_attempts,

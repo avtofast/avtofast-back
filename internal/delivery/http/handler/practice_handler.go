@@ -39,6 +39,38 @@ func (h *PracticeHandler) CreateSession(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusCreated).JSON(res)
 }
 
+// Unfinished says what the learner left halfway: the last test and the lesson.
+func (h *PracticeHandler) Unfinished(c *fiber.Ctx) error {
+	packID := c.Query("packId")
+	if packID == "" {
+		return response.BadRequest(c, "MISSING_PACK_ID", "packId is required", nil)
+	}
+	res, err := h.practiceUsecase.Unfinished(c.Context(), c.Locals("userId").(int64), packID)
+	if err != nil {
+		return response.Internal(c, "Failed to load unfinished sessions")
+	}
+	return c.JSON(res)
+}
+
+func (h *PracticeHandler) ResumeSession(c *fiber.Ctx) error {
+	var req struct {
+		Locale string `json:"locale"`
+	}
+	if len(c.Body()) > 0 {
+		if err := c.BodyParser(&req); err != nil {
+			return response.BadRequest(c, "INVALID_BODY", "Invalid JSON payload", nil)
+		}
+	}
+	res, err := h.practiceUsecase.ResumeSession(c.Context(), c.Locals("userId").(int64), c.Params("sessionId"), req.Locale)
+	if errors.Is(err, usecase.ErrSessionNotFound) {
+		return response.NotFound(c, err.Error())
+	}
+	if err != nil {
+		return response.Internal(c, "Failed to resume the session")
+	}
+	return c.JSON(res)
+}
+
 func (h *PracticeHandler) SubmitAnswer(c *fiber.Ctx) error {
 	userID := c.Locals("userId").(int64)
 	sessionID := c.Params("sessionId")

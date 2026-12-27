@@ -82,6 +82,8 @@ The app must read flags from `GET /bootstrap` and hide unavailable P1/P2 functio
 | GET | `/content/packs/{packId}/questions` | user | Online questions for a pack/category/locale |
 | POST | `/content/packs/{packId}/offline-download` | user | Short-lived signed URL for an offline pack |
 | POST | `/practice-sessions` | user | Create adaptive/category/mistake practice session |
+| GET | `/practice-sessions/unfinished` | user | What was left halfway: the last test and the last lesson |
+| POST | `/practice-sessions/{sessionId}/resume` | user | Go on with a session left halfway |
 | POST | `/practice-sessions/{sessionId}/answers` | user | Submit and evaluate one practice answer |
 | POST | `/practice-sessions/{sessionId}/complete` | user | Finalize practice and award progress |
 | GET | `/review/mistakes` | user | Scheduled incorrect questions for repeat study |
@@ -291,6 +293,18 @@ Request:
 `saved` returns the questions the learner saved, up to `questionCount`: the one in `questionId` first when it is given and saved, then the longest unseen. `404` when nothing is saved. `PUT` and `DELETE /me/saved-questions/{questionId}` save a question and take it off (`204`, safe to repeat); `GET /me/saved-questions?packId=…&locale=…` lists them, latest first. A question stays saved however it is answered.
 
 `twins` returns pairs of questions that look alike and have different answers, the two of a pair in a row, `questionCount` / 2 pairs: those with a wrong latest answer first, then those with a question never answered, then the longest unseen. The session has one more field, `twins`, with one item for each pair in the same order: `questions` (the two ids), `samePicture`, `marks` (the words that tell the two apart, exactly as they stand in each prompt; empty when only the pictures differ) and `note` (what the difference is), all in `locale`. A pair without a translation into `locale` is left out. The pairs are in `internal/usecase/twins.json`; `twinPairCount` in `GET /me/learning` says how many there are.
+
+### Going on with a session left halfway
+
+A session with some of its questions answered can go on for 7 days. Do not complete it when the learner closes it: leave it, and offer it again.
+
+`GET /practice-sessions/unfinished?packId=…` returns `{"test": …, "lesson": …}`: the last test of any kind but a lesson, and the last lesson, each with `id`, `mode`, `category`, `testIndex`, `ticketNumber`, `totalQuestions`, `answeredCount` and `correctCount`, or `null`. The placement test is never one of them.
+
+`POST /practice-sessions/{sessionId}/resume` with `{"locale": "ru"}` (optional) returns the session as `POST /practice-sessions` does, plus `answers`: `questionId`, `selectedChoiceId`, `isCorrect`, `elapsedMs`, `answeredAt`. `404` when it is finished or not the learner's. For a lesson, `lesson.answered` counts those of today already in `answers`.
+
+`POST /practice-sessions` with `"resume": true` does the same for the very lesson, numbered test or ticket asked for, and begins a new one when none was left.
+
+The first answer in a new test completes the test left before it, so its answers are credited; a lesson does the same with an earlier lesson. The daily streak moves on with the first answer of the day, not only when a session is completed.
 
 ### `POST /practice-sessions/{sessionId}/answers`
 

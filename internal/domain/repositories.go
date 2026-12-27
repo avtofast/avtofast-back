@@ -70,6 +70,14 @@ type PracticeRepository interface {
 	// completion records the learner's real score instead of assuming every
 	// question was reached.
 	GetSessionTally(ctx context.Context, sessionID int64) (answered int, correct int, err error)
+	// RecentSessions returns the sessions begun since the given time that have
+	// an answer, the one answered last first. The placement test is not one
+	// of them.
+	RecentSessions(ctx context.Context, userID int64, packID string, since time.Time) ([]RecentSession, error)
+	// SessionAnswers returns a session's answers, in its questions' order.
+	SessionAnswers(ctx context.Context, sessionID int64) ([]GivenAnswer, error)
+	// SetSessionLocale changes the language a session goes on in.
+	SetSessionLocale(ctx context.Context, sessionID int64, locale string) error
 	// LessonAnswers returns the ids of the questions answered in lessons
 	// since the given time, one for each answer.
 	LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error)
@@ -108,6 +116,9 @@ type MistakeRepository interface {
 type DashboardRepository interface {
 	GetUserStats(ctx context.Context, userID int64) (*UserStats, error)
 	UpdateUserStats(ctx context.Context, stats *UserStats) error
+	// TouchStreak counts today as a day of study, and changes nothing the
+	// second time in a day.
+	TouchStreak(ctx context.Context, userID int64) error
 	GetCategoryAccuracy(ctx context.Context, userID int64) ([]WeakCategoryInfo, error)
 	GetAnalyticsProgress(ctx context.Context, userID int64, days int) (map[string]any, error)
 	// GetDailyActivity returns one entry per day over the window, oldest

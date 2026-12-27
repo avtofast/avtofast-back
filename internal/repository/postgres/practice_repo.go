@@ -113,6 +113,59 @@ func (r *PracticeRepository) SaveAnswer(ctx context.Context, sessionID int64, qu
 	return err
 }
 
+func (r *PracticeRepository) RecentSessions(ctx context.Context, userID int64, packID string, since time.Time) ([]domain.RecentSession, error) {
+	rows, err := r.db.Pool.Query(ctx, `SELECT ps.public_id, ps.mode, ps.category, ps.test_index, ps.ticket_number,
+	                                          COUNT(*), COUNT(psq.is_correct), COUNT(*) FILTER (WHERE psq.is_correct),
+	                                          ps.status <> 'in_progress' OR COUNT(psq.is_correct) = COUNT(*)
+	                                   FROM practice_sessions ps
+	                                   JOIN practice_session_questions psq ON psq.session_id = ps.id
+	                                   WHERE ps.user_id = $1 AND ps.pack_id = $2 AND ps.created_at >= $3
+	                                     AND ps.mode <> $4
+	                                   GROUP BY ps.id
+	                                   HAVING COUNT(psq.is_correct) > 0
+	                                   ORDER BY MAX(psq.answered_at) DESC, ps.id DESC`,
+		userID, packID, since, domain.PracticeModeDiagnostic)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var list []domain.RecentSession
+	for rows.Next() {
+		var s domain.RecentSession
+		if err := rows.Scan(&s.ID, &s.Mode, &s.Category, &s.TestIndex, &s.TicketNumber, &s.TotalQuestions, &s.AnsweredCount, &s.CorrectCount, &s.Finished); err != nil {
+			return nil, err
+		}
+		list = append(list, s)
+	}
+	return list, rows.Err()
+}
+
+func (r *PracticeRepository) SessionAnswers(ctx context.Context, sessionID int64) ([]domain.GivenAnswer, error) {
+	rows, err := r.db.Pool.Query(ctx, `SELECT q.public_id, psq.selected_choice_id, psq.is_correct, COALESCE(psq.elapsed_ms, 0), COALESCE(psq.answered_at, NOW())
+	                                   FROM practice_session_questions psq
+	                                   JOIN questions q ON q.id = psq.question_id
+	                                   WHERE psq.session_id = $1 AND psq.is_correct IS NOT NULL AND psq.selected_choice_id IS NOT NULL
+	                                   ORDER BY psq.order_index`, sessionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	answers := []domain.GivenAnswer{}
+	for rows.Next() {
+		var a domain.GivenAnswer
+		if err := rows.Scan(&a.QuestionID, &a.SelectedChoiceID, &a.IsCorrect, &a.ElapsedMs, &a.AnsweredAt); err != nil {
+			return nil, err
+		}
+		answers = append(answers, a)
+	}
+	return answers, rows.Err()
+}
+
+func (r *PracticeRepository) SetSessionLocale(ctx context.Context, sessionID int64, locale string) error {
+	_, err := r.db.Pool.Exec(ctx, `UPDATE practice_sessions SET locale = $1 WHERE id = $2`, locale, sessionID)
+	return err
+}
+
 func (r *PracticeRepository) LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error) {
 	rows, err := r.db.Pool.Query(ctx, `SELECT psq.question_id
 	                                   FROM practice_sessions ps

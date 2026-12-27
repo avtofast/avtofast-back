@@ -617,6 +617,75 @@ func (m *MemoryStore) SaveAnswer(ctx context.Context, sessionID int64, questionI
 	return nil
 }
 
+func (m *MemoryStore) RecentSessions(ctx context.Context, userID int64, packID string, since time.Time) ([]domain.RecentSession, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	var list []domain.RecentSession
+	last := map[string]time.Time{}
+	for _, s := range m.PracticeSessions {
+		if s.UserID != userID || s.PackID != packID || s.CreatedAt.Before(since) ||
+			s.Mode == domain.PracticeModeDiagnostic {
+			continue
+		}
+		u := domain.RecentSession{
+			ID: s.PublicID, Mode: s.Mode, Category: s.Category, TestIndex: s.TestIndex, TicketNumber: s.TicketNumber,
+			TotalQuestions: len(s.Questions),
+		}
+		for _, a := range m.sessionAnswers(s) {
+			u.AnsweredCount++
+			if a.IsCorrect {
+				u.CorrectCount++
+			}
+			if a.AnsweredAt.After(last[s.PublicID]) {
+				last[s.PublicID] = a.AnsweredAt
+			}
+		}
+		u.Finished = s.Status != domain.ExamStatusInProgress || u.AnsweredCount == u.TotalQuestions
+		if u.AnsweredCount > 0 {
+			list = append(list, u)
+		}
+	}
+	sort.Slice(list, func(i, j int) bool { return last[list[i].ID].After(last[list[j].ID]) })
+	return list, nil
+}
+
+func (m *MemoryStore) SessionAnswers(ctx context.Context, sessionID int64) ([]domain.GivenAnswer, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	for _, s := range m.PracticeSessions {
+		if s.ID == sessionID {
+			return m.sessionAnswers(s), nil
+		}
+	}
+	return []domain.GivenAnswer{}, nil
+}
+
+func (m *MemoryStore) sessionAnswers(s *domain.PracticeSession) []domain.GivenAnswer {
+	answers := []domain.GivenAnswer{}
+	for _, q := range s.Questions {
+		a, ok := m.PracticeAnswers[fmt.Sprintf("%d:%d", s.ID, q.ID)]
+		if !ok {
+			continue
+		}
+		answers = append(answers, domain.GivenAnswer{
+			QuestionID: q.PublicID, SelectedChoiceID: a["choice"].(string), IsCorrect: a["isCorrect"].(bool),
+			ElapsedMs: a["elapsedMs"].(int), AnsweredAt: a["answeredAt"].(time.Time),
+		})
+	}
+	return answers
+}
+
+func (m *MemoryStore) SetSessionLocale(ctx context.Context, sessionID int64, locale string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for _, s := range m.PracticeSessions {
+		if s.ID == sessionID {
+			s.Locale = locale
+		}
+	}
+	return nil
+}
+
 func (m *MemoryStore) LessonAnswers(ctx context.Context, userID int64, since time.Time) ([]int64, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -911,6 +980,28 @@ func (m *MemoryStore) UpdateUserStats(ctx context.Context, stats *domain.UserSta
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.UserStats[stats.UserID] = stats
+	return nil
+}
+
+func (m *MemoryStore) TouchStreak(ctx context.Context, userID int64) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	s, ok := m.UserStats[userID]
+	if !ok {
+		s = &domain.UserStats{UserID: userID, Level: 1}
+		m.UserStats[userID] = s
+	}
+	now := time.Now().In(domain.LearnerZone)
+	today, yesterday := now.Format("2006-01-02"), now.AddDate(0, 0, -1).Format("2006-01-02")
+	switch {
+	case s.LastActivityDate != nil && *s.LastActivityDate >= today:
+		return nil
+	case s.LastActivityDate != nil && *s.LastActivityDate == yesterday:
+		s.StreakDays++
+	default:
+		s.StreakDays = 1
+	}
+	s.LastActivityDate = &today
 	return nil
 }
 

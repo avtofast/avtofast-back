@@ -340,11 +340,45 @@ paths:
         `questions` (the two ids), `samePicture`, `marks` (the words that tell
         them apart, as in each prompt; empty when only the pictures differ)
         and `note`, all in `locale`.
+        With `resume: true` a lesson, a numbered test or a ticket left halfway
+        in the last 7 days goes on instead of a new one: the same session, with
+        what was answered in `answers` (`questionId`, `selectedChoiceId`,
+        `isCorrect`, `elapsedMs`, `answeredAt`).
       security:
         - BearerAuth: []
       responses:
         '201':
           description: Session created with ordered questions
+  /practice-sessions/unfinished:
+    get:
+      summary: What the learner left halfway in the last 7 days
+      description: >-
+        `test` is the last test of any kind but a lesson, `lesson` the last
+        lesson; each is null when it is finished or there is none. The
+        placement test is never one. The first answer in a new test finishes
+        the test left before it, and the same with lessons.
+      parameters:
+        - { name: packId, in: query, schema: { type: string } }
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: >-
+            `test` and `lesson`, each `id`, `mode`, `category`, `testIndex`,
+            `ticketNumber`, `totalQuestions`, `answeredCount`, `correctCount`
+  /practice-sessions/{sessionId}/resume:
+    post:
+      summary: Go on with a session left halfway
+      description: >-
+        The session as it was created, with the answers given so far in
+        `answers`, and from now on in `locale` when it is sent.
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: The session
+        '404':
+          description: Finished, or not the learner's
   /practice-sessions/{sessionId}/answers:
     post:
       summary: Submit practice answer

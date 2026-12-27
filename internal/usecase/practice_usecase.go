@@ -117,6 +117,8 @@ type QuestionPlanner interface {
 	// LessonQuestions gives the next part of today's lesson, or size
 	// questions when a size is asked for, and says how far the learner was.
 	LessonQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, *domain.LessonStatus, error)
+	// LessonStatus says how far the learner is with today's lesson.
+	LessonStatus(ctx context.Context, userID int64) (domain.LessonStatus, error)
 	// TrapQuestions returns ErrNoTrapQuestions rather than filling the set
 	// with questions that are not known to be hard.
 	TrapQuestions(ctx context.Context, userID int64, packID string, size int) ([]*domain.Question, error)
@@ -184,6 +186,9 @@ type CreatePracticeSessionRequest struct {
 	QuestionCount int     `json:"questionCount"`
 	// QuestionID is the question a "saved" session starts from.
 	QuestionID string `json:"questionId"`
+	// Resume asks for the learner's own unfinished lesson, numbered test or
+	// ticket if the one asked for was left halfway, rather than a new one.
+	Resume bool `json:"resume"`
 }
 
 type PracticeSessionResponse struct {
@@ -195,7 +200,10 @@ type PracticeSessionResponse struct {
 	// Lesson is how far today's lesson was when this part of it began.
 	Lesson *domain.LessonStatus `json:"lesson,omitempty"`
 	// Twins are the pairs of a "twins" session, in the order of its questions.
-	Twins     []domain.TwinPair              `json:"twins,omitempty"`
+	Twins []domain.TwinPair `json:"twins,omitempty"`
+	// Answers are the ones already given, when the session goes on from where
+	// it was left.
+	Answers   []domain.GivenAnswer           `json:"answers,omitempty"`
 	Questions []domain.ClientQuestionPayload `json:"questions"`
 }
 
@@ -214,6 +222,16 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 	pack, err := u.contentRepo.GetPackByID(ctx, req.PackID)
 	if err != nil || pack == nil {
 		return nil, errors.New("question pack not found")
+	}
+
+	if req.Resume {
+		left, err := u.leftHalfway(ctx, userID, req)
+		if err != nil {
+			return nil, err
+		}
+		if left != "" {
+			return u.ResumeSession(ctx, userID, left, req.Locale)
+		}
 	}
 
 	if req.Mode == domain.PracticeModeDiagnostic || req.Mode == domain.PracticeModeLesson || req.Mode == domain.PracticeModeTraps {
@@ -420,29 +438,167 @@ func (u *PracticeUsecase) persistSession(
 		return nil, err
 	}
 
+	return u.sessionResponse(ctx, userID, session, req.Locale), nil
+}
+
+// sessionResponse is a session as the client gets it, in one language.
+func (u *PracticeUsecase) sessionResponse(ctx context.Context, userID int64, session *domain.PracticeSession, locale string) *PracticeSessionResponse {
+	questions := session.Questions
 	// A placement test is a test: the answer comes from the server after
 	// the choice, never with the question.
 	clientQuestions := make([]domain.ClientQuestionPayload, 0, len(questions))
 	for _, q := range questions {
-		if req.Mode == domain.PracticeModeDiagnostic {
-			clientQuestions = append(clientQuestions, q.ToExamPayload(req.Locale))
+		if session.Mode == domain.PracticeModeDiagnostic {
+			clientQuestions = append(clientQuestions, q.ToExamPayload(locale))
 		} else {
-			clientQuestions = append(clientQuestions, q.ToClientPayload(req.Locale))
+			clientQuestions = append(clientQuestions, q.ToClientPayload(locale))
 		}
 	}
 
-	if req.Mode != domain.PracticeModeDiagnostic {
-		u.addExplainers(ctx, userID, req.Locale, clientQuestions)
+	if session.Mode != domain.PracticeModeDiagnostic {
+		u.addExplainers(ctx, userID, locale, clientQuestions)
 	}
 
 	return &PracticeSessionResponse{
 		ID:           session.PublicID,
 		Mode:         session.Mode,
 		PackVersion:  session.PackVersion,
-		TestIndex:    testIndex,
-		TicketNumber: req.TicketNumber,
+		TestIndex:    session.TestIndex,
+		TicketNumber: session.TicketNumber,
 		Questions:    clientQuestions,
-	}, nil
+	}
+}
+
+// unfinishedDays: a session left longer ago than this is not offered again.
+const unfinishedDays = 7
+
+// How far back a session is looked for to be finished when a new one begins.
+const earlierDays = 90
+
+// ErrSessionNotFound: no such session of this learner's, or it is finished.
+var ErrSessionNotFound = errors.New("session not found")
+
+// Unfinished is what the learner left halfway and can go on with.
+type Unfinished struct {
+	// Test is the last test of any kind but a lesson, unless it is finished:
+	// one left before another was done is not brought up again.
+	Test   *domain.RecentSession `json:"test"`
+	Lesson *domain.RecentSession `json:"lesson"`
+}
+
+func (u *PracticeUsecase) recent(ctx context.Context, userID int64, packID string) ([]domain.RecentSession, error) {
+	return u.practiceRepo.RecentSessions(ctx, userID, packID, time.Now().AddDate(0, 0, -unfinishedDays))
+}
+
+func (u *PracticeUsecase) Unfinished(ctx context.Context, userID int64, packID string) (*Unfinished, error) {
+	list, err := u.recent(ctx, userID, packID)
+	if err != nil {
+		return nil, err
+	}
+	last := func(lesson bool) *domain.RecentSession {
+		for i := range list {
+			if (list[i].Mode == domain.PracticeModeLesson) != lesson {
+				continue
+			}
+			if list[i].Finished {
+				return nil
+			}
+			return &list[i]
+		}
+		return nil
+	}
+	return &Unfinished{Test: last(false), Lesson: last(true)}, nil
+}
+
+// leftHalfway finds the unfinished session that is the very one asked for. A
+// random draw is never that: only a lesson, a numbered test and a ticket are.
+func (u *PracticeUsecase) leftHalfway(ctx context.Context, userID int64, req CreatePracticeSessionRequest) (string, error) {
+	list, err := u.recent(ctx, userID, req.PackID)
+	if err != nil {
+		return "", err
+	}
+	same := func(a, b *int) bool { return a != nil && b != nil && *a == *b }
+	for _, s := range list {
+		if s.Finished {
+			continue
+		}
+		switch {
+		case req.Mode == domain.PracticeModeLesson:
+			if s.Mode == domain.PracticeModeLesson {
+				return s.ID, nil
+			}
+		case req.TicketNumber != nil:
+			if same(s.TicketNumber, req.TicketNumber) {
+				return s.ID, nil
+			}
+		case req.Category != nil && s.Category != nil && *s.Category == *req.Category && same(s.TestIndex, req.TestIndex):
+			return s.ID, nil
+		}
+	}
+	return "", nil
+}
+
+// ResumeSession gives a session left halfway with the answers already given,
+// in the language the learner reads now.
+func (u *PracticeUsecase) ResumeSession(ctx context.Context, userID int64, publicID, locale string) (*PracticeSessionResponse, error) {
+	session, err := u.practiceRepo.GetSessionByPublicID(ctx, publicID)
+	if err != nil {
+		return nil, err
+	}
+	if session == nil || session.UserID != userID || session.Status != domain.ExamStatusInProgress || session.Mode == domain.PracticeModeDiagnostic {
+		return nil, ErrSessionNotFound
+	}
+	if locale == "" {
+		locale = session.Locale
+	}
+	if locale != session.Locale {
+		// The verdicts on the answers to come are in the session's language.
+		if err := u.practiceRepo.SetSessionLocale(ctx, session.ID, locale); err != nil {
+			return nil, err
+		}
+	}
+	answers, err := u.practiceRepo.SessionAnswers(ctx, session.ID)
+	if err != nil {
+		return nil, err
+	}
+	res := u.sessionResponse(ctx, userID, session, locale)
+	res.Answers = answers
+	switch session.Mode {
+	case domain.PracticeModeLesson:
+		if u.planner != nil {
+			status, err := u.planner.LessonStatus(ctx, userID)
+			if err != nil {
+				return nil, err
+			}
+			res.Lesson = &status
+		}
+	case domain.PracticeModeTwins:
+		res.Twins = twinsOf(session.Questions, locale)
+	}
+	return res, nil
+}
+
+// finishEarlier completes what was left halfway before the given session, when
+// this is the first answer in it: the learner has gone on to something else,
+// and the answers given there are credited like those of any closed session. A
+// lesson ends only an earlier lesson, a test only earlier tests.
+func (u *PracticeUsecase) finishEarlier(ctx context.Context, userID int64, session *domain.PracticeSession) {
+	if session.Status != domain.ExamStatusInProgress || session.Mode == domain.PracticeModeDiagnostic {
+		return
+	}
+	if answered, _, err := u.practiceRepo.GetSessionTally(ctx, session.ID); err != nil || answered != 1 {
+		return
+	}
+	list, err := u.practiceRepo.RecentSessions(ctx, userID, session.PackID, time.Now().AddDate(0, 0, -earlierDays))
+	if err != nil {
+		return
+	}
+	lesson := session.Mode == domain.PracticeModeLesson
+	for _, s := range list {
+		if !s.Finished && s.ID != session.PublicID && (s.Mode == domain.PracticeModeLesson) == lesson {
+			_, _ = u.CompleteSession(ctx, userID, s.ID)
+		}
+	}
 }
 
 func (u *PracticeUsecase) SubmitAnswer(ctx context.Context, userID int64, sessionPublicID string, sub domain.PracticeAnswerSubmission) (*domain.PracticeAnswerResult, error) {
@@ -476,6 +632,9 @@ func (u *PracticeUsecase) SubmitAnswer(ctx context.Context, userID int64, sessio
 
 	_ = u.practiceRepo.SaveAnswer(ctx, session.ID, targetQ.ID, sub.SelectedChoiceID, isCorrect, sub.ElapsedMs, sub.AnsweredAt)
 	_ = u.mistakeRepo.UpsertMistake(ctx, userID, targetQ.ID, isCorrect)
+	// A test may be left halfway and finished another day; today counts now.
+	_ = u.dashRepo.TouchStreak(ctx, userID)
+	u.finishEarlier(ctx, userID, session)
 
 	// Entitlement check for full explanation
 	ent, _ := u.entRepo.GetByUserID(ctx, userID)

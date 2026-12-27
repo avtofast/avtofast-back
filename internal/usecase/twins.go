@@ -133,3 +133,16 @@ func (u *LearningUsecase) Twins(ctx context.Context, userID int64, packID, local
 	}
 	return qs, out, nil
 }
+
+// twinsOf gives back the pairs of a "twins" session begun earlier.
+func twinsOf(questions []*domain.Question, locale string) []domain.TwinPair {
+	var pairs []domain.TwinPair
+	for i := 0; i+1 < len(questions); i += 2 {
+		for _, e := range twinEntries {
+			if e.Questions == [2]string{questions[i].PublicID, questions[i+1].PublicID} {
+				pairs = append(pairs, e.in(locale))
+			}
+		}
+	}
+	return pairs
+}

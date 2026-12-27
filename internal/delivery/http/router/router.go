@@ -165,6 +165,9 @@ func SetupRoutes(cfg RouterConfig) {
 
 	practice := v1.Group("/practice-sessions", userAuth)
 	practice.Post("", idemp, h.Practice.CreateSession)
+	practice.Get("/unfinished", h.Practice.Unfinished)
+	// Changes nothing but the session's language, so no idempotency key.
+	practice.Post("/:sessionId/resume", h.Practice.ResumeSession)
 	practice.Post("/:sessionId/answers", idemp, h.Practice.SubmitAnswer)
 	practice.Post("/:sessionId/complete", idemp, h.Practice.CompleteSession)
 	// Opening the same question again costs nothing, so no idempotency key.

@@ -339,6 +339,30 @@ type PracticeSession struct {
 	Questions      []*Question `json:"-"`
 }
 
+// RecentSession is a practice session with at least one answer, and how far
+// the learner got in it.
+type RecentSession struct {
+	ID             string  `json:"id"`
+	Mode           string  `json:"mode"`
+	Category       *string `json:"category,omitempty"`
+	TestIndex      *int    `json:"testIndex,omitempty"`
+	TicketNumber   *int    `json:"ticketNumber,omitempty"`
+	TotalQuestions int     `json:"totalQuestions"`
+	AnsweredCount  int     `json:"answeredCount"`
+	CorrectCount   int     `json:"correctCount"`
+	// Finished by the learner, or with nothing left to answer.
+	Finished bool `json:"-"`
+}
+
+// GivenAnswer is what the learner answered to one question of a session.
+type GivenAnswer struct {
+	QuestionID       string    `json:"questionId"`
+	SelectedChoiceID string    `json:"selectedChoiceId"`
+	IsCorrect        bool      `json:"isCorrect"`
+	ElapsedMs        int       `json:"elapsedMs"`
+	AnsweredAt       time.Time `json:"answeredAt"`
+}
+
 type PracticeAnswerSubmission struct {
 	QuestionID       string    `json:"questionId"`
 	SelectedChoiceID string    `json:"selectedChoiceId"`
