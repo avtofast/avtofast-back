@@ -123,6 +123,8 @@ type QuestionPlanner interface {
 	StateQuestions(ctx context.Context, userID int64, packID string, state domain.QuestionState, category string, size int) ([]*domain.Question, error)
 	// SavedForPractice returns ErrNoQuestionsInState when nothing is saved.
 	SavedForPractice(ctx context.Context, userID int64, packID, first string, size int) ([]*domain.Question, error)
+	// Twins returns the pairs and their questions, two by two.
+	Twins(ctx context.Context, userID int64, packID, locale string, pairs int) ([]*domain.Question, []domain.TwinPair, error)
 }
 
 // questionStates: the practice modes that serve the learner's own questions in
@@ -190,7 +192,9 @@ type PracticeSessionResponse struct {
 	TestIndex    *int   `json:"testIndex,omitempty"`
 	TicketNumber *int   `json:"ticketNumber,omitempty"`
 	// Lesson is how far today's lesson was when this part of it began.
-	Lesson    *domain.LessonStatus           `json:"lesson,omitempty"`
+	Lesson *domain.LessonStatus `json:"lesson,omitempty"`
+	// Twins are the pairs of a "twins" session, in the order of its questions.
+	Twins     []domain.TwinPair              `json:"twins,omitempty"`
 	Questions []domain.ClientQuestionPayload `json:"questions"`
 }
 
@@ -247,6 +251,23 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		}
 		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
 		return u.persistSession(ctx, userID, req, pack, qs, nil)
+	}
+
+	if req.Mode == domain.PracticeModeTwins {
+		if u.planner == nil {
+			return nil, errors.New("the learning engine is not available")
+		}
+		qs, twins, err := u.planner.Twins(ctx, userID, req.PackID, req.Locale, max(req.QuestionCount/2, 1))
+		if err != nil {
+			return nil, err
+		}
+		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
+		res, err := u.persistSession(ctx, userID, req, pack, qs, nil)
+		if err != nil {
+			return nil, err
+		}
+		res.Twins = twins
+		return res, nil
 	}
 
 	if state, ok := questionStates[req.Mode]; ok {

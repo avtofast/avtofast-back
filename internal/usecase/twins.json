@@ -1,0 +1,653 @@
+[
+  {
+    "questions": [
+      "pd_4406",
+      "pd_5618"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "buzdi",
+        "buzmagan"
+      ],
+      "note": "Rasm bitta, savol teskari. “Buzdi” desa, trotuardagi avtomobilni tanlang. “Buzmagan” desa, yo‘l chetida turgan mototsiklni."
+    },
+    "ru": {
+      "marks": [
+        "нарушил",
+        "не нарушил"
+      ],
+      "note": "Картинка одна, вопрос обратный. «Нарушил» — автомобиль на тротуаре. «Не нарушил» — мотоцикл у края дороги."
+    }
+  },
+  {
+    "questions": [
+      "pd_5567",
+      "pd_5570"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "3D ko‘rinishdagi piyodalar",
+        "3D ko‘rinishdagi baland piyodalar"
+      ],
+      "note": "Farq bitta so‘zda: “baland”. 1.29.3 chizig‘i oddiy 3D o‘tish joyi, 1.29.2 esa sun’iy notekislikdagi, ya’ni baland o‘tish joyi."
+    },
+    "ru": {
+      "marks": [
+        "в «3D» виде",
+        "3D приподнятый"
+      ],
+      "note": "Разница в слове «приподнятый». 1.29.3 — обычный переход в 3D-виде, 1.29.2 — приподнятый переход на искусственной неровности."
+    }
+  },
+  {
+    "questions": [
+      "pd_6177",
+      "pd_6182"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "ruxsat etiladi",
+        "taqiqlanadi"
+      ],
+      "note": "“Yengil avtomobillar harakati” belgisi chap va o‘ng yo‘nalishlarga ta’sir qiladi. Katta yuk avtomobiliga u yoqqa burilish taqiqlangan, to‘g‘riga va qayrilib olishga ruxsat bor."
+    },
+    "ru": {
+      "marks": [
+        "разрешается",
+        "запрещается"
+      ],
+      "note": "Знак «Движение легковых автомобилей» действует налево и направо. Тяжёлому грузовику туда нельзя, а прямо и на разворот можно."
+    }
+  },
+  {
+    "questions": [
+      "pd_4057",
+      "pd_4069"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "kesishuvni",
+        "tutashuvni"
+      ],
+      "note": "Kesishuvda ikkinchi darajali yo‘l asosiy yo‘lni kesib o‘tadi: belgida ikki tomonda chiziq bor. Tutashuvda u bir tomondan kelib qo‘shiladi: chiziq faqat bir tomonda."
+    },
+    "ru": {
+      "marks": [
+        "пересечение",
+        "примыкание"
+      ],
+      "note": "При пересечении второстепенная дорога проходит через главную: на знаке черта с двух сторон. При примыкании она подходит с одной стороны, и черта одна."
+    }
+  },
+  {
+    "questions": [
+      "pd_1520",
+      "pd_1523"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "shaharlararo qatnaydigan",
+        "shaharlararo bo‘lmagan"
+      ],
+      "note": "Ko‘k belgidan keyin aholi punktidan tashqaridagi tezliklar amal qiladi. Shaharlararo avtobusga 90 km/soat, boshqa avtobuslarga 80 km/soat."
+    },
+    "ru": {
+      "marks": [
+        "междугородным",
+        "не междугородным"
+      ],
+      "note": "За синим указателем действуют скорости как вне населённого пункта. Междугородному автобусу 90 км/ч, остальным автобусам 80 км/ч."
+    }
+  },
+  {
+    "questions": [
+      "pd_1514",
+      "pd_1535"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "3,5 tonnadan oshmaydigan",
+        "3,5 tonnadan ortiq"
+      ],
+      "note": "Chegara 3,5 tonna. Aholi punktidan tashqarida undan oshmaydigan yuk avtomobiliga yengil avtomobil kabi 100 km/soat, undan og‘iriga 80 km/soat."
+    },
+    "ru": {
+      "marks": [
+        "не более 3,5 т",
+        "более 3,5 т"
+      ],
+      "note": "Граница — 3,5 тонны. Вне населённого пункта грузовику не тяжелее неё можно 100 км/ч, как легковому, а более тяжёлому 80 км/ч."
+    }
+  },
+  {
+    "questions": [
+      "pd_4741",
+      "pd_4759"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "yoritilgan",
+        "yoritilmagan"
+      ],
+      "note": "Yo‘l yoritilgan bo‘lsa, faqat yaqinni yorituvchi chiroq. Yoritilmagan bo‘lsa, yaqinni yoki uzoqni yorituvchi chiroq."
+    },
+    "ru": {
+      "marks": [
+        "освещенных",
+        "неосвещенных"
+      ],
+      "note": "На освещённой дороге только ближний свет. На неосвещённой ближний или дальний."
+    }
+  },
+  {
+    "questions": [
+      "pd_4322",
+      "pd_4325"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "Arterial",
+        "Venoz"
+      ],
+      "note": "Arterial qon och (pushti) rangda, urib-urib otilib chiqadi. Venoz qon to‘q qizil, sizib oqadi."
+    },
+    "ru": {
+      "marks": [
+        "артериального",
+        "венозного"
+      ],
+      "note": "Артериальная кровь алая и бьёт толчками. Венозная тёмно-красная и вытекает струёй без толчков."
+    }
+  },
+  {
+    "questions": [
+      "pd_2731",
+      "pd_2689"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "To‘xtash yo‘li",
+        "Tormoz yo‘li"
+      ],
+      "note": "To‘xtash yo‘li xavfni sezgan paytdan, tormoz yo‘li tepkini bosgan paytdan hisoblanadi. Shuning uchun to‘xtash yo‘li doim uzunroq."
+    },
+    "ru": {
+      "marks": [
+        "остановочным путем",
+        "тормозным путем"
+      ],
+      "note": "Остановочный путь считают с момента, когда водитель заметил опасность, тормозной — с нажатия на педаль. Поэтому остановочный всегда длиннее."
+    }
+  },
+  {
+    "questions": [
+      "pd_5777",
+      "pd_5791"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "To‘xtash",
+        "To‘xtab turish"
+      ],
+      "note": "To‘xtash 10 daqiqagacha. To‘xtab turish 10 daqiqadan ko‘p va yo‘lovchi yoki yuk bilan bog‘liq emas."
+    },
+    "ru": {
+      "marks": [
+        "остановкой",
+        "стоянкой"
+      ],
+      "note": "Остановка длится до 10 минут. Стоянка — больше 10 минут и не связана с пассажирами или грузом."
+    }
+  },
+  {
+    "questions": [
+      "pd_4603",
+      "pd_5478"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "to‘xtab turish",
+        "To‘xtash"
+      ],
+      "note": "3.28 belgisi to‘xtab turishni taqiqlaydi, qisqa to‘xtashni emas. Shuning uchun ko‘k avtomobil faqat to‘xtab turish qoidasini buzgan. Qizil avtomobil chorrahada turibdi, u yerda ikkalasi ham mumkin emas."
+    },
+    "ru": {
+      "marks": [
+        "стоянки",
+        "остановки"
+      ],
+      "note": "Знак 3.28 запрещает стоянку, но не остановку, поэтому синий автомобиль нарушил только правила стоянки. Красный стоит на перекрёстке, там нельзя ни того, ни другого."
+    }
+  },
+  {
+    "questions": [
+      "pd_5897",
+      "pd_5896"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "Aholi punktlarida",
+        "Aholi punktlaridan tashqarida"
+      ],
+      "note": "Aholi punktida quvib o‘tish haqida faqat fara bilan ogohlantiriladi. Tovushli ishora faqat aholi punktidan tashqarida qo‘shiladi."
+    },
+    "ru": {
+      "marks": [
+        "в населённых пунктах",
+        "вне населённых пунктов"
+      ],
+      "note": "В населённом пункте об обгоне предупреждают только светом фар. Звуковой сигнал добавляется лишь вне населённого пункта."
+    }
+  },
+  {
+    "questions": [
+      "pd_5149",
+      "pd_5191"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "Mototsikllarni",
+        "Mopedlarni"
+      ],
+      "note": "Mototsiklni faqat yon kajavasi bo‘lsa shatakka olish mumkin. Mopedni shatakka olish har doim taqiqlanadi."
+    },
+    "ru": {
+      "marks": [
+        "мотоциклов",
+        "мопедов"
+      ],
+      "note": "Мотоцикл можно буксировать, только если у него есть боковой прицеп. Мопед буксировать нельзя никогда."
+    }
+  },
+  {
+    "questions": [
+      "pd_4668",
+      "pd_4573"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "avtomobilda",
+        "avtobusda"
+      ],
+      "note": "Shatakdagi yengil avtomobilda odam bo‘lishi mumkin. Avtobusda, trolleybusda va yuk avtomobili yukxonasida mumkin emas."
+    },
+    "ru": {
+      "marks": [
+        "автомобиле",
+        "автобусе"
+      ],
+      "note": "В буксируемом легковом автомобиле люди могут находиться. В автобусе, троллейбусе и кузове грузовика — нет."
+    }
+  },
+  {
+    "questions": [
+      "pd_4283",
+      "pd_4519"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "108 km/s",
+        "72 km/soat"
+      ],
+      "note": "Tezlikni 3,6 ga bo‘ling: 108 ÷ 3,6 = 30 m, 72 ÷ 3,6 = 20 m."
+    },
+    "ru": {
+      "marks": [
+        "108 км/ч",
+        "72 км/ч"
+      ],
+      "note": "Разделите скорость на 3,6: 108 ÷ 3,6 = 30 м, 72 ÷ 3,6 = 20 м."
+    }
+  },
+  {
+    "questions": [
+      "pd_2650",
+      "pd_2701"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "Chap tomondagi",
+        "O‘ng tomondagi"
+      ],
+      "note": "Hudud chapda bo‘lsa, unga oldinga yurib kiriladi va yo‘lga orqaga yurib chiqiladi. O‘ngda bo‘lsa, aksincha: orqaga yurib kiriladi, yo‘lga oldinga yurib chiqiladi."
+    },
+    "ru": {
+      "marks": [
+        "слева",
+        "справа"
+      ],
+      "note": "Если территория слева, на неё заезжают передом, а на дорогу выезжают задом. Если справа, наоборот: заезжают задом, а выезжают передом."
+    }
+  },
+  {
+    "questions": [
+      "pd_5483",
+      "pd_986"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "ruxsat etilgan",
+        "buzdi"
+      ],
+      "note": "Belgi ostidagi qo‘shimcha belgi taqiqni faqat 3,5 tonnadan og‘ir yuk avtomobiliga qaratgan. Shuning uchun qoidani u buzgan, yengil avtomobil va mototsiklga ruxsat bor."
+    },
+    "ru": {
+      "marks": [
+        "разрешена",
+        "нарушил"
+      ],
+      "note": "Табличка под знаком относит запрет только к грузовикам тяжелее 3,5 тонны. Поэтому нарушил грузовик, а легковому и мотоциклу стоять можно."
+    }
+  },
+  {
+    "questions": [
+      "pd_4906",
+      "pd_5066"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "to‘g‘ri to‘xtadi",
+        "noto‘g‘ri to‘xtagan"
+      ],
+      "note": "Sidirg‘a sariq chiziq yonida to‘xtash taqiqlangan: qizil avtomobil noto‘g‘ri to‘xtagan. Uzuq-uzuq sariq chiziqda, xalaqit bermasa bekatda ham yo‘lovchi tushirish mumkin."
+    },
+    "ru": {
+      "marks": [
+        "правильно",
+        "неправильно"
+      ],
+      "note": "У сплошной жёлтой линии остановка запрещена: красный автомобиль стоит неправильно. У прерывистой жёлтой и на остановке автобуса, если не мешать, высадить пассажира можно."
+    }
+  },
+  {
+    "questions": [
+      "pd_1612",
+      "pd_1615"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "avtobusni quvib o‘tishga",
+        "quvib o‘tishga"
+      ],
+      "note": "Uchta qiya chiziqli belgi temir yo‘lgacha hali 150–300 metr borligini bildiradi, quvib o‘tish esa 100 metrdan yaqinda taqiqlanadi. Ikkinchi rasmda tepalikning oxiri: qarshi tomon ko‘rinmaydi, shuning uchun mumkin emas."
+    },
+    "ru": {
+      "marks": [
+        "обгонять автобус",
+        "обгон"
+      ],
+      "note": "Три наклонные полосы значат, что до переезда ещё 150–300 метров, а обгон запрещён ближе 100 метров. На второй картинке конец подъёма: встречных не видно, поэтому нельзя."
+    }
+  },
+  {
+    "questions": [
+      "pd_953",
+      "pd_1618"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Savol bir xil, rasmga qarang. Birinchisida taqiq faqat yuk avtomobillariga va 300 metrdan keyin boshlanadi. Ikkinchisida yo‘l burilib, oldinda ko‘rinish cheklangan."
+    },
+    "ru": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Вопрос один, смотрите на картинку. На первой запрет только для грузовиков и начнётся через 300 метров. На второй поворот с ограниченной видимостью."
+    }
+  },
+  {
+    "questions": [
+      "pd_1684",
+      "pd_4747"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Savol bir xil, rasmga qarang. Birinchisida avtomobil uch tomonlama chorrahaning sidirg‘a chiziq bilan ajratilgan qarama-qarshi tomonida. Ikkinchisida “To‘xtash taqiqlangan” belgisi keyingi chorrahagacha amal qiladi."
+    },
+    "ru": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Вопрос один, смотрите на картинку. На первой автомобиль стоит напротив бокового проезда, за сплошной линией. На второй знак «Остановка запрещена» действует до ближайшего перекрёстка."
+    }
+  },
+  {
+    "questions": [
+      "pd_1958",
+      "pd_2210"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Savol bir xil, rasmga qarang. Tramvay teng yo‘llar chorrahasida oldin o‘tadi. Ammo qizil bilan birga yongan qo‘shimcha yashil ko‘rsatkichda yursa, u ham yo‘l beradi."
+    },
+    "ru": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Вопрос один, смотрите на картинку. На равнозначном перекрёстке трамвай проезжает первым. Но если он едет по зелёной стрелке при красном сигнале, уступает он."
+    }
+  },
+  {
+    "questions": [
+      "pd_4433",
+      "pd_4436"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Svetofor yoki tartibga soluvchi bo‘lsa, chorraha tartibga solingan. Faqat “Asosiy yo‘l” va “Yo‘l bering” belgilari bo‘lsa, u tartibga solinmagan, yo‘llar esa teng emas."
+    },
+    "ru": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Есть светофор или регулировщик — перекрёсток регулируемый. Есть только знаки «Главная дорога» и «Уступите дорогу» — нерегулируемый, дороги неравнозначные."
+    }
+  },
+  {
+    "questions": [
+      "pd_4274",
+      "pd_4280"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "Birinchi rasmda yuk yon tomonga chiqqan: chegara 0,4 metr. Ikkinchisida uzunasiga chiqqan: yengil avtomobil tomidagi yuk uchun chegara 0,5 metr, shuning uchun 0,9 metr ham ko‘p."
+    },
+    "ru": {
+      "marks": [
+        "",
+        ""
+      ],
+      "note": "На первой картинке груз выступает вбок: предел 0,4 метра. На второй — в длину: для груза на крыше легкового предел 0,5 метра, поэтому и 0,9 метра много."
+    }
+  },
+  {
+    "questions": [
+      "pd_1773",
+      "pd_1785"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "To‘xtash chizig‘i",
+        "Bu chiziq"
+      ],
+      "note": "Sidirg‘a oq chiziq “To‘xtamasdan harakatlanish taqiqlangan” belgisi bilan ishlatiladi. Uchburchaklardan iborat chiziq “Yo‘l bering” belgisi bilan."
+    },
+    "ru": {
+      "marks": [
+        "«Стоп-линия»",
+        "эта разметка"
+      ],
+      "note": "Сплошная белая линия применяется со знаком «Движение без остановки запрещено». Линия из треугольников — со знаком «Уступите дорогу»."
+    }
+  },
+  {
+    "questions": [
+      "pd_4160",
+      "pd_4169"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "chapga burilishni taqiqlaydi",
+        "qayrilib olishga ruxsat beradi"
+      ],
+      "note": "Chapga burilishni taqiqlagan belgi qayrilib olishni taqiqlamaydi. Shuning uchun A va D chapga burilishga yo‘l qo‘ymaydi, qayrilib olishga esa to‘rttalasi ham ruxsat beradi."
+    },
+    "ru": {
+      "marks": [
+        "запрещают поворот налево",
+        "разрешают выполнить разворот"
+      ],
+      "note": "Запрет поворота налево не запрещает разворот. Поэтому A и D не пускают налево, а развернуться разрешают все четыре знака."
+    }
+  },
+  {
+    "questions": [
+      "pd_622",
+      "pd_4055"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "to‘xtamasdan harakatlanishni taqiqlaydi",
+        "yo‘l berish lozimligini"
+      ],
+      "note": "STOP belgisida albatta to‘xtaladi va yo‘l beriladi. “Yo‘l bering” belgisida faqat yo‘l beriladi. Shuning uchun to‘xtash haqida so‘rasa bitta, yo‘l berish haqida so‘rasa ikkala belgi to‘g‘ri."
+    },
+    "ru": {
+      "marks": [
+        "обязательной остановки",
+        "уступить дорогу"
+      ],
+      "note": "У знака STOP нужно и остановиться, и уступить. У знака «Уступите дорогу» — только уступить. Поэтому про остановку верен один знак, а про уступить — оба."
+    }
+  },
+  {
+    "questions": [
+      "pd_2021",
+      "pd_2024"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "birinchi",
+        "oxirgi"
+      ],
+      "note": "Rasm bitta, savol teskari. Qizil asosiy yo‘ldan o‘ngga buriladi va birinchi o‘tadi. Yashil ikkinchi darajali yo‘ldan chapga buriladi va oxirgi bo‘lib qoladi."
+    },
+    "ru": {
+      "marks": [
+        "Первым",
+        "последним"
+      ],
+      "note": "Картинка одна, вопрос обратный. Красный поворачивает направо с главной дороги и едет первым. Зелёный поворачивает налево со второстепенной и остаётся последним."
+    }
+  },
+  {
+    "questions": [
+      "pd_1669",
+      "pd_5768"
+    ],
+    "samePicture": true,
+    "uz": {
+      "marks": [
+        "quyidagidan kam bo‘lgan",
+        "qancha bo‘lganida"
+      ],
+      "note": "Qoida bitta: 3 metrdan kam bo‘lsa, to‘xtash taqiqlanadi. Birinchi savol chegaraning o‘zini so‘raydi (3 m). Ikkinchisida javoblardan 3 metrdan kamini toping (2,5 m)."
+    },
+    "ru": {
+      "marks": [
+        "менее указанного значения",
+        "На каком расстоянии"
+      ],
+      "note": "Правило одно: ближе 3 метров останавливаться нельзя. Первый вопрос про саму границу (3 м). Во втором найдите ответ меньше 3 метров (2,5 м)."
+    }
+  },
+  {
+    "questions": [
+      "pd_2597",
+      "pd_2600"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "N2, N3, O3, O4",
+        "M2, M3"
+      ],
+      "note": "N2 va N3 yuk avtomobillari, O3 va O4 og‘ir tirkamalar: kamida 1 mm. M2 va M3 avtobuslar: kamida 2 mm."
+    },
+    "ru": {
+      "marks": [
+        "N2, N3, O3, O4",
+        "M2 и M3"
+      ],
+      "note": "N2 и N3 — грузовики, O3 и O4 — тяжёлые прицепы: не менее 1 мм. M2 и M3 — автобусы: не менее 2 мм."
+    }
+  },
+  {
+    "questions": [
+      "pd_4100",
+      "pd_5262"
+    ],
+    "samePicture": false,
+    "uz": {
+      "marks": [
+        "xavfsizligini ta’minlash",
+        "xavfsizligi"
+      ],
+      "note": "“Ta’minlash” — bu faoliyat: hodisalarning oldini olish. “Xavfsizlik”ning o‘zi esa holat: qatnashchilar qanchalik himoyalangani."
+    },
+    "ru": {
+      "marks": [
+        "Обеспечение безопасности",
+        "Безопасность"
+      ],
+      "note": "«Обеспечение» — это деятельность: предотвращать происшествия. Сама «безопасность» — это состояние: насколько защищены участники движения."
+    }
+  }
+]

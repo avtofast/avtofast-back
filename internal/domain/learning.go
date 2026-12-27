@@ -194,6 +194,8 @@ type LearningProfile struct {
 	// TrapQuestionCount is how many trap questions are ready for this learner;
 	// 0 while there are too few answers to tell, and clients then hide the set.
 	TrapQuestionCount int `json:"trapQuestionCount"`
+	// TwinPairCount is how many pairs of twin questions there are.
+	TwinPairCount int `json:"twinPairCount"`
 }
 
 // FirstAnswers is how learners did on one question the first time they met it.

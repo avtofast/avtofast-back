@@ -288,6 +288,8 @@ Request:
 
 `saved` returns the questions the learner saved, up to `questionCount`: the one in `questionId` first when it is given and saved, then the longest unseen. `404` when nothing is saved. `PUT` and `DELETE /me/saved-questions/{questionId}` save a question and take it off (`204`, safe to repeat); `GET /me/saved-questions?packId=…&locale=…` lists them, latest first. A question stays saved however it is answered.
 
+`twins` returns pairs of questions that look alike and have different answers, the two of a pair in a row, `questionCount` / 2 pairs: those with a wrong latest answer first, then those with a question never answered, then the longest unseen. The session has one more field, `twins`, with one item for each pair in the same order: `questions` (the two ids), `samePicture`, `marks` (the words that tell the two apart, exactly as they stand in each prompt; empty when only the pictures differ) and `note` (what the difference is), all in `locale`. A pair without a translation into `locale` is left out. The pairs are in `internal/usecase/twins.json`; `twinPairCount` in `GET /me/learning` says how many there are.
+
 ### `POST /practice-sessions/{sessionId}/answers`
 
 Request:

@@ -331,6 +331,12 @@ paths:
         `category`; 404 when there are none.
         Mode `saved` returns the learner's saved questions, `questionId` first
         when given, then the longest unseen; 404 when nothing is saved.
+        Mode `twins` returns pairs of questions that look alike and have
+        different answers, a pair's two in a row, `questionCount` / 2 pairs.
+        `twins` in the answer has one item for each pair, in the same order:
+        `questions` (the two ids), `samePicture`, `marks` (the words that tell
+        them apart, as in each prompt; empty when only the pictures differ)
+        and `note`, all in `locale`.
       security:
         - BearerAuth: []
       responses:

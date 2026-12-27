@@ -125,7 +125,7 @@ func (u *LearningUsecase) Profile(ctx context.Context, userID int64, packID stri
 
 	groups := domain.GroupsFromTopics(answers, u.examWeights(ctx, packID))
 	topics := topicMasteries(answers, groups)
-	profile := &domain.LearningProfile{Groups: groups, Topics: topics, Focus: focusTopics(topics, lessonFocusTopics), Diagnostic: diag}
+	profile := &domain.LearningProfile{Groups: groups, Topics: topics, Focus: focusTopics(topics, lessonFocusTopics), Diagnostic: diag, TwinPairCount: len(twinEntries)}
 
 	total := 0
 	for _, a := range answers {
