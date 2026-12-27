@@ -125,7 +125,9 @@ if ! command -v certbot >/dev/null; then
 fi
 $SUDO rm -f /etc/nginx/sites-enabled/default
 
-if [ ! -f "/etc/letsencrypt/live/$CERT_NAME/fullchain.pem" ]; then
+# Only root can look into live/: asked as anyone else, the certificate always
+# seems missing, and the working nginx configuration would be replaced.
+if ! $SUDO test -f "/etc/letsencrypt/live/$CERT_NAME/fullchain.pem"; then
   log "No certificate yet: serving the ACME challenge over plain HTTP"
   $SUDO tee /etc/nginx/sites-available/avtofast >/dev/null <<EOF
 server {
