@@ -316,6 +316,22 @@ paths:
         '204':
           description: Not saved any more
 
+  /numbers:
+    get:
+      summary: The numbers of the Rules that exam questions ask for
+      description: >-
+        `items` are groups (`speed`, `distance`, …): `id`, `title`,
+        `questionCount` and `sections`, each a `title` and its `numbers` from
+        the smallest: `value`, `unit`, `limit` (true for a speed limit) and
+        `facts`, the cases the number belongs to, all in `locale`.
+      parameters:
+        - { name: packId, in: query, required: true, schema: { type: string } }
+        - { name: locale, in: query, schema: { type: string } }
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: The groups
   /practice-sessions:
     post:
       summary: Create adaptive/category/mistake practice session
@@ -340,6 +356,10 @@ paths:
         `questions` (the two ids), `samePicture`, `marks` (the words that tell
         them apart, as in each prompt; empty when only the pictures differ)
         and `note`, all in `locale`.
+        Mode `numbers` returns the questions that ask for a number, of one
+        group with a `numberGroup` (an `id` from GET /numbers): those answered
+        wrong first, then the new ones, then the longest unseen; 404 when the
+        group is not there or has no question in `locale`.
         With `resume: true` a lesson, a numbered test or a ticket left halfway
         in the last 7 days goes on instead of a new one: the same session, with
         what was answered in `answers` (`questionId`, `selectedChoiceId`,

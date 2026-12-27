@@ -63,6 +63,8 @@ const (
 	// PracticeModeTwins is "Egizak savollar": pairs of questions that look alike
 	// and have different answers.
 	PracticeModeTwins = "twins"
+	// PracticeModeNumbers is "Raqamlar": the questions that ask for a number.
+	PracticeModeNumbers = "numbers"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the

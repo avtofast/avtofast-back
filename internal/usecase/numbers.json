@@ -1,0 +1,959 @@
+[
+  {
+    "id": "speed",
+    "title": { "uz": "Tezlik", "ru": "Скорость" },
+    "sections": [
+      {
+        "title": { "uz": "Ko'pi bilan: maxsus joy va holatlar", "ru": "Не больше: особые места и случаи" },
+        "numbers": [
+          {
+            "value": "20",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Turar joy dahasi va yondosh hududda",
+                "ru": "Жилая зона и прилегающая территория",
+                "questions": ["pd_5408", "pd_4804"]
+              }
+            ]
+          },
+          {
+            "value": "30",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Maktab va bog'chaga 300 metrdan kam qolganda",
+                "ru": "Ближе 300 м от школы и детского сада",
+                "questions": ["pd_4888", "pd_5297"]
+              }
+            ]
+          },
+          {
+            "value": "50",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Shatakka olganda",
+                "ru": "При буксировке",
+                "questions": ["pd_1544", "pd_5075"]
+              }
+            ]
+          },
+          {
+            "value": "60",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Yuk avtomobili yukxonasida odam tashiganda",
+                "ru": "При перевозке людей в кузове грузовика",
+                "questions": ["pd_5015"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Ko'pi bilan: aholi punktidan tashqarida", "ru": "Не больше: вне населённого пункта" },
+        "numbers": [
+          {
+            "value": "70",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Tirkamali yuk avtomobili",
+                "ru": "Грузовой автомобиль с прицепом",
+                "questions": ["pd_4391"]
+              }
+            ]
+          },
+          {
+            "value": "80",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Mototsikl",
+                "ru": "Мотоцикл",
+                "questions": ["pd_1532", "pd_1529"]
+              },
+              {
+                "uz": "Tirkamali yengil avtomobil",
+                "ru": "Легковой автомобиль с прицепом",
+                "questions": ["pd_1526", "pd_4862"]
+              },
+              {
+                "uz": "Yuk avtomobili, 3,5 tonnadan og'ir",
+                "ru": "Грузовой автомобиль тяжелее 3,5 т",
+                "questions": ["pd_1535"]
+              },
+              {
+                "uz": "Avtobus, shaharlararo emas",
+                "ru": "Автобус, не междугородный",
+                "questions": ["pd_1523"]
+              }
+            ]
+          },
+          {
+            "value": "90",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Shaharlararo avtobus",
+                "ru": "Междугородный автобус",
+                "questions": ["pd_1520"]
+              }
+            ]
+          },
+          {
+            "value": "100",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "limit": true,
+            "facts": [
+              {
+                "uz": "Yengil avtomobil",
+                "ru": "Легковой автомобиль",
+                "questions": ["pd_1511"]
+              },
+              {
+                "uz": "Yuk avtomobili, 3,5 tonnagacha",
+                "ru": "Грузовой автомобиль до 3,5 т",
+                "questions": ["pd_1514"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Bundan sekin bo'lsa", "ru": "Если едет медленнее" },
+        "numbers": [
+          {
+            "value": "8",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "facts": [
+              {
+                "uz": "Temir yo'l kesishmasidan ruxsatsiz o'tmaydi",
+                "ru": "Через железнодорожный переезд только с разрешения",
+                "questions": ["pd_2363"]
+              }
+            ]
+          },
+          {
+            "value": "40",
+            "unit": { "uz": "km/soat", "ru": "км/ч" },
+            "facts": [
+              {
+                "uz": "Tezroq yura olmasa, faqat o'ng chetki tasmada",
+                "ru": "Если быстрее не может, только крайняя правая полоса",
+                "questions": ["pd_4685"]
+              },
+              {
+                "uz": "3.20 belgisi bo'lsa ham, yakka transportni quvib o'tish mumkin",
+                "ru": "Одиночное ТС можно обогнать и под знаком 3.20",
+                "questions": ["pd_728"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "distance",
+    "title": { "uz": "Masofa", "ru": "Расстояние" },
+    "sections": [
+      {
+        "title": { "uz": "Bundan yaqinda to'xtash taqiqlanadi", "ru": "Ближе останавливаться нельзя" },
+        "numbers": [
+          {
+            "value": "3",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Sidirg'a chiziq bilan to'xtagan avtomobil orasi",
+                "ru": "Между сплошной линией и стоящим автомобилем",
+                "questions": ["pd_1669", "pd_5768"]
+              }
+            ]
+          },
+          {
+            "value": "10",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Piyodalar o'tish joyi oldida",
+                "ru": "Перед пешеходным переходом",
+                "questions": ["pd_5036"]
+              },
+              {
+                "uz": "Velosiped yo'lkasi bilan kesishuv oldida",
+                "ru": "Перед пересечением с велодорожкой",
+                "questions": ["pd_5594"]
+              }
+            ]
+          },
+          {
+            "value": "15",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Bekat yonida, ikki tomondan",
+                "ru": "У остановки, с обеих сторон",
+                "questions": ["pd_1687"]
+              }
+            ]
+          },
+          {
+            "value": "30",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Kesishayotgan qatnov qismi chetida",
+                "ru": "У края пересекаемой проезжей части",
+                "questions": ["pd_5039"]
+              },
+              {
+                "uz": "Qayrilib olish joyida, ikki tomondan",
+                "ru": "У места разворота, с обеих сторон",
+                "questions": ["pd_4933"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Temir yo'l kesishmasi", "ru": "Железнодорожный переезд" },
+        "numbers": [
+          {
+            "value": "5",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Shlagbaum oldida to'xtash masofasi, kamida",
+                "ru": "Остановиться до шлагбаума, не ближе",
+                "questions": ["pd_5164"]
+              }
+            ]
+          },
+          {
+            "value": "10",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Shlagbaum bo'lmasa, birinchi izgacha, kamida",
+                "ru": "Без шлагбаума: до первого рельса, не ближе",
+                "questions": ["pd_5684"]
+              }
+            ]
+          },
+          {
+            "value": "50",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Bundan yaqinda to'xtab turish taqiqlanadi",
+                "ru": "Ближе стоянка запрещена",
+                "questions": ["pd_5080"]
+              }
+            ]
+          },
+          {
+            "value": "100",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Bundan yaqinda quvib o'tish taqiqlanadi",
+                "ru": "Ближе обгон запрещён",
+                "questions": ["pd_1609", "pd_4422"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Belgi, chiroq va ko'rinish", "ru": "Знак, свет и видимость" },
+        "numbers": [
+          {
+            "value": "15",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Avariya belgisi: aholi punktida, kamida",
+                "ru": "Знак аварийной остановки: в населённом пункте, не меньше",
+                "questions": ["pd_5300"]
+              }
+            ]
+          },
+          {
+            "value": "30",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Avariya belgisi: aholi punktidan tashqarida, kamida",
+                "ru": "Знак аварийной остановки: вне населённого пункта, не меньше",
+                "questions": ["pd_1259"]
+              }
+            ]
+          },
+          {
+            "value": "50–100",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Ogohlantiruvchi belgidan xavfli joygacha, aholi punktida",
+                "ru": "От предупреждающего знака до опасного места, в населённом пункте",
+                "questions": ["pd_595", "pd_568"]
+              }
+            ]
+          },
+          {
+            "value": "100",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Yo'l bundan kam ko'rinsa, qayrilib olish taqiqlanadi",
+                "ru": "Если дорога видна меньше, разворот запрещён",
+                "questions": ["pd_5468"]
+              }
+            ]
+          },
+          {
+            "value": "150",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Ro'paradagi avtomobilgacha: uzoq chiroqni yaqinga almashtirish",
+                "ru": "До встречного автомобиля: переключить дальний свет на ближний",
+                "questions": ["pd_4852"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "size",
+    "title": { "uz": "O'lcham va yuk", "ru": "Размеры и груз" },
+    "sections": [
+      {
+        "title": { "uz": "DYHXX ruxsatisiz, ko'pi bilan", "ru": "Без разрешения ГСБДД, не больше" },
+        "numbers": [
+          {
+            "value": "2",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Yuk avtomobilida yuk oldi va orqadan chiqishi",
+                "ru": "Груз выступает спереди и сзади грузовика",
+                "questions": ["pd_2821"]
+              }
+            ]
+          },
+          {
+            "value": "2,55",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Eni",
+                "ru": "Ширина",
+                "questions": ["pd_2818"]
+              }
+            ]
+          },
+          {
+            "value": "4",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Balandligi",
+                "ru": "Высота",
+                "questions": ["pd_2819"]
+              }
+            ]
+          },
+          {
+            "value": "20",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Bir tirkamali avtopoyezd uzunligi",
+                "ru": "Длина автопоезда с одним прицепом",
+                "questions": ["pd_2820"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Yengil avtomobil va velosiped", "ru": "Легковой автомобиль и велосипед" },
+        "numbers": [
+          {
+            "value": "0,5",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Tomdagi yuk oldi va orqadan chiqishi",
+                "ru": "Груз на крыше выступает спереди и сзади",
+                "questions": ["pd_6172", "pd_5006"]
+              },
+              {
+                "uz": "Velosipedda yuk chiqib turishi",
+                "ru": "Груз на велосипеде выступает за габариты",
+                "questions": ["pd_5516"]
+              }
+            ]
+          },
+          {
+            "value": "1",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Tomdagi yuk balandligi",
+                "ru": "Высота груза на крыше",
+                "questions": ["pd_4625"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Shatakka olish", "ru": "Буксировка" },
+        "numbers": [
+          {
+            "value": "4",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Qattiq ulagich, ko'pi bilan",
+                "ru": "Жёсткая сцепка, не больше",
+                "questions": ["pd_4507", "pd_6138"]
+              }
+            ]
+          },
+          {
+            "value": "4–6",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Egiluvchan ulagich",
+                "ru": "Гибкая сцепка",
+                "questions": ["pd_2522"]
+              }
+            ]
+          },
+          {
+            "value": "20",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Ulangan transportlarning umumiy uzunligi, ko'pi bilan",
+                "ru": "Общая длина сцепленных ТС, не больше",
+                "questions": ["pd_4688"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Yukxonada odam tashish", "ru": "Перевозка людей в кузове" },
+        "numbers": [
+          {
+            "value": "0,3–0,5",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "O'rindiqning pastki qismdan balandligi",
+                "ru": "Высота сиденья от днища кузова",
+                "questions": ["pd_4846"]
+              }
+            ]
+          },
+          {
+            "value": "1,3",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Yukxona borti, kamida",
+                "ru": "Борт кузова, не ниже",
+                "questions": ["pd_4618"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Taniqlik belgisi kerak", "ru": "Нужен опознавательный знак" },
+        "numbers": [
+          {
+            "value": "1",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Yuk oldi yoki orqadan bundan ortiq chiqsa",
+                "ru": "Груз выступает спереди или сзади больше",
+                "questions": ["pd_4957"]
+              }
+            ]
+          },
+          {
+            "value": "20",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "Transport vositasi bundan uzun bo'lsa",
+                "ru": "Транспортное средство длиннее",
+                "questions": ["pd_2564"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "age",
+    "title": { "uz": "Yosh va muddat", "ru": "Возраст и сроки" },
+    "sections": [
+      {
+        "title": { "uz": "Shu yoshgacha", "ru": "До этого возраста" },
+        "numbers": [
+          {
+            "value": "7",
+            "unit": { "uz": "yosh", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Velosipedda, maxsus o'rindiqda tashiladigan bola",
+                "ru": "Ребёнок-пассажир велосипеда, на специальном сиденье",
+                "questions": ["pd_5833"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Shu yoshdan", "ru": "С этого возраста" },
+        "numbers": [
+          {
+            "value": "12",
+            "unit": { "uz": "yosh", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Mototsiklning orqa o'rindig'ida",
+                "ru": "На заднем сиденье мотоцикла",
+                "questions": ["pd_4921"]
+              },
+              {
+                "uz": "Yengil avtomobilning oldingi o'rindig'ida, bolalar qurilmasisiz",
+                "ru": "На переднем сиденье легкового автомобиля без детского кресла",
+                "questions": ["pd_5230", "pd_4903"]
+              }
+            ]
+          },
+          {
+            "value": "14",
+            "unit": { "uz": "yosh", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Velosiped haydash",
+                "ru": "Управлять велосипедом",
+                "questions": ["pd_5906"]
+              },
+              {
+                "uz": "Individual harakatlanish vositasini haydash",
+                "ru": "Управлять средством индивидуальной мобильности",
+                "questions": ["pd_5827"]
+              },
+              {
+                "uz": "Miniladigan uy hayvonini haydash",
+                "ru": "Управлять верховым животным",
+                "questions": ["pd_5915"]
+              }
+            ]
+          },
+          {
+            "value": "16",
+            "unit": { "uz": "yosh", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Mototransport, A toifa",
+                "ru": "Мототранспорт, категория А",
+                "questions": ["pd_5797"]
+              }
+            ]
+          },
+          {
+            "value": "18",
+            "unit": { "uz": "yosh", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Yengil avtomobil",
+                "ru": "Легковой автомобиль",
+                "questions": ["pd_4691"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Muddat", "ru": "Сроки" },
+        "numbers": [
+          {
+            "value": "10",
+            "unit": { "uz": "daqiqa", "ru": "минут" },
+            "facts": [
+              {
+                "uz": "Shu vaqtgacha to'xtash, undan ko'pi to'xtab turish",
+                "ru": "До этого времени остановка, дольше стоянка",
+                "questions": ["pd_5777", "pd_5791"]
+              }
+            ]
+          },
+          {
+            "value": "1",
+            "unit": { "uz": "yil", "ru": "год" },
+            "facts": [
+              {
+                "uz": "Imtihon sertifikati amal qiladi",
+                "ru": "Действует сертификат об экзаменах",
+                "questions": ["pd_6251"]
+              }
+            ]
+          },
+          {
+            "value": "2",
+            "unit": { "uz": "yil", "ru": "года" },
+            "facts": [
+              {
+                "uz": "Staj bundan kam bo'lsa, taniqlik belgisi qo'yiladi",
+                "ru": "При стаже меньше ставится опознавательный знак",
+                "questions": ["pd_4876"]
+              }
+            ]
+          },
+          {
+            "value": "3",
+            "unit": { "uz": "yil", "ru": "года" },
+            "facts": [
+              {
+                "uz": "Yukxonada 8 nafardan ko'p odam tashish uchun staj, bundan ortiq",
+                "ru": "Стаж для перевозки более 8 человек в кузове, больше",
+                "questions": ["pd_5161"]
+              }
+            ]
+          },
+          {
+            "value": "10",
+            "unit": { "uz": "yil", "ru": "лет" },
+            "facts": [
+              {
+                "uz": "Haydovchilik guvohnomasi amal qiladi",
+                "ru": "Действует водительское удостоверение",
+                "questions": ["pd_6274"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "technical",
+    "title": { "uz": "Texnik holat", "ru": "Техсостояние" },
+    "sections": [
+      {
+        "title": { "uz": "Shina naqshi, kamida", "ru": "Рисунок протектора, не меньше" },
+        "numbers": [
+          {
+            "value": "0,8",
+            "unit": { "uz": "mm", "ru": "мм" },
+            "facts": [
+              {
+                "uz": "Mototsikl",
+                "ru": "Мотоцикл",
+                "questions": ["pd_2591"]
+              }
+            ]
+          },
+          {
+            "value": "1",
+            "unit": { "uz": "mm", "ru": "мм" },
+            "facts": [
+              {
+                "uz": "Yuk avtomobili, 3,5 tonnadan og'ir (N2, N3)",
+                "ru": "Грузовой автомобиль тяжелее 3,5 т (N2, N3)",
+                "questions": ["pd_2597", "pd_4753"]
+              }
+            ]
+          },
+          {
+            "value": "1,6",
+            "unit": { "uz": "mm", "ru": "мм" },
+            "facts": [
+              {
+                "uz": "Yengil avtomobil (M1)",
+                "ru": "Легковой автомобиль (M1)",
+                "questions": ["pd_2594"]
+              }
+            ]
+          },
+          {
+            "value": "2",
+            "unit": { "uz": "mm", "ru": "мм" },
+            "facts": [
+              {
+                "uz": "Avtobus (M2, M3)",
+                "ru": "Автобус (M2, M3)",
+                "questions": ["pd_4661", "pd_2600"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Rul lyufti, ko'pi bilan", "ru": "Люфт руля, не больше" },
+        "numbers": [
+          {
+            "value": "20",
+            "unit": { "uz": "°", "ru": "°" },
+            "facts": [
+              {
+                "uz": "Avtobus (M2, M3)",
+                "ru": "Автобус (M2, M3)",
+                "questions": ["pd_4564", "pd_2579"]
+              },
+              {
+                "uz": "Yuk avtomobili, 3,5 tonnagacha (N1)",
+                "ru": "Грузовой автомобиль до 3,5 т (N1)",
+                "questions": ["pd_4570"]
+              }
+            ]
+          },
+          {
+            "value": "25",
+            "unit": { "uz": "°", "ru": "°" },
+            "facts": [
+              {
+                "uz": "Yuk avtomobili, 3,5 tonnadan og'ir (N2, N3)",
+                "ru": "Грузовой автомобиль тяжелее 3,5 т (N2, N3)",
+                "questions": ["pd_2582"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Tormoz va vazn", "ru": "Тормоза и масса" },
+        "numbers": [
+          {
+            "value": "31",
+            "unit": { "uz": "%", "ru": "%" },
+            "facts": [
+              {
+                "uz": "Yuk avtomobilini to'xtab turish tormozi ushlab turadigan qiyalik",
+                "ru": "Уклон, на котором стояночный тормоз держит грузовик",
+                "questions": ["pd_4615"]
+              }
+            ]
+          },
+          {
+            "value": "0,05",
+            "unit": { "uz": "MPa", "ru": "МПа" },
+            "facts": [
+              {
+                "uz": "30 daqiqada havo bosimi shuncha pasaysa, tormoz nosoz",
+                "ru": "Если за 30 минут давление упало на столько, тормоза неисправны",
+                "questions": ["pd_2576"]
+              }
+            ]
+          },
+          {
+            "value": "3,5–12",
+            "unit": { "uz": "tonna", "ru": "тонн" },
+            "facts": [
+              {
+                "uz": "N2 toifa: yuk avtomobilining eng katta vazni",
+                "ru": "Категория N2: наибольшая масса грузовика",
+                "questions": ["pd_6186"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "other",
+    "title": { "uz": "Boshqalar", "ru": "Другое" },
+    "sections": [
+      {
+        "title": { "uz": "1 soniyada bosib o'tiladigan yo'l", "ru": "Путь за 1 секунду" },
+        "numbers": [
+          {
+            "value": "20",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "72 km/soat tezlikda",
+                "ru": "При скорости 72 км/ч",
+                "questions": ["pd_4519"]
+              }
+            ]
+          },
+          {
+            "value": "25",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "90 km/soat tezlikda",
+                "ru": "При скорости 90 км/ч",
+                "questions": ["pd_3999"]
+              }
+            ]
+          },
+          {
+            "value": "30",
+            "unit": { "uz": "m", "ru": "м" },
+            "facts": [
+              {
+                "uz": "108 km/soat tezlikda",
+                "ru": "При скорости 108 км/ч",
+                "questions": ["pd_4283"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Haydovchi", "ru": "Водитель" },
+        "numbers": [
+          {
+            "value": "1",
+            "unit": { "uz": "soniya", "ru": "секунда" },
+            "facts": [
+              {
+                "uz": "O'rtacha reaksiya vaqti",
+                "ru": "Среднее время реакции",
+                "questions": ["pd_4364"]
+              }
+            ]
+          },
+          {
+            "value": "0,135",
+            "unit": { "uz": "mg/l", "ru": "мг/л" },
+            "facts": [
+              {
+                "uz": "Nafasdagi spirt: shu va undan yuqori bo'lsa, bayonnoma tuziladi",
+                "ru": "Алкоголь в выдохе: с этого значения составляют протокол",
+                "questions": ["pd_5974"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Birinchi yordam", "ru": "Первая помощь" },
+        "numbers": [
+          {
+            "value": "2 / 30",
+            "unit": { "uz": "marta", "ru": "раз" },
+            "facts": [
+              {
+                "uz": "Nafas berish va ko'krakni bosish, ikki kishi bo'lib",
+                "ru": "Вдохи и нажатия на грудную клетку, вдвоём",
+                "questions": ["pd_2866"]
+              }
+            ]
+          },
+          {
+            "value": "10–15",
+            "unit": { "uz": "sm", "ru": "см" },
+            "facts": [
+              {
+                "uz": "Jgut yaradan shuncha yuqoriga",
+                "ru": "Жгут выше раны на столько",
+                "questions": ["pd_2845"]
+              }
+            ]
+          },
+          {
+            "value": "1",
+            "unit": { "uz": "soat", "ru": "час" },
+            "facts": [
+              {
+                "uz": "Jgut qishda, ko'pi bilan",
+                "ru": "Жгут зимой, не дольше",
+                "questions": ["pd_2875"]
+              }
+            ]
+          },
+          {
+            "value": "15–20",
+            "unit": { "uz": "daqiqa", "ru": "минут" },
+            "facts": [
+              {
+                "uz": "Lat yegan joyga muz",
+                "ru": "Лёд на место ушиба",
+                "questions": ["pd_2836"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": { "uz": "Qoidalar", "ru": "Правила" },
+        "numbers": [
+          {
+            "value": "2",
+            "unit": { "uz": "guruh", "ru": "группы" },
+            "facts": [
+              {
+                "uz": "Yo'l chiziqlari",
+                "ru": "Дорожная разметка",
+                "questions": ["pd_5909"]
+              }
+            ]
+          },
+          {
+            "value": "7",
+            "unit": { "uz": "guruh", "ru": "групп" },
+            "facts": [
+              {
+                "uz": "Yo'l belgilari",
+                "ru": "Дорожные знаки",
+                "questions": ["pd_4052"]
+              }
+            ]
+          },
+          {
+            "value": "78",
+            "unit": { "uz": "tushuncha", "ru": "понятий" },
+            "facts": [
+              {
+                "uz": "Qoidalardagi asosiy tushuncha va atamalar",
+                "ru": "Основные понятия и термины в Правилах",
+                "questions": ["pd_5555"]
+              }
+            ]
+          },
+          {
+            "value": "186",
+            "unit": { "uz": "band", "ru": "пунктов" },
+            "facts": [
+              {
+                "uz": "Yo'l harakati qoidalari",
+                "ru": "Правила дорожного движения",
+                "questions": ["pd_5912"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -150,6 +150,7 @@ func SetupRoutes(cfg RouterConfig) {
 
 	// Road signs: the appendix 1 reference with official wording
 	v1.Get("/road-signs", userAuth, h.RoadSign.GetRoadSigns)
+	v1.Get("/numbers", userAuth, h.Learning.GetNumbers)
 
 	// Practice Sessions
 	// Learning engine: what the learner knows, and the placement test.

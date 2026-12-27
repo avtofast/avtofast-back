@@ -294,6 +294,8 @@ Request:
 
 `twins` returns pairs of questions that look alike and have different answers, the two of a pair in a row, `questionCount` / 2 pairs: those with a wrong latest answer first, then those with a question never answered, then the longest unseen. The session has one more field, `twins`, with one item for each pair in the same order: `questions` (the two ids), `samePicture`, `marks` (the words that tell the two apart, exactly as they stand in each prompt; empty when only the pictures differ) and `note` (what the difference is), all in `locale`. A pair without a translation into `locale` is left out. The pairs are in `internal/usecase/twins.json`; `twinPairCount` in `GET /me/learning` says how many there are.
 
+`numbers` returns the questions that ask for a number (a speed, a distance, an age), up to `questionCount`, of one group when `numberGroup` is given: those with a wrong latest answer first, then the ones never answered, then the longest unseen. A question without a translation into `locale` is left out; `404` when none are left. `GET /numbers?packId=…&locale=…` is the list itself: `items` are the groups with `id`, `title`, `questionCount` and `sections`, each with a `title` and its `numbers` (`value`, `unit`, `limit`, and `facts`, the cases the number belongs to). The list is in `internal/usecase/numbers.json`; every line there names the questions it is taken from.
+
 ### Going on with a session left halfway
 
 A session with some of its questions answered can go on for 7 days. Do not complete it when the learner closes it: leave it, and offer it again.

@@ -52,6 +52,20 @@ func (h *LearningHandler) GetCoverage(c *fiber.Ctx) error {
 	return c.JSON(coverage)
 }
 
+// GetNumbers: GET /v1/numbers?packId=…&locale=… — the numbers of the Rules
+// that exam questions ask for, in groups, each with the cases it belongs to.
+func (h *LearningHandler) GetNumbers(c *fiber.Ctx) error {
+	packID := c.Query("packId")
+	if packID == "" {
+		return response.BadRequest(c, "MISSING_PACK_ID", "packId is required", nil)
+	}
+	groups, err := h.learning.Numbers(c.Context(), packID, c.Query("locale", domain.LocaleUzLatn))
+	if err != nil {
+		return response.Internal(c, "Failed to load the numbers")
+	}
+	return c.JSON(fiber.Map{"items": groups})
+}
+
 // GetSaved: GET /v1/me/saved-questions?packId=…&locale=… — the questions the
 // learner saved, latest first, with where they stand on each.
 func (h *LearningHandler) GetSaved(c *fiber.Ctx) error {

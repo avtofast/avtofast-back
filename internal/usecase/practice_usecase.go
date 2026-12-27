@@ -128,6 +128,8 @@ type QuestionPlanner interface {
 	SavedForPractice(ctx context.Context, userID int64, packID, first string, size int) ([]*domain.Question, error)
 	// Twins returns the pairs and their questions, two by two.
 	Twins(ctx context.Context, userID int64, packID, locale string, pairs int) ([]*domain.Question, []domain.TwinPair, error)
+	// NumberQuestions returns ErrNoQuestionsInState for a group there is not.
+	NumberQuestions(ctx context.Context, userID int64, packID, locale, group string, size int) ([]*domain.Question, error)
 }
 
 // questionStates: the practice modes that serve the learner's own questions in
@@ -186,6 +188,8 @@ type CreatePracticeSessionRequest struct {
 	QuestionCount int     `json:"questionCount"`
 	// QuestionID is the question a "saved" session starts from.
 	QuestionID string `json:"questionId"`
+	// NumberGroup keeps a "numbers" session to one group, such as "speed".
+	NumberGroup string `json:"numberGroup"`
 	// Resume asks for the learner's own unfinished lesson, numbered test or
 	// ticket if the one asked for was left halfway, rather than a new one.
 	Resume bool `json:"resume"`
@@ -287,6 +291,18 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		}
 		res.Twins = twins
 		return res, nil
+	}
+
+	if req.Mode == domain.PracticeModeNumbers {
+		if u.planner == nil {
+			return nil, errors.New("the learning engine is not available")
+		}
+		qs, err := u.planner.NumberQuestions(ctx, userID, req.PackID, req.Locale, req.NumberGroup, req.QuestionCount)
+		if err != nil {
+			return nil, err
+		}
+		req.Category, req.TestIndex, req.TicketNumber, req.SignCode = nil, nil, nil, nil
+		return u.persistSession(ctx, userID, req, pack, qs, nil)
 	}
 
 	if state, ok := questionStates[req.Mode]; ok {
