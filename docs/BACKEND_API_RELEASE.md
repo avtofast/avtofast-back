@@ -282,6 +282,8 @@ Request:
 }
 ```
 
+`mistake_review` returns the learner's own mistakes whose review is due, most urgent first, up to `questionCount`, of one topic when `category` is given. It is never filled with other questions, so the number matches `dueMistakeCount` in `GET /dashboard`; `404` when none are due.
+
 `traps` returns the questions learners most often get wrong at the first try, hardest first, without those this learner answered right in the last 3 days. A question is ranked only after 20 different learners have answered it, and the set exists only once 20 questions are ranked. `trapQuestionCount` in `GET /me/learning` says how many are ready for the learner: hide the set while it is 0. Asking for the set when none are ready returns `404`; it is never filled with other questions.
 
 `new`, `wrong` and `once` return the learner's own questions by where they stand on each, up to `questionCount`, of one topic when `category` is given: never answered (at random), answered wrong the last time, and right the last time but not yet twice in a row (both longest unseen first). `GET /me/coverage?packId=…` says how many there are of each, plus `strong` (the latest two answers right), for the whole pack and for each topic. When none are left the session request returns `404`.

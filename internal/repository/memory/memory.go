@@ -870,11 +870,29 @@ func (m *MemoryStore) GetDueMistakes(ctx context.Context, userID int64, dueOnly 
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	var list []*domain.UserMistakeItem
-	for _, item := range m.UserMistakes {
+	owner := fmt.Sprintf("%d:", userID)
+	for key, item := range m.UserMistakes {
+		if !strings.HasPrefix(key, owner) || (dueOnly && item.NextReviewAt.After(time.Now())) {
+			continue
+		}
 		if category != "" && item.Question.Category != category {
 			continue
 		}
 		list = append(list, item)
+	}
+	urgency := map[string]int{"high": 0, "medium": 1, "low": 2}
+	sort.Slice(list, func(i, j int) bool {
+		a, b := list[i], list[j]
+		if urgency[a.Priority] != urgency[b.Priority] {
+			return urgency[a.Priority] < urgency[b.Priority]
+		}
+		if !a.NextReviewAt.Equal(b.NextReviewAt) {
+			return a.NextReviewAt.Before(b.NextReviewAt)
+		}
+		return a.Question.ID < b.Question.ID
+	})
+	if limit > 0 && len(list) > limit {
+		list = list[:limit]
 	}
 	return list, "", nil
 }

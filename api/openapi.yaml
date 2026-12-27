@@ -323,6 +323,9 @@ paths:
         With `testIndex` and a `category`, returns exactly that numbered test:
         a fixed, repeatable slice, with no mistake-review or random fill.
         Without it, behaviour is unchanged — a random draw of `questionCount`.
+        Mode `mistake_review` returns the learner's mistakes whose review is
+        due, up to `questionCount`, of one topic with a `category`: only those,
+        as many as `dueMistakeCount` in GET /dashboard says; 404 when none are.
         Mode `traps` returns the questions learners most often get wrong at
         the first try, hardest first; 404 while too few answers exist to tell
         (`trapQuestionCount` in GET /me/learning is then 0).

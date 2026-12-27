@@ -1,6 +1,7 @@
 package e2e_test
 
 import (
+	"context"
 	"encoding/json"
 	"testing"
 
@@ -226,7 +227,10 @@ func TestE2E_OfflineAnswersAreGradedAndCountedOnce(t *testing.T) {
 
 	assert.Greater(t, credited.XP, initial.XP, "offline answers earn XP")
 	assert.Equal(t, 50, credited.AccuracyPercent, "one of two answered correctly")
-	assert.Positive(t, credited.DueMistakeCount, "the wrong one joins the review queue")
+	assert.Zero(t, credited.DueMistakeCount, "its review is a day away")
+	queue, _, err := s.Store.GetDueMistakes(context.Background(), s.UserID, false, "", "", 100)
+	require.NoError(t, err)
+	assert.Len(t, queue, 1, "the wrong one joins the review queue")
 	assert.Equal(t, 1, credited.StreakDays)
 
 	// A client that never saw the first response uploads the same batch again.
@@ -269,10 +273,11 @@ func TestE2E_OfflineAnswersAreNotTakenOnTrust(t *testing.T) {
 	after := s.doRequest("GET", "/v1/dashboard", nil, s.UserToken)
 	var snapshot struct {
 		AccuracyPercent int `json:"accuracyPercent"`
-		DueMistakeCount int `json:"dueMistakeCount"`
 	}
 	require.NoError(t, json.NewDecoder(after.Body).Decode(&snapshot))
 
 	assert.Zero(t, snapshot.AccuracyPercent, "the server grades, not the client")
-	assert.Positive(t, snapshot.DueMistakeCount)
+	queue, _, err := s.Store.GetDueMistakes(context.Background(), s.UserID, false, "", "", 100)
+	require.NoError(t, err)
+	assert.Len(t, queue, 1)
 }

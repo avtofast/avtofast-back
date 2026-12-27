@@ -3,6 +3,7 @@ package usecase
 import (
 	"context"
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/avtofast/avtofast-back/internal/domain"
@@ -320,7 +321,6 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 		return u.persistSession(ctx, userID, req, pack, signQuestions, nil)
 	}
 
-	var questions []*domain.Question
 	var cat string
 	if req.Category != nil {
 		cat = *req.Category
@@ -351,30 +351,45 @@ func (u *PracticeUsecase) CreateSession(ctx context.Context, userID int64, req C
 	}
 
 	if req.Mode == domain.PracticeModeMistakeReview {
-		dueMistakes, _, _ := u.mistakeRepo.GetDueMistakes(ctx, userID, true, cat, "", req.QuestionCount)
-		var qIDs []string
-		for _, m := range dueMistakes {
-			qIDs = append(qIDs, m.Question.ID)
+		questions, err := u.dueMistakes(ctx, userID, cat, req.QuestionCount)
+		if err != nil {
+			return nil, err
 		}
-		if len(qIDs) > 0 {
-			questions, _ = u.contentRepo.GetQuestionsByIDs(ctx, qIDs)
-		}
+		return u.persistSession(ctx, userID, req, pack, questions, nil)
 	}
 
-	// If adaptive or not enough mistakes, fill with random questions from pack
-	if len(questions) < req.QuestionCount {
-		needed := req.QuestionCount - len(questions)
-		fill, err := u.contentRepo.GetRandomQuestions(ctx, req.PackID, needed, cat)
-		if err == nil {
-			questions = append(questions, fill...)
-		}
-	}
-
+	questions, _ := u.contentRepo.GetRandomQuestions(ctx, req.PackID, req.QuestionCount, cat)
 	if len(questions) == 0 {
 		return nil, errors.New("no questions available for the selected criteria")
 	}
 
 	return u.persistSession(ctx, userID, req, pack, questions, nil)
+}
+
+// dueMistakes: the learner's own mistakes whose review has come, most urgent
+// first, and nothing else. Clients show how many there are before they start,
+// so the set is never filled up with other questions.
+func (u *PracticeUsecase) dueMistakes(ctx context.Context, userID int64, category string, size int) ([]*domain.Question, error) {
+	due, _, err := u.mistakeRepo.GetDueMistakes(ctx, userID, true, category, "", size)
+	if err != nil {
+		return nil, err
+	}
+	ids := make([]string, len(due))
+	rank := make(map[string]int, len(due))
+	for i, m := range due {
+		ids[i] = m.Question.ID
+		rank[m.Question.ID] = i
+	}
+	questions, err := u.contentRepo.GetQuestionsByIDs(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	if len(questions) == 0 {
+		return nil, ErrNoQuestionsInState
+	}
+	// The bank returns them in its own order.
+	slices.SortFunc(questions, func(a, b *domain.Question) int { return rank[a.PublicID] - rank[b.PublicID] })
+	return questions, nil
 }
 
 func (u *PracticeUsecase) persistSession(
