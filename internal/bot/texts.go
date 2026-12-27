@@ -102,6 +102,12 @@ var texts = map[string]map[string]string{
 		"cmd_lesson":        "Bugungi dars",
 		"cmd_reminder":      "Eslatma vaqti",
 		"cmd_help":          "Yordam",
+		"btn_support":       "✍️ Bizga yozish",
+		"support_ask":       "✍️ <b>Savolingizni shu yerga yozing.</b>\n\nRasm yoki skrinshot ham yuborishingiz mumkin. Javob shu chatga keladi.",
+		"support_cancel":    "↩️ Menyuga qaytish",
+		"support_received":  "✅ Savolingiz qabul qilindi. Javobni shu yerga yozamiz.",
+		"support_failed":    "Savolingiz hozir yetib bormadi. Birozdan keyin qayta yuboring.",
+		"support_answer":    "💬 <b>Avtofast jamoasi javobi</b>",
 	},
 	langRu: {
 		"share_phone":      "📱 Отправить номер",
@@ -171,6 +177,12 @@ var texts = map[string]map[string]string{
 		"cmd_lesson":        "Урок на сегодня",
 		"cmd_reminder":      "Время напоминания",
 		"cmd_help":          "Помощь",
+		"btn_support":       "✍️ Написать нам",
+		"support_ask":       "✍️ <b>Напишите свой вопрос сюда.</b>\n\nМожно отправить и фото или скриншот. Ответ придёт в этот чат.",
+		"support_cancel":    "↩️ Вернуться в меню",
+		"support_received":  "✅ Вопрос получен. Ответим вам здесь.",
+		"support_failed":    "Сейчас вопрос не дошёл. Отправьте его ещё раз чуть позже.",
+		"support_answer":    "💬 <b>Ответ команды Avtofast</b>",
 	},
 }
 

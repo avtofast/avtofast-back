@@ -34,6 +34,10 @@ type Bot struct {
 	cards    domain.CardPaymentRepository
 	plans    planLister
 	adminURL string
+
+	// Questions to the team; nil: off.
+	support domain.SupportRepository
+	admins  adminLister
 }
 
 func New(tg *telegram.Client, users domain.UserRepository, repo domain.BotRepository, learning domain.LearningRepository,
@@ -196,7 +200,11 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 		}
 		// From an ad or the app's Premium button: straight to buying.
 		if rest, ok := premiumStart(text); ok && b.card(ctx) != nil {
+			b.closeSupport(ctx, user.ID)
 			return b.startPremium(ctx, m.Chat.ID, user.ID, lang, rest)
+		}
+		if helpStart(text) && b.support != nil {
+			return b.openSupport(ctx, m.Chat.ID, user.ID, lang)
 		}
 		if err := b.tg.SendMessage(ctx, m.Chat.ID, WelcomeText(lang, m.From.FirstName), nil); err != nil {
 			return b.handleSendErr(ctx, m.Chat.ID, err)
@@ -212,6 +220,11 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 		return err
 	}
 	lang := b.langFor(ctx, user.ID, m.From.LanguageCode)
+	if command == "" && text != tr(langUz, "later") && text != tr(langRu, "later") {
+		if handled, err := b.onSupport(ctx, m, user, lang); handled || err != nil {
+			return err
+		}
+	}
 	if len(m.Photo) > 0 || m.Document != nil {
 		if handled, err := b.onReceipt(ctx, m, user, lang); handled || err != nil {
 			return err
@@ -219,6 +232,7 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 	}
 	switch command {
 	case "/premium":
+		b.closeSupport(ctx, user.ID)
 		return b.offerPremium(ctx, m.Chat.ID, lang)
 	case "/eslatma":
 		return b.tg.SendMessage(ctx, m.Chat.ID, tr(lang, "ask_reminder"), reminderKeyboard(lang))
@@ -304,6 +318,9 @@ func (b *Bot) menuKeyboard(ctx context.Context, userID int64, lang string) *tele
 		rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_premium"), CallbackData: "pay:menu"}})
 	}
 	rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_reminder"), CallbackData: "remind:menu"}})
+	if b.support != nil {
+		rows = append(rows, []telegram.InlineButton{{Text: tr(lang, "btn_support"), CallbackData: "help:ask"}})
+	}
 	return &telegram.InlineKeyboard{InlineKeyboard: rows}
 }
 
@@ -331,8 +348,16 @@ func (b *Bot) onCallback(ctx context.Context, q *telegram.CallbackQuery) error {
 	switch data := q.Data; {
 	case strings.HasPrefix(data, "weblogin:"):
 		return b.onWebLoginDecision(ctx, q, user.ID, lang)
+	case data == "help:ask" && b.support != nil:
+		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")
+		return b.openSupport(ctx, chatID, user.ID, lang)
+	case data == "help:close":
+		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")
+		b.closeSupport(ctx, user.ID)
+		return b.sendMenu(ctx, chatID, user.ID, lang)
 	case strings.HasPrefix(data, "pay:"):
 		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")
+		b.closeSupport(ctx, user.ID)
 		return b.onPay(ctx, chatID, user.ID, strings.TrimPrefix(data, "pay:"), lang)
 	case data == "remind:menu":
 		_ = b.tg.AnswerCallbackQuery(ctx, q.ID, "")

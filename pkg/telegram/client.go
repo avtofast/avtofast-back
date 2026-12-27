@@ -137,6 +137,8 @@ type Message struct {
 	Contact   *Contact    `json:"contact,omitempty"`
 	Photo     []PhotoSize `json:"photo,omitempty"`
 	Document  *Document   `json:"document,omitempty"`
+
+	ReplyToMessage *Message `json:"reply_to_message,omitempty"`
 }
 
 type CallbackQuery struct {
@@ -216,6 +218,13 @@ func (c *Client) GetUpdates(ctx context.Context, offset int64, timeoutSec int) (
 
 // SendMessage sends HTML-formatted text; markup may be nil.
 func (c *Client) SendMessage(ctx context.Context, chatID int64, text string, markup any) error {
+	_, err := c.Send(ctx, chatID, text, markup, 0)
+	return err
+}
+
+// Send is SendMessage for a message to come back to: it returns the message's
+// id. replyTo is the message it answers, 0 for none.
+func (c *Client) Send(ctx context.Context, chatID int64, text string, markup any, replyTo int64) (int64, error) {
 	payload := map[string]any{
 		"chat_id":                  chatID,
 		"text":                     text,
@@ -225,7 +234,24 @@ func (c *Client) SendMessage(ctx context.Context, chatID int64, text string, mar
 	if markup != nil {
 		payload["reply_markup"] = markup
 	}
-	return c.call(ctx, "sendMessage", payload, nil)
+	return c.sent(ctx, "sendMessage", payload, replyTo)
+}
+
+// Copy repeats a message of any kind as it is, and returns the copy's id.
+func (c *Client) Copy(ctx context.Context, toChat, fromChat, messageID, replyTo int64) (int64, error) {
+	return c.sent(ctx, "copyMessage", map[string]any{"chat_id": toChat, "from_chat_id": fromChat, "message_id": messageID}, replyTo)
+}
+
+func (c *Client) sent(ctx context.Context, method string, payload map[string]any, replyTo int64) (int64, error) {
+	if replyTo != 0 {
+		// The message may be gone by now; the answer still goes out.
+		payload["reply_parameters"] = map[string]any{"message_id": replyTo, "allow_sending_without_reply": true}
+	}
+	var m struct {
+		MessageID int64 `json:"message_id"`
+	}
+	err := c.call(ctx, method, payload, &m)
+	return m.MessageID, err
 }
 
 // CopyMessage repeats a message in another chat, with its photo or file.
