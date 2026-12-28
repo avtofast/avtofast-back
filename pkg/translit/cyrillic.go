@@ -51,8 +51,12 @@ func cased(out string, src rune) string {
 	return string(r)
 }
 
+// letter is a name rather than a word: sign B, category C. The bank's Cyrillic
+// edition leaves these Latin, and so do the pictures its questions point at.
+var letter = regexp.MustCompile(`^[A-E]$`)
+
 func word(w string) string {
-	if keep.MatchString(w) || strings.ContainsFunc(w, unicode.IsDigit) {
+	if letter.MatchString(w) || keep.MatchString(w) || strings.ContainsFunc(w, unicode.IsDigit) {
 		return w
 	}
 	rs := []rune(w)

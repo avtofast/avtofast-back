@@ -3746,5 +3746,2144 @@
    "Автотранспортные средства, предназначенные для перевозки грузов, максимальная масса которых не превышает 3,5 т.": "Это категория N1: до 3,5 т. N2 тяжелее, до 12 т.",
    "Автотранспортные средства, предназначенные для перевозки грузов, максимальная масса которых превышает 12 т.": "Это категория N3: тяжелее 12 т. А N2 до 12 т."
   }
+ },
+ "pd_2084": {
+  "uz": {
+   "Mototsikl haydovchisi.": "Mototsikl yuk avtomobilining o'ng tomonidan kelyapti, yo'llar esa teng. Shuning uchun yuk avtomobili yo'l beradi."
+  },
+  "ru": {
+   "Водитель мотоцикла.": "Мотоцикл приближается к грузовику справа, а дороги равнозначные. Поэтому уступает грузовик."
+  }
+ },
+ "pd_2087": {
+  "uz": {
+   "Mototsikl haydovchisi.": "Mototsikl avtobusning o'ng tomonida, u kutmaydi. Teng yo'llarda avtobusga alohida ustunlik berilmaydi, u yo'l beradi."
+  },
+  "ru": {
+   "Водитель мотоцикла.": "Мотоцикл справа от автобуса и не ждёт. На равнозначных дорогах у автобуса нет преимущества, уступает он."
+  }
+ },
+ "pd_2090": {
+  "uz": {
+   "Mototsikl haydovchisi.": "Avtomobil mototsiklning o'ng tomonida turibdi, yo'llar esa teng. Shuning uchun mototsikl kutadi, avtomobil birinchi o'tadi."
+  },
+  "ru": {
+   "Водитель мотоцикла.": "Автомобиль справа от мотоцикла, а дороги равнозначные. Поэтому мотоцикл ждёт, первым едет автомобиль."
+  }
+ },
+ "pd_2093": {
+  "uz": {
+   "Avtomobil haydovchisi.": "To'g'riga ketayotgani ustunlik bermaydi: mototsikl avtomobilning o'ng tomonidan chiqyapti. Yo'llar teng, birinchi mototsikl o'tadi."
+  },
+  "ru": {
+   "Водитель автомобиля.": "Движение прямо не даёт преимущества: мотоцикл выезжает справа. Дороги равнозначные, первым едет мотоцикл."
+  }
+ },
+ "pd_2099": {
+  "uz": {
+   "Qizil avtomobil.": "Qizilning o'ng tomonida yashil avtomobil turibdi, qizil uni o'tkazadi. Birinchi bo'lib o'ng tomoni bo'sh yashil yuradi.",
+   "Ko'k avtomobil.": "Ko'kning o'ng tomonida yashil avtomobil turibdi, ko'k uni o'tkazadi. Birinchi bo'lib o'ng tomoni bo'sh yashil yuradi.",
+   "Sariq avtomobil.": "Sariqning o'ng tomonida qizil va ko'k bor, u eng oxirida o'tadi. Birinchi bo'lib o'ng tomoni bo'sh yashil yuradi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Справа от красного стоит зелёный, красный его пропускает. Первым едет зелёный, справа от него никого нет.",
+   "Синий автомобиль.": "Справа от синего стоит зелёный, синий его пропускает. Первым едет зелёный, справа от него никого нет.",
+   "Желтый автомобиль.": "Справа от жёлтого красный и синий, он едет последним. Первым едет зелёный, справа от него никого нет."
+  }
+ },
+ "pd_2102": {
+  "uz": {
+   "Avtobus, mototsikl, yuk avtomobili.": "Avtobus birinchi emas: uning o'ng tomonida mototsikl bor. Avval mototsikl, keyin avtobus, oxirida yuk avtomobili o'tadi.",
+   "Avtobus, yuk avtomobili, mototsikl.": "Mototsikl oxirgi emas, birinchi: uning o'ng tomoni bo'sh. Avtobus uni, yuk avtomobili esa avtobusni kutadi."
+  },
+  "ru": {
+   "Автобус, мотоцикл, грузовой автомобиль.": "Автобус не первый: справа от него мотоцикл. Сначала мотоцикл, потом автобус, последним грузовик.",
+   "Автобус, грузовой автомобиль, мотоцикл.": "Мотоцикл не последний, а первый: справа от него никого нет. Автобус ждёт его, а грузовик ждёт автобус."
+  }
+ },
+ "pd_2105": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil ikkinchi emas, birinchi o'tadi: uning o'ng tomonida hech kim yo'q. Undan keyin qizil bilan ko'k birga yuradi.",
+   "Sariq avtomobil.": "Sariq oxirgi o'tadi: uning o'ng tomonida qizil bilan ko'k turibdi. Ikkinchi bo'lib aynan shu ikkisi birga yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный не второй, а первый: справа от него никого нет. После него вместе едут красный и синий.",
+   "Желтый автомобиль.": "Жёлтый едет последним: справа от него красный и синий. Вторыми вместе едут именно они."
+  }
+ },
+ "pd_2108": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil birinchi o'tadi, chunki uning o'ng tomoni bo'sh. Ikkinchi bo'lib uni kutib turgan ko'k yuradi.",
+   "Qizil avtomobil.": "Qizil uchinchi o'tadi: uning o'ng tomonida ko'k turibdi. Ko'k esa yashildan keyin, ya'ni ikkinchi yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный едет первым, справа от него никого нет. Вторым едет синий, который его ждал.",
+   "Красный автомобиль.": "Красный едет третьим: справа от него синий. А синий едет после зелёного, то есть вторым."
+  }
+ },
+ "pd_2111": {
+  "uz": {
+   "Qizil, ko'k, yashil.": "Tartib teskari: qizil o'ngidagi ko'kni, ko'k esa o'ngidagi yashilni kutadi. Yashil birinchi, qizil oxirgi o'tadi.",
+   "Yashil ayni vaqtda qizil bilan, ko'k.": "Qizil yashil bilan birga ketolmaydi: o'ng tomonida yo'li kesishadigan ko'k bor. Avval ko'k o'tadi, keyin qizil."
+  },
+  "ru": {
+   "Красный, синий, зеленый.": "Порядок обратный: красный ждёт синего справа, а синий ждёт зелёного. Зелёный первый, красный последний.",
+   "Зеленый одновременно с красным, синий.": "Красный не едет вместе с зелёным: справа синий, их пути пересекаются. Сначала синий, потом красный."
+  }
+ },
+ "pd_2114": {
+  "uz": {
+   "Qizil avtomobil.": "Qizil chapga buriladi va qarshidan to'g'riga kelayotgan ko'kni kutadi. Birinchi bo'lib o'ngga burilayotgan yashil o'tadi.",
+   "Ko'k avtomobil.": "Ko'kning o'ng tomonida yashil bor, ko'k uni o'tkazadi. Shuning uchun birinchi yashil, undan keyin ko'k yuradi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Красный поворачивает налево и ждёт встречного синего. Первым проедет зелёный, он поворачивает направо.",
+   "Синий автомобиль.": "Справа от синего зелёный, синий его пропускает. Поэтому первым едет зелёный, а синий после него."
+  }
+ },
+ "pd_2117": {
+  "uz": {
+   "Ikkinchi bo'lib, sariqdan keyin.": "Sariq qizildan oldin yurmaydi: uning o'ng tomonida qizil va ko'k turibdi. Qizil yashildan keyin, ko'k bilan birga o'tadi.",
+   "Uchinchi bo'lib, yashil, sariqdan keyin.": "Yashildan keyin degani to'g'ri, lekin sariq qizilni o'zi kutadi. Shuning uchun qizil uchinchi emas, ikkinchi o'tadi."
+  },
+  "ru": {
+   "Вторым, после желтого.": "Жёлтый не едет раньше красного: красный и синий справа от него. Красный едет после зелёного вместе с синим.",
+   "Третьим, после зеленого и желтого.": "После зелёного верно, но жёлтый сам ждёт красного. Поэтому красный едет не третьим, а вторым."
+  }
+ },
+ "pd_2120": {
+  "uz": {
+   "Qizil avtomobil haydovchisi.": "Qizil ko'k yuk mashinasining o'ng tomonidan kelyapti, yo'llar esa teng. Shuning uchun chapga burilayotgan ko'k yo'l beradi."
+  },
+  "ru": {
+   "Водитель красного автомобиля.": "Красный приближается к синему грузовику справа, дороги равнозначные. Уступает синий, он поворачивает налево."
+  }
+ },
+ "pd_2123": {
+  "uz": {
+   "Ko'k, qizil, yashil.": "Navbat kerak emas: ko'k va yashil o'ngga, qizil chapga buriladi. Yo'llari kesishmaydi, uchalasi bir vaqtda o'tadi.",
+   "Ko'k ayni vaqtda yashil bilan, qizil.": "Qizil kutmaydi: chapga burilsa ham, ko'k va yashilning yo'lini kesmaydi. Uchalasi bir vaqtda o'tadi.",
+   "Qizil yashil bilan, ko'k.": "Ko'k kutmaydi: o'ngga burilib, qizil va yashilning yo'lini kesmaydi. Uchalasi bir vaqtda o'tadi."
+  },
+  "ru": {
+   "Синий, красный, зеленый.": "Очередь не нужна: синий и зелёный едут направо, красный налево. Пути не пересекаются, все едут одновременно.",
+   "Синий одновременно с зеленым, красный.": "Красный не ждёт: он поворачивает налево, но не пересекает путь синего и зелёного. Все едут одновременно.",
+   "Красный с зеленым, синий.": "Синий не ждёт: он едет направо и не пересекает путь красного и зелёного. Все едут одновременно."
+  }
+ },
+ "pd_2126": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil yuk mashinasi birinchi o'tadi, chunki uning o'ng tomoni bo'sh. Mashinaning kattaligi navbatga ta'sir qilmaydi.",
+   "Qizil avtomobil.": "Qizil ikkinchi o'tadi: u o'ngidagi yashilni kutadi. Ko'k esa o'ngidagi qizilni kutib, oxirida qoladi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный грузовик едет первым, справа от него никого нет. Размер машины на очередь не влияет.",
+   "Красный автомобиль.": "Красный едет вторым: он ждёт зелёного справа. А синий ждёт красного и остаётся последним."
+  }
+ },
+ "pd_2129": {
+  "uz": {
+   "Sariq chorrahaga chiqadi va yashilni o'tkazib yuborish uchun to'xtaydi, yashil, ko'k ayni vaqtda qizil bilan, sariq.": "Sariq chorrahaga kirmaydi: o'ng tomonida ko'k va qizil bor, u joyida kutadi. Navbat yashildan boshlanadi.",
+   "Ko'k ayni vaqtda qizil bilan, yashil, sariq.": "Ko'k va qizil birinchi emas: ularning o'ng tomonida yashil bor. Avval yashil, keyin shu ikkisi, oxirida sariq o'tadi."
+  },
+  "ru": {
+   "Желтый въедет на перекресток и остановится, чтобы пропустить зеленый, зеленый, синий одновременно с красным, желтый.": "Жёлтый не выезжает на перекрёсток: справа синий и красный, он ждёт на месте. Первым едет зелёный.",
+   "Синий одновременно с красным, зеленый, желтый.": "Синий и красный не первые: справа от них зелёный. Сначала зелёный, потом они вместе, последним жёлтый."
+  }
+ },
+ "pd_2132": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil ikkinchi o'tadi: u o'ngidagi qizilni kutadi. Uchinchi bo'lib o'ng tomonida yashil turgan ko'k yuradi.",
+   "Qizil avtomobil.": "Qizil birinchi o'tadi, chunki uning o'ng tomoni bo'sh. Uchinchi bo'lib yashilni kutgan ko'k yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный едет вторым: он ждёт красного справа. Третьим едет синий, справа от которого стоит зелёный.",
+   "Красный автомобиль.": "Красный едет первым, справа от него никого нет. Третьим едет синий, который ждал зелёного."
+  }
+ },
+ "pd_2138": {
+  "uz": {
+   "Qizil, yashil, ko'k.": "Navbat kerak emas: yashil o'ngga, qizil va ko'k chapga buriladi. Yo'llari kesishmaydi, uchalasi bir vaqtda o'tadi.",
+   "Ko'k, qizil, yashil.": "Hech kim hech kimni kutmaydi: burilish chiroqlariga qarang, uchalasining yo'li kesishmaydi. Ular bir vaqtda o'tadi."
+  },
+  "ru": {
+   "Красный, зеленый, синий.": "Очередь не нужна: зелёный едет направо, красный и синий налево. Пути не пересекаются, все едут одновременно.",
+   "Синий, красный, зеленый.": "Никто никого не ждёт: судя по поворотникам, пути машин не пересекаются. Они проедут одновременно."
+  }
+ },
+ "pd_2144": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil birinchi o'tadi, chunki uning o'ng tomoni bo'sh. Oxirgi bo'lib o'ng tomonida ko'k turgan qizil yuradi.",
+   "Ko'k avtomobil.": "Ko'k ikkinchi o'tadi: u faqat o'ngidagi yashilni kutadi. Qizil esa o'ngidagi ko'kni kutib, oxirida qoladi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный едет первым, справа от него никого нет. Последним едет красный, справа от которого стоит синий.",
+   "Синий автомобиль.": "Синий едет вторым: он ждёт только зелёного справа. А красный ждёт синего и остаётся последним."
+  }
+ },
+ "pd_2145": {
+  "uz": {
+   "Qizil avtomobil.": "Qizilning o'ng tomonida ko'k bor, qizil uni o'tkazadi. Birinchi bo'lib o'ng tomoni bo'sh ko'k yuradi.",
+   "Yashil avtomobil.": "Yashilning o'ng tomonida qizil bor, yashil uni kutadi. Birinchi bo'lib o'ng tomoni bo'sh ko'k yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Справа от зелёного красный, зелёный его пропускает. Первым едет синий, справа от него никого нет.",
+   "Красный автомобиль.": "Справа от красного синий, красный его пропускает. Первым едет синий, справа от него никого нет."
+  }
+ },
+ "pd_2150": {
+  "uz": {
+   "Ko'k": "Ko'kning o'ng tomoni bo'sh, u hech kimni kutmaydi. Oxirgi bo'lib o'ng tomonida ko'k turgan sariq o'tadi.",
+   "Yashil": "Yashil o'ngga buriladi va hech kimning yo'lini kesmaydi. Oxirgi bo'lib o'ngidagi ko'kni kutgan sariq o'tadi."
+  },
+  "ru": {
+   "Синий": "Справа от синего никого нет, он никого не ждёт. Последним едет жёлтый, справа от которого стоит синий.",
+   "Зелёный": "Зелёный поворачивает направо и никому не мешает. Последним едет жёлтый, он ждёт синего справа."
+  }
+ },
+ "pd_2192": {
+  "uz": {
+   "Ko'k ayni vaqtda qizil bilan, yashil, sariq.": "Ko'k va qizil birinchi emas: ularning o'ng tomonida yashil bor. Avval sariq chorrahaga kirib to'xtaydi, keyin yashil o'tadi.",
+   "Yashil, ko'k ayni vaqtda qizil bilan, sariq.": "Sariq joyida kutib turmaydi: uning o'ng tomoni bo'sh. U avval chorrahaga kiradi, o'rtada ko'kni o'tkazib, oxirida buriladi."
+  },
+  "ru": {
+   "Синий одновременно с красным, зеленый, желтый.": "Синий и красный не первые: справа от них зелёный. Сначала жёлтый выезжает и ждёт, потом едет зелёный.",
+   "Зеленый, синий одновременно с красным, желтый.": "Жёлтый не ждёт на месте: справа от него никого нет. Он выезжает, в центре пропускает синего и заканчивает поворот."
+  }
+ },
+ "pd_2195": {
+  "uz": {
+   "Qizil, ko'k, yashil.": "Qizil burilishni darrov tugatolmaydi: qarshidan ko'k to'g'riga kelyapti. Ko'k ham avval o'ngidagi yashilni o'tkazadi.",
+   "Ko'k, yashil, qizil.": "Ko'k birinchi emas: uning o'ng tomonida yashil bor. Qizil kirib to'xtaydi, yashil o'tadi, keyin ko'k, oxirida qizil."
+  },
+  "ru": {
+   "Красный, синий, зеленый.": "Красный не закончит поворот сразу: навстречу прямо едет синий. А синий сначала пропускает зелёного справа.",
+   "Синий, зеленый, красный.": "Синий не первый: справа от него зелёный. Красный выезжает и ждёт, едет зелёный, потом синий, в конце красный."
+  }
+ },
+ "pd_2198": {
+  "uz": {
+   "Tramvay, sariq, yashil avtomobillar.": "Sariq yashildan oldin yurmaydi: yashil uning o'ng tomonida. Yashil tramvay bilan birga o'tadi, sariq ulardan keyin.",
+   "Yashil, sariq avtomobillar, tramvay.": "Tramvay oxirgi emas: teng yo'llarda u hammadan oldin yuradi. Yashil u bilan birga ketadi, sariq oxirida o'tadi."
+  },
+  "ru": {
+   "Трамвай, желтый, зеленый автомобили.": "Жёлтый не едет раньше зелёного: тот справа от него. Зелёный едет вместе с трамваем, жёлтый после них.",
+   "Зеленый, желтый автомобили, трамвай.": "Трамвай не последний: на равнозначных дорогах он едет первым. Зелёный едет вместе с ним, жёлтый последним."
+  }
+ },
+ "pd_2201": {
+  "uz": {
+   "Ko'k avtomobil.": "Ko'k ikkinchi o'tadi: u faqat o'ngidagi yashilni kutadi. Chapga burilayotgan qizil esa ko'kni o'tkazib, oxirida qoladi.",
+   "Yashil avtomobil.": "Yashil o'ngga burilib, birinchi o'tadi. Oxirgi bo'lib chapga burilayotgan qizil ketadi, u qarshidagi ko'kni kutadi."
+  },
+  "ru": {
+   "Синий автомобиль.": "Синий едет вторым: он ждёт только зелёного справа. А красный поворачивает налево и пропускает синего.",
+   "Зеленый автомобиль.": "Зелёный поворачивает направо и едет первым. Последним уедет красный: налево он ждёт встречного синего."
+  }
+ },
+ "pd_2204": {
+  "uz": {
+   "Yashil, ko'k, qizil.": "Qizil joyida kutib turmaydi: uning o'ng tomoni bo'sh. U avval chorrahaga kiradi, o'rtada ko'kni o'tkazib, oxirida buriladi.",
+   "Qizil, ko'k, yashil.": "Qizil birinchi kiradi, lekin birinchi chiqib ketmaydi: qarshidan ko'k kelyapti. Avval yashil, keyin ko'k o'tadi."
+  },
+  "ru": {
+   "Зеленый, синий, красный.": "Красный не ждёт на месте: справа от него никого нет. Он выезжает, в центре пропускает синего и заканчивает поворот.",
+   "Красный, синий, зеленый.": "Красный въезжает первым, но первым не уезжает: навстречу едет синий. Сначала проедут зелёный и синий."
+  }
+ },
+ "pd_2207": {
+  "uz": {
+   "Avtobus, yengil avtomobil, tramvay.": "Tramvay oxirgi emas: teng yo'llarda u hammadan oldin yuradi. Undan keyin avtobus, oxirida yengil avtomobil o'tadi.",
+   "Yengil avtomobil, tramvay, avtobus.": "Yengil avtomobil birinchi emas, oxirgi: u chapga buriladi. Avval tramvayni, keyin qarshidagi avtobusni o'tkazadi."
+  },
+  "ru": {
+   "Автобус, легковой автомобиль, трамвай.": "Трамвай не последний: на равнозначных дорогах он едет первым. За ним автобус, последним легковой.",
+   "Легковой автомобиль, трамвай, автобус.": "Легковой не первый, а последний: он поворачивает налево. Он пропускает трамвай, потом встречный автобус."
+  }
+ },
+ "pd_2210": {
+  "uz": {
+   "Tramvay haydovchisi.": "Tramvay qaysi tomonga burilsa ham, teng yo'llar chorrahasida oldin o'tadi. Yo'lini kesayotgan tramvayga avtomobil yo'l beradi."
+  },
+  "ru": {
+   "Водитель трамвая.": "Трамвай на перекрёстке равнозначных дорог едет первым, куда бы ни поворачивал. Уступает автомобиль."
+  }
+ },
+ "pd_2213": {
+  "uz": {
+   "Yengil avtomobil, avtobus, tramvay.": "Tramvay oxirgi emas: teng yo'llarda u hammadan oldin yuradi. Keyin yengil avtomobil, oxirida avtobus o'tadi.",
+   "Tramvay, avtobus, yengil avtomobil.": "Tramvay rostdan ham birinchi, lekin avtobus ikkinchi emas: uning o'ng tomonida yengil avtomobil bor, avval u o'tadi."
+  },
+  "ru": {
+   "Легковой автомобиль, автобус, трамвай.": "Трамвай не последний: на равнозначных дорогах он едет первым. Потом легковой, последним автобус.",
+   "Трамвай, автобус, легковой автомобиль.": "Трамвай и правда первый, но автобус не второй: справа от него легковой, сначала едет он."
+  }
+ },
+ "pd_2216": {
+  "uz": {
+   "Tramvay haydovchisi.": "Tramvay chapga burilsa ham, teng yo'llarda hammadan oldin o'tadi. Ikkala avtomobil haydovchisi uni kutadi.",
+   "Yuk avtomobili haydovchisi.": "Bu to'g'ri, lekin yagona emas: tramvay qizil avtomobilning ham yo'lini kesadi. Ikkala haydovchi ham yo'l beradi."
+  },
+  "ru": {
+   "Водитель трамвая.": "Трамвай едет первым на равнозначных дорогах, даже если поворачивает налево. Его ждут оба автомобиля.",
+   "Водитель грузового автомобиля.": "Это верно, но не всё: трамвай пересекает путь и красного автомобиля. Уступают оба водителя."
+  }
+ },
+ "pd_2219": {
+  "uz": {
+   "Mototsiklni o'tkazib yubordi va chorrahada qayrilib oldi.": "Mototsiklni o'tkazgani to'g'ri, lekin yetarli emas: teng yo'llarda tramvay ham oldin o'tadi. Avtomobil ikkalasini kutadi.",
+   "Tramvayni o'tkazib yubordi va chorrahada qayrilib oldi.": "Tramvayni o'tkazgani to'g'ri, lekin yetarli emas: qarshidan mototsikl kelyapti. Qayrilayotgan haydovchi uni ham o'tkazadi."
+  },
+  "ru": {
+   "Пропустил мотоцикл и развернулся на перекрестке.": "Мотоцикл пропустить верно, но мало: на равнозначных дорогах первым едет и трамвай. Автомобиль ждёт обоих.",
+   "Пропустил трамвай и развернулся на перекрестке.": "Трамвай пропустить верно, но мало: навстречу едет мотоцикл. При развороте уступают и ему."
+  }
+ },
+ "pd_2225": {
+  "uz": {
+   "Yo'l xizmati mashinasining haydovchisi.": "Sariq mayoqcha ustunlik bermaydi, faqat xavfdan ogohlantiradi. Yengil avtomobil uning o'ng tomonida, u oldin o'tadi."
+  },
+  "ru": {
+   "Водитель дорожной машины.": "Жёлтый маячок не даёт преимущества, он лишь предупреждает об опасности. Легковой справа, он едет первым."
+  }
+ },
+ "pd_2285": {
+  "uz": {
+   "Velosiped haydovchisi": "Velosipedchi to'g'riga ketyapti, u kutmaydi. Chapga burilayotgan avtomobil qarshidan kelayotgan velosipedga yo'l beradi."
+  },
+  "ru": {
+   "Водитель велосипеда": "Велосипедист едет прямо и не ждёт. Уступает автомобиль: он поворачивает налево, велосипед ему навстречу."
+  }
+ },
+ "pd_2294": {
+  "uz": {
+   "O‘zini asosiy yo‘lda deb hisoblashi kerak": "Aniqlab bo'lmasa, o'zini asosiy yo'lda deb hisoblash xavfli: boshqalar yo'l bermasligi mumkin. O'zingizni ikkinchi darajali yo'lda deb biling.",
+   "Teng ahamiyatli yo‘llar kesishgan chorrahada deb hisoblashi kerak": "Bunday holatda yo'llar teng deb olinmaydi. Qoplama ham, belgi ham noma'lum bo'lsa, o'zingizni ikkinchi darajali yo'lda deb biling."
+  },
+  "ru": {
+   "Должен считать себя на главной дороге": "Считать себя на главной наугад опасно: другие могут не уступить. Считайте, что вы на второстепенной дороге.",
+   "Перекрёсток считается равнозначным (пересечение равнозначных дорог)": "В таком случае дороги не считают равнозначными. Если нет ясности и знаков, считайте себя на второстепенной."
+  }
+ },
+ "pd_2513": {
+  "uz": {
+   "Sariq chorrahaga kiradi va yashilni o‘tkazib yuborish uchun to‘xtaydi; ko‘k qizil bilan bir vaqtda": "Sariq chorrahaga kirmaydi: o'ng tomonida ko'k va qizil bor, u joyida kutadi. Avval yashil, keyin shu ikkisi o'tadi.",
+   "Ko‘k ayni vaqtda qizil bilan; yashil, sariq": "Ko'k va qizil birinchi emas: ularning o'ng tomonida yashil bor. Avval yashil, keyin shu ikkisi, oxirida sariq o'tadi."
+  },
+  "ru": {
+   "Желтый выедет на перекресток и остановится, чтобы пропустить зеленый; синий одновременно с красным.": "Жёлтый не выезжает на перекрёсток: справа синий и красный, он ждёт на месте. Сначала едет зелёный.",
+   "Синий одновременно с красным; зеленый, желтый.": "Синий и красный не первые: справа от них зелёный. Сначала зелёный, потом они вместе, последним жёлтый."
+  }
+ },
+ "pd_4442": {
+  "uz": {
+   "Chorrahaga birinchi kirgan qizil avtomobilga yo‘l berish": "Chorrahaga birinchi kirish ustunlik bermaydi. Qizil chapga buriladi va qarshidan to'g'riga kelayotgan sizga yo'l beradi."
+  },
+  "ru": {
+   "Уступите дорогу легковому автомобилю, поскольку он первым въехал на перекресток": "Въехать первым не значит получить преимущество. Красный поворачивает налево и уступает вам, встречному."
+  }
+ },
+ "pd_4462": {
+  "uz": {
+   "Ikkinchi bo‘lib": "Ikkinchi bo'lib avtobus o'tadi: u to'g'riga ketyapti. Chapga burilayotgan qizil avval tramvayni, keyin avtobusni kutadi.",
+   "Birinchi bo‘lib": "Birinchi bo'lib tramvay o'tadi, teng yo'llarda u hammadan ustun. Qizil qarshidagi avtobusni ham kutadi va oxirgi bo'ladi."
+  },
+  "ru": {
+   "Вторым": "Вторым едет автобус: он движется прямо. Красный поворачивает налево и ждёт трамвай, потом автобус.",
+   "Первым": "Первым едет трамвай, на равнозначных дорогах он главнее. Красный ждёт и встречный автобус, он последний."
+  }
+ },
+ "pd_4471": {
+  "uz": {
+   "Ko‘k avtomobil": "Ko'k ikkinchi o'tadi: u faqat o'ngidagi yashilni kutadi. Chapga burilayotgan qizil esa ko'kni o'tkazib, oxirgi bo'ladi.",
+   "Yashil avtomobil": "Yashil birinchi o'tadi: u o'ngga burilib, hech kimning yo'lini kesmaydi. Burilishni eng oxirida qizil tugatadi."
+  },
+  "ru": {
+   "Синий автомобиль": "Синий едет вторым: он ждёт только зелёного справа. А красный поворачивает налево и пропускает синего.",
+   "Зеленый автомобиль": "Зелёный едет первым: он поворачивает направо и никому не мешает. Последним заканчивает поворот красный."
+  }
+ },
+ "pd_4477": {
+  "uz": {
+   "Velosiped": "Velosipedchi birinchi o'tadi, chunki uning o'ng tomoni bo'sh. Teng yo'llarda u mashinalar bilan teng huquqli.",
+   "Avtobus": "Avtobus ikkinchi o'tadi: u o'ngidagi velosipedchini kutadi. Avtomobil esa o'ngidagi avtobusni kutib, oxirida qoladi."
+  },
+  "ru": {
+   "Велосипед": "Велосипедист едет первым, справа от него никого нет. На равнозначных дорогах у него те же права, что у машин.",
+   "Автобус": "Автобус едет вторым: он ждёт велосипедиста справа. А автомобиль ждёт автобус и остаётся последним."
+  }
+ },
+ "pd_4483": {
+  "uz": {
+   "Qizil avtomobil": "Qizil chorrahaga kirsa ham, chapga burilish uchun qarshidagi ko'kni kutadi. Birinchi bo'lib yashil o'tib ketadi.",
+   "Ko‘k avtomobil": "Ko'kning o'ng tomonida yashil bor, ko'k uni o'tkazadi. Birinchi bo'lib o'ngga burilayotgan yashil o'tadi."
+  },
+  "ru": {
+   "Красный автомобиль": "Красный въедет, но налево он ждёт встречного синего. Первым перекрёсток проедет зелёный.",
+   "Синий автомобиль": "Справа от синего зелёный, синий его пропускает. Первым проедет зелёный, он поворачивает направо."
+  }
+ },
+ "pd_4489": {
+  "uz": {
+   "Qizil avtomobil": "Qizilning o'ng tomonida yashil bor, qizil uni o'tkazadi. Birinchi bo'lib o'ng tomoni bo'sh yashil yuradi.",
+   "Ko‘k avtomobil": "Ko'kning o'ng tomonida qizil bor, u oxirida o'tadi. Birinchi bo'lib o'ng tomoni bo'sh yashil yuradi."
+  },
+  "ru": {
+   "Красный автомобиль": "Справа от красного зелёный, красный его пропускает. Первым едет зелёный, справа от него никого нет.",
+   "Синий автомобиль": "Справа от синего красный, синий едет последним. Первым едет зелёный, справа от него никого нет."
+  }
+ },
+ "pd_4656": {
+  "uz": {
+   "Kerak emas": "Yo'nalishli avtobusga bu yerda ustunlik berilmaydi. Tramvay o'ngga burilib, uning yo'lini kesadi va oldin o'tadi.",
+   "Kerak emas, chunki u to‘g‘riga ketmoqda": "To'g'riga ketayotgani ahamiyatsiz: teng yo'llarda tramvay qaysi tomonga burilsa ham oldin o'tadi. Avtobus uni kutadi."
+  },
+  "ru": {
+   "Не должен": "У маршрутного автобуса здесь нет преимущества. Трамвай поворачивает направо, пересекает его путь и едет первым.",
+   "Не должен, так как он движется прямо": "То, что он едет прямо, неважно: на равнозначных дорогах трамвай первый при любом направлении. Автобус ждёт."
+  }
+ },
+ "pd_4699": {
+  "uz": {
+   "Qizil avtomobil": "Qizil oxirgi o'tadi: u chapga buriladi va qarshidan to'g'riga kelayotgan yuk avtomobilini kutadi.",
+   "Yashil avtomobil": "Yashil birinchi o'tadi: u o'ngga burilib, hech kimni kutmaydi. Undan keyin yuk avtomobili yuradi."
+  },
+  "ru": {
+   "Красный автомобиль": "Красный едет последним: он поворачивает налево и ждёт встречный грузовик, который едет прямо.",
+   "Зелёный автомобиль": "Зелёный едет первым: он поворачивает направо и никого не ждёт. После него едет грузовик."
+  }
+ },
+ "pd_5095": {
+  "uz": {
+   "Sariq avtomobilga u orqadan kelayotgani uchun yo‘l bermay, mo‘ljallangan yo‘nalishda chorrahani kesib o‘tishi": "Sariq shunchaki orqada emas, u allaqachon quvib o'tyapti. Hozir chapga burilsa, to'qnashadi, shuning uchun uni o'tkazib yuboradi.",
+   "Qarama-qarshi harakat bo‘lagiga darhol qayta tizilishi": "Qarama-qarshi bo'lakda hozir sariq quvib o'tyapti. Unga chiqilmaydi: sekinlashib, sariq o'tgach chapga buriladi."
+  },
+  "ru": {
+   "Проехать перекресток в намеченном направлении, не уступая дорогу желтому автомобилю, так как тот движется сзади": "Жёлтый не просто сзади, он уже обгоняет. Если повернуть сейчас, будет столкновение, его нужно пропустить.",
+   "Немедленно перестроиться на полосу встречного движения": "По встречной полосе сейчас обгоняет жёлтый. Туда не выезжают: снижают скорость и поворачивают после него."
+  }
+ },
+ "pd_5227": {
+  "uz": {
+   "Ko‘k avtomobil": "Ko'k to'g'riga ketyapti, u kutmaydi. Chapga burilayotgan qizil uning yo'lini kesadi, shuning uchun qizil yo'l beradi."
+  },
+  "ru": {
+   "Синий автомобиль": "Синий едет прямо и не ждёт. Красный поворачивает налево и пересекает его путь, поэтому уступает красный."
+  }
+ },
+ "pd_5869": {
+  "uz": {
+   "1-tramvay sariq avtomobil bilan bir vaqtda, qora avtomobil, 2-tramvay": "Qora 2-tramvaydan oldin yurmaydi: teng yo'llarda tramvay ustun. Ularning yo'li kesishmaydi, ikkalasi bir vaqtda o'tadi.",
+   "1-tramvay, 2-tramvay, sariq avtomobil, qora avtomobil": "Avtomobillar kutib turmaydi: sariq 1-tramvayga, qora 2-tramvayga xalaqit bermaydi. Ular tramvaylar bilan juft-juft o'tadi."
+  },
+  "ru": {
+   "Трамвай 1 одновременно с жёлтым автомобилем, затем чёрный автомобиль, затем трамвай 2": "Чёрный не едет раньше трамвая 2: на равнозначных дорогах трамвай главнее. Они проедут одновременно.",
+   "Трамвай 1, трамвай 2, жёлтый автомобиль, чёрный автомобиль": "Машинам не нужно ждать: жёлтый не мешает трамваю 1, чёрный трамваю 2. Они едут парами с трамваями."
+  }
+ },
+ "pd_6030": {
+  "uz": {
+   "Ko‘k avtomobil haydovchisi": "Ko'k ham ikkinchi darajali yo'lda, lekin u qizilning o'ng tomonida. Ular o'zaro teng, shuning uchun qizil yo'l beradi."
+  },
+  "ru": {
+   "Водитель синего автомобиля": "Синий тоже на второстепенной дороге, но он справа от красного. Между собой они равны, уступает красный."
+  }
+ },
+ "pd_6166": {
+  "uz": {
+   "Avtobus": "Avtobus o'ngga buriladi va hech kimga xalaqit bermaydi. Oxirgi bo'lib chapga burilayotgan yengil avtomobil yuradi.",
+   "Yuk avtomobili": "Yuk avtomobili yengil avtomobilning o'ng tomonidan kelyapti, u kutmaydi. Chapga burilayotgan yengil avtomobil uni o'tkazadi.",
+   "Barchasi bir vaqtda harakatlanadi": "Hammasi birga ketolmaydi: yengil avtomobil chapga burilib, yuk avtomobilining yo'lini kesadi. U oxirida o'tadi."
+  },
+  "ru": {
+   "Автобус": "Автобус поворачивает направо и никому не мешает. Последним едет легковой, он поворачивает налево.",
+   "Грузовой автомобиль": "Грузовик приближается к легковому справа и не ждёт. Легковой поворачивает налево и пропускает его.",
+   "Все одновременно": "Все сразу не проедут: легковой поворачивает налево и пересекает путь грузовика. Он едет последним."
+  }
+ },
+ "pd_6223": {
+  "uz": {
+   "Qizil avtomobil": "Qizil yashilning o'ng tomonidan kelyapti, yo'llar esa teng. Imtihonda aynan shunga qaraladi, yo'lni yashil beradi."
+  },
+  "ru": {
+   "Красный автомобиль": "Красный приближается к зелёному справа, дороги равнозначные. На экзамене решает именно это, уступает зелёный."
+  }
+ },
+ "pd_6229": {
+  "uz": {
+   "Oq avtomobil": "Asosiy yo'l o'ngga burilgan, oq ham, yashil ham shu yo'lda. Oq yashilning o'ng tomonidan kelyapti, yo'lni yashil beradi."
+  },
+  "ru": {
+   "Белый автомобиль": "Главная дорога поворачивает направо, на ней и белый, и зелёный. Белый справа, поэтому уступает зелёный."
+  }
+ },
+ "pd_6235": {
+  "uz": {
+   "1-rasmda": "1-rasmda yashil qizilning chap tomonidan kelyapti, u qizilni kutadi. Qizil 2-rasmda yo'l beradi: qarshidan ko'k kelyapti.",
+   "Ikkala rasmda": "2-rasm to'g'ri, lekin 1-rasmda qizil kutmaydi: yashil uning chap tomonida va o'zi yo'l beradi."
+  },
+  "ru": {
+   "На рисунке 1": "На рисунке 1 зелёный едет слева, он сам ждёт красного. Красный уступает на рисунке 2, там встречный синий.",
+   "На обоих рисунках": "Рисунок 2 верно, но на рисунке 1 красный не ждёт: зелёный слева от него и сам уступает."
+  }
+ },
+ "pd_6245": {
+  "uz": {
+   "Uchinchi": "Uchinchi bo'lib ko'k o'tadi: uning o'ng tomonida qora turibdi. Qora esa faqat yashilni kutadi, shuning uchun ikkinchi.",
+   "Birinchi": "Birinchi navbatda tramvay va yashil ketadi. Yashil qoraning o'ng tomonida, shuning uchun qora ikkinchi o'tadi.",
+   "Oxirgi": "Oxirgi bo'lib ko'k o'tadi: u o'ngidagi qorani kutadi. Qora esa yashildan keyin, ikkinchi yuradi."
+  },
+  "ru": {
+   "Третьим": "Третьим едет синий: справа от него чёрный. А чёрный ждёт только зелёного, поэтому он второй.",
+   "Первым": "Первыми едут трамвай и зелёный. Зелёный справа от чёрного, поэтому чёрный едет вторым.",
+   "Последним": "Последним едет синий: он ждёт чёрного справа. А чёрный едет после зелёного, вторым."
+  }
+ },
+ "pd_2009": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil oxirgi o'tadi: u ikkinchi darajali yo'lda. Ikkinchi bo'lib asosiy yo'ldan chapga burilayotgan qizil ketadi.",
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: u asosiy yo'lda to'g'riga ketyapti. Chapga burilayotgan qizil uni o'tkazib, ikkinchi yuradi."
+  },
+  "ru": {
+   "Синий автомобиль.": "Синий едет первым: он на главной дороге и движется прямо. Вторым едет красный, он поворачивает налево.",
+   "Зеленый автомобиль.": "Зелёный едет последним: он на второстепенной дороге. Вторым едет красный, он поворачивает с главной налево."
+  }
+ },
+ "pd_2013": {
+  "uz": {
+   "Qizil, yashil, ko'k sariq bilan bir vaqtda.": "Yashil ikkinchi emas: u ikkinchi darajali yo'lda va chapga buriladi. Ko'k asosiy yo'lda, u sariq bilan yashildan oldin o'tadi.",
+   "Sariq yashil bilan bir vaqtda, qizil, ko'k.": "Sariq va yashil birinchi emas: ular ikkinchi darajali yo'lda. Birinchi bo'lib asosiy yo'lda to'g'riga ketayotgan qizil o'tadi."
+  },
+  "ru": {
+   "Желтый одновременно с зеленым, красный, синий.": "Жёлтый и зелёный не первые: они на второстепенной дороге. Первым по главной прямо едет красный.",
+   "Красный, зеленый, синий одновременно с желтым.": "Зелёный не второй: он на второстепенной и поворачивает налево. Синий на главной, он едет раньше вместе с жёлтым."
+  }
+ },
+ "pd_2018": {
+  "uz": {
+   "Yashil avtomobil sariq bilan bir vaqtda.": "Yashil ikkinchi darajali yo'lda va chapga buriladi, u oxirgi. Sariq bilan birga asosiy yo'ldagi ko'k o'tadi.",
+   "Qizil avtomobil.": "Qizil birinchi o'tadi: u asosiy yo'lda to'g'riga ketyapti. Undan keyin ko'k bilan sariq birga yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль одновременно с желтым.": "Зелёный на второстепенной дороге и поворачивает налево, он последний. Вместе с жёлтым едет синий с главной.",
+   "Красный автомобиль.": "Красный едет первым: он на главной дороге и движется прямо. После него вместе едут синий и жёлтый."
+  }
+ },
+ "pd_2021": {
+  "uz": {
+   "Ko'k avtomobil.": "Ko'k ham asosiy yo'lda, lekin chapga buriladi. Qarshidan o'ngga burilayotgan qizil o'sha ko'chaga oldin kiradi.",
+   "Yashil avtomobil.": "Yashil ikkinchi darajali yo'lda, u asosiy yo'ldagilarni kutadi. Birinchi bo'lib asosiy yo'ldagi qizil o'tadi.",
+   "Sariq avtomobil.": "Sariq ikkinchi darajali yo'lda, u asosiy yo'ldagilarni kutadi. Birinchi bo'lib asosiy yo'ldagi qizil o'tadi."
+  },
+  "ru": {
+   "Желтый автомобиль.": "Жёлтый на второстепенной дороге, перед ним знак «Уступите дорогу». Первым едет красный с главной.",
+   "Синий автомобиль.": "Синий тоже на главной, но поворачивает налево. Встречный красный едет направо на ту же улицу и проезжает первым.",
+   "Зеленый автомобиль.": "Зелёный на второстепенной дороге, он ждёт машины на главной. Первым едет красный с главной."
+  }
+ },
+ "pd_2024": {
+  "uz": {
+   "Sariq avtomobil": "Sariq yashildan oldin o'tadi: u to'g'riga ketyapti. Yashil esa chapga burilib, qarshidagi sariqni ham kutadi.",
+   "Ko‘k avtomobil": "Ko'k asosiy yo'lda, u ikkinchi o'tadi. Oxirgi bo'lib ikkinchi darajali yo'ldan chapga burilayotgan yashil ketadi.",
+   "Qizil avtomobil": "Qizil birinchi o'tadi: u asosiy yo'lda va o'ngga buriladi. Oxirgi bo'lib ikkinchi darajali yo'ldagi yashil ketadi."
+  },
+  "ru": {
+   "Красный автомобиль": "Красный едет первым: он на главной и поворачивает направо. Последним едет зелёный со второстепенной.",
+   "Желтый автомобиль": "Жёлтый едет раньше зелёного: он движется прямо. А зелёный поворачивает налево и ждёт ещё и его.",
+   "Синий автомобиль": "Синий на главной дороге, он едет вторым. Последним едет зелёный: со второстепенной он поворачивает налево."
+  }
+ },
+ "pd_2027": {
+  "uz": {
+   "Qizil avtomobil.": "Qizil birinchi o'tadi: u asosiy yo'lda to'g'riga ketyapti. Ikkinchi bo'lib ko'k va o'ngga burilayotgan sariq yuradi.",
+   "Yashil avtomobil.": "Yashil ikkinchi darajali yo'lda, u asosiy yo'ldagi qizil va ko'kni kutadi. Shuning uchun oxirida o'tadi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Красный едет первым: он на главной и движется прямо. Вторыми едут синий и жёлтый, который едет направо.",
+   "Зеленый автомобиль.": "Зелёный на второстепенной дороге, он ждёт красного и синего с главной. Поэтому он едет последним."
+  }
+ },
+ "pd_2030": {
+  "uz": {
+   "Ko'k avtomobil.": "Ko'k asosiy yo'lda, u birinchi o'tadi. Uchinchi bo'lib ikkinchi darajali yo'ldan chapga burilayotgan yashil ketadi.",
+   "Sariq avtomobil.": "Sariq ikkinchi o'tadi: u to'g'riga ketyapti. Qarshisidagi yashil chapga burilgani uchun uni o'tkazadi va uchinchi bo'ladi."
+  },
+  "ru": {
+   "Синий автомобиль.": "Синий на главной дороге, он едет первым. Третьим едет зелёный: со второстепенной он поворачивает налево.",
+   "Жёлтый автомобиль.": "Жёлтый едет вторым: он движется прямо. Встречный зелёный поворачивает налево, пропускает его и едет третьим."
+  }
+ },
+ "pd_2033": {
+  "uz": {
+   "Qizil avtomobil.": "Qizil ikkinchi o'tadi: u asosiy yo'lda, faqat qarshidagi ko'kni kutadi. Yashilning oldida esa \"Yo'l bering\" belgisi bor.",
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: u asosiy yo'lda to'g'riga ketyapti. Oxirgi bo'lib \"Yo'l bering\" belgisi oldidagi yashil yuradi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Красный едет вторым: он на главной и ждёт только встречного синего. А перед зелёным знак «Уступите дорогу».",
+   "Синий автомобиль.": "Синий едет первым: он на главной и движется прямо. Последним едет зелёный, перед ним «Уступите дорогу»."
+  }
+ },
+ "pd_2036": {
+  "uz": {
+   "Oq avtomobil sariq bilan bir vaqtda.": "Oq va sariqning oldida \"Yo'l bering\" belgisi bor. Ular asosiy yo'ldagi yashil va qizil o'tishini kutadi.",
+   "Yashil avtomobil.": "Yashil birinchi o'tadi: u asosiy yo'lda to'g'riga ketyapti. Chapga burilayotgan qizil uni o'tkazib, ikkinchi yuradi."
+  },
+  "ru": {
+   "Белый автомобиль одновременно с желтым.": "Перед белым и жёлтым знак «Уступите дорогу». Они ждут, пока проедут зелёный и красный с главной.",
+   "Зеленый автомобиль.": "Зелёный едет первым: он на главной и движется прямо. Красный поворачивает налево и едет вторым."
+  }
+ },
+ "pd_2039": {
+  "uz": {
+   "Ko'k, yashil, qizil.": "Ko'k birinchi emas: u chapga buriladi va qarshidagi qizilni kutadi. Yashil esa ikkinchi darajali yo'lda, u oxirgi.",
+   "Yashil, qizil, ko'k.": "Yashilning oldida \"Yo'l bering\" belgisi bor, u birinchi emas, oxirgi. Avval asosiy yo'ldagi qizil va ko'k o'tadi."
+  },
+  "ru": {
+   "Синий, зеленый, красный.": "Синий не первый: он поворачивает налево и ждёт встречного красного. А зелёный на второстепенной, он последний.",
+   "Зеленый, красный, синий.": "Перед зелёным знак «Уступите дорогу», он не первый, а последний. Сначала едут красный и синий с главной."
+  }
+ },
+ "pd_2042": {
+  "uz": {
+   "Ko'k va qizil avtomobillar, yashil.": "Yashil oxirgi emas, birinchi: u asosiy yo'lda va qizilning o'ng tomonida. Undan keyin qizil bilan ko'k birga o'tadi.",
+   "Yashil, ko'k, qizil avtomobillar.": "Yashil rostdan birinchi, lekin ko'k qizildan oldin yurmaydi: u ikkinchi darajali yo'lda. Ikkalasi bir vaqtda o'tadi.",
+   "Qizil, yashil, ko'k avtomobillar.": "Qizil birinchi emas: ikkalasi asosiy yo'lda, yashil esa uning o'ng tomonida. Avval yashil, keyin qizil bilan ko'k o'tadi."
+  },
+  "ru": {
+   "Синий и красный автомобили, зеленый.": "Зелёный не последний, а первый: он на главной и справа от красного. После него вместе едут красный и синий.",
+   "Зеленый, синий, красный автомобили.": "Зелёный и правда первый, но синий не едет раньше красного: он на второстепенной. Они едут одновременно.",
+   "Красный, зеленый, синий автомобили.": "Красный не первый: оба на главной, а зелёный справа от него. Сначала зелёный, потом красный с синим."
+  }
+ },
+ "pd_2045": {
+  "uz": {
+   "Ko'k, qizil ayni vaqtda yashil bilan.": "Ko'kning oldida to'xtash belgisi bor, u birinchi emas, oxirgi. Avval asosiy yo'ldagi qizil bilan yashil birga o'tadi.",
+   "Qizil, ko'k, yashil.": "Yashil ko'kdan keyin qolmaydi: u asosiy yo'lda. Qizil bilan yashil qarama-qarshi to'g'riga birga o'tadi, ko'k oxirida."
+  },
+  "ru": {
+   "Синий, красный одновременно с зеленым.": "Перед синим знак «Стоп», он не первый, а последний. Сначала вместе едут красный и зелёный с главной.",
+   "Красный, синий, зеленый.": "Зелёный не ждёт синего: он на главной. Красный и зелёный едут навстречу прямо одновременно, синий последним."
+  }
+ },
+ "pd_2048": {
+  "uz": {
+   "Boshqa transport vositalari bo‘lmasa to‘xtamasdan o‘tib ketish": "Bu belgi oldida yo'l bo'sh bo'lsa ham to'xtaladi. Avval to'xtash chizig'i oldida to'liq to'xtab, keyin yurasiz.",
+   "Belgi oldida to‘xtash": "To'xtash joyini belgi emas, chiziq ko'rsatadi. Yo'lda to'xtash chizig'i bor, demak, aynan uning oldida to'xtaysiz."
+  },
+  "ru": {
+   "Если нет других транспортных средств, проехать, не останавливаясь": "Перед этим знаком останавливаются, даже если дорога пуста. Сначала полная остановка у стоп-линии.",
+   "Остановиться перед знаком": "Место остановки показывает не знак, а линия. На дороге есть стоп-линия, значит, останавливаетесь перед ней."
+  }
+ },
+ "pd_2066": {
+  "uz": {
+   "Tramvay, avtobus, avtomobil.": "Tramvay rostdan birinchi, lekin avtomobil avtobusni kutmaydi. Ular qarama-qarshi to'g'riga ketyapti, bir vaqtda o'tadi.",
+   "Avtobus, tramvay, avtomobil.": "Avtobusning oldida \"Yo'l bering\" belgisi bor, u tramvayni kutadi. Avval tramvay, keyin avtobus bilan avtomobil birga o'tadi."
+  },
+  "ru": {
+   "Трамвай, автобус, автомобиль.": "Трамвай и правда первый, но автомобиль не ждёт автобус. Они едут навстречу прямо и проедут одновременно.",
+   "Автобус, трамвай, автомобиль.": "Перед автобусом знак «Уступите дорогу», он ждёт трамвай. Потом автобус и автомобиль едут одновременно."
+  }
+ },
+ "pd_2069": {
+  "uz": {
+   "Yashil avtomobil ayni vaqtda 2-tramvay bilan, 1-tramvay, ko'k, sariq, qizil avtomobillar.": "Yashil 1-tramvaydan oldin yurmaydi: asosiy yo'lda tramvaylar mashinalardan ustun. Avval ikkala tramvay sariq bilan birga o'tadi."
+  },
+  "ru": {
+   "Зеленый автомобиль одновременно с трамваем 2, трамвай 1, синий, желтый, красный автомобили.": "Зелёный не едет раньше трамвая 1: на главной дороге трамваи главнее. Сначала оба трамвая вместе с жёлтым."
+  }
+ },
+ "pd_2075": {
+  "uz": {
+   "Avtomobil haydovchisi.": "Avtomobil aylana bo'ylab ketyapti, u kutmaydi. Mototsiklning oldida aylanma harakat belgisi bor, kirayotgan u yo'l beradi."
+  },
+  "ru": {
+   "Водитель автомобиля.": "Автомобиль едет по кругу и не ждёт. Перед мотоциклом знак кругового движения, уступает он, въезжающий."
+  }
+ },
+ "pd_2267": {
+  "uz": {
+   "Tramvay, mototsikl, avtomobil.": "Tramvay birinchi emas: u ikkinchi darajali yo'lda. Asosiy yo'l bo'ylab burilayotgan mototsikl undan oldin o'tadi.",
+   "Tramvay va avtomobil, mototsikl.": "Mototsikl oxirgi emas, birinchi: u asosiy yo'lda. Tramvay va avtomobil esa ikkinchi darajali yo'lda uni kutadi."
+  },
+  "ru": {
+   "Трамвай, мотоцикл, автомобиль.": "Трамвай не первый: он на второстепенной дороге. Мотоцикл поворачивает по главной и едет раньше него.",
+   "Трамвай и автомобиль, мотоцикл.": "Мотоцикл не последний, а первый: он на главной. Трамвай и автомобиль ждут его на второстепенной."
+  }
+ },
+ "pd_4451": {
+  "uz": {
+   "Faqat avtobusga": "Bu to'g'ri, lekin yagona emas: yuk avtomobili ham asosiy yo'lda. Chapga burilsangiz, ikkalasining yo'lini kesasiz.",
+   "Faqat yuk avtomobiliga": "Bu to'g'ri, lekin yagona emas: avtobus ham asosiy yo'lda. Oldingizda \"Yo'l bering\" belgisi bor, ikkalasini o'tkazasiz."
+  },
+  "ru": {
+   "Только автобусу": "Это верно, но не всё: грузовой тоже на главной дороге. При повороте налево вы пересекаете путь обоих.",
+   "Только грузовому автомобилю": "Это верно, но не всё: автобус тоже на главной дороге. Перед вами «Уступите дорогу», пропускаете обоих."
+  }
+ },
+ "pd_4468": {
+  "uz": {
+   "Qizil avtomobil": "Qizil asosiy yo'lda, u yashildan keyin ikkinchi o'tadi. Oxirida ikkinchi darajali yo'ldagi oq bilan sariq ketadi.",
+   "Sariq avtomobil": "Sariq oxirgi navbatda, lekin yolg'iz emas. Oq ham ikkinchi darajali yo'lda, to'g'ri javobda ikkalasi birga o'tadi."
+  },
+  "ru": {
+   "Красный автомобиль": "Красный на главной дороге, он едет вторым после зелёного. Последними едут белый и жёлтый со второстепенной.",
+   "Желтый автомобиль": "Жёлтый в последней очереди, но не один. Белый тоже на второстепенной, в верном ответе они едут вместе."
+  }
+ },
+ "pd_4960": {
+  "uz": {
+   "Avtobus, avtomobil, velosiped": "Velosiped oxirgi emas, birinchi: uning o'ng tomoni bo'sh. Avtobus o'ngidagi velosipedni, avtomobil esa avtobusni kutadi.",
+   "Avtomobil, avtobus, velosiped": "Avtomobil birinchi emas, oxirgi: uning o'ng tomonida avtobus bor. Birinchi bo'lib o'ng tomoni bo'sh velosiped o'tadi.",
+   "Velosiped, avtobus va  avtomobil bir vaqtda": "Velosiped rostdan birinchi, lekin qolganlari birga ketolmaydi. Avtobus avtomobilning o'ng tomonida, avval u o'tadi."
+  },
+  "ru": {
+   "Автобус, автомобиль, велосипед": "Велосипед не последний, а первый: справа от него никого нет. Автобус ждёт его, а автомобиль ждёт автобус.",
+   "Автомобиль, автобус, велосипед": "Автомобиль не первый, а последний: справа от него автобус. Первым едет велосипед, справа от него никого нет.",
+   "Велосипед, автобус и автомобиль одновременно": "Велосипед и правда первый, но остальные вместе не едут. Автобус справа от автомобиля, сначала едет он."
+  }
+ },
+ "pd_4975": {
+  "uz": {
+   "Avtomobil haydovchisi": "Asosiy yo'l bu yerda buriladi, ikkalasi ham shu yo'lda. Velosipedchi avtomobilning o'ng tomonida, shuning uchun u birinchi."
+  },
+  "ru": {
+   "Водитель автомобиля": "Главная дорога здесь поворачивает, оба на ней. Велосипедист справа от автомобиля, поэтому он едет первым."
+  }
+ },
+ "pd_5233": {
+  "uz": {
+   "Faqat yengil avtomobilga": "Yengil avtomobil ikkinchi darajali yo'lda, u o'zi kutadi. Ko'k asosiy yo'l bo'ylab chapga burilyapti.",
+   "Faqat avtobusga": "Avtobus ham asosiy yo'lda, lekin ko'k uning o'ng tomonida. Shuning uchun avtobus ko'kka yo'l beradi, ko'k kutmaydi."
+  },
+  "ru": {
+   "Только легковому автомобилю": "Легковой на второстепенной дороге и сам ждёт. Синий поворачивает налево по главной дороге.",
+   "Только автобусу": "Автобус тоже на главной, но синий справа от него. Поэтому автобус уступает синему, а синий не ждёт."
+  }
+ },
+ "pd_5747": {
+  "uz": {
+   "Velosiped, qizil avtomobil, oq avtomobil": "Velosiped rostdan birinchi, lekin qizil ikkinchi emas: u chapga buriladi. Avval qarshidan to'g'riga ketayotgan oq o'tadi.",
+   "Qizil avtomobil, oq avtomobil, velosiped": "Velosiped oxirgi emas, birinchi: u asosiy yo'lda. Oq va qizil ikkinchi darajali yo'lda uni kutadi."
+  },
+  "ru": {
+   "Велосипед, красный автомобиль, белый автомобиль": "Велосипед и правда первый, но красный не второй: он поворачивает налево. Сначала едет встречный белый.",
+   "Красный автомобиль, белый автомобиль, велосипед": "Велосипед не последний, а первый: он на главной дороге. Белый и красный ждут его на второстепенной."
+  }
+ },
+ "pd_5774": {
+  "uz": {
+   "Yuk mashinasiga": "Yuk mashinasi yon yo'ldan chiqyapti, u o'zi kutadi. Qizilning oldidagi belgi uning asosiy yo'lda ekanini bildiradi.",
+   "Traktorga": "Traktor ham yon yo'ldan chiqyapti, u qizilni kutadi. Qizil asosiy yo'lda, hech kimga yo'l bermaydi."
+  },
+  "ru": {
+   "Грузовику": "Грузовик выезжает с второстепенной и сам ждёт. Знак перед красным означает, что он на главной дороге.",
+   "Трактору": "Трактор тоже выезжает с второстепенной и ждёт красного. Красный на главной и никому не уступает."
+  }
+ },
+ "pd_5814": {
+  "uz": {
+   "Ko‘k avtomobil": "Ko'k asfalt yo'lda, ya'ni asosiy yo'lda. Qizil qoplamasiz yo'ldan chiqyapti, shuning uchun yo'lni u beradi."
+  },
+  "ru": {
+   "Синий автомобиль": "Синий на асфальте, то есть на главной дороге. Красный выезжает с дороги без покрытия, поэтому уступает он."
+  }
+ },
+ "pd_5852": {
+  "uz": {
+   "Birinchi rasmda": "Bu to'g'ri, lekin yagona emas: ikkinchi rasmda sariqning oldida \"Yo'l bering\" belgisi bor. U ikkala rasmda ham yo'l beradi.",
+   "Ikkinchi rasmda": "Bu to'g'ri, lekin yagona emas: birinchi rasmda ikkalasi asosiy yo'lda, qizil esa o'ngda. Sariq u yerda ham yo'l beradi."
+  },
+  "ru": {
+   "На первом рисунке": "Это верно, но не всё: на втором рисунке перед жёлтым «Уступите дорогу». Он уступает на обоих рисунках.",
+   "На втором рисунке": "Это верно, но не всё: на первом рисунке оба на главной, а красный справа. Жёлтый уступает и там."
+  }
+ },
+ "pd_5888": {
+  "uz": {
+   "Ko‘k avtomobil": "Ko'k birinchi o'tadi: tor joydagi belgi unga qarshidagidan ustunlik beradi. Oxirgi bo'lib yon yo'ldagi qizil chiqadi.",
+   "O‘zaro kelishib o‘tadilar": "Kelishish shart emas: navbatni belgilar hal qiladi. Ko'k, keyin sariq, oxirida yon yo'ldan chiqayotgan qizil o'tadi.",
+   "Sariq avtomobil": "Sariq asosiy yo'lda, u ko'kdan keyin ikkinchi o'tadi. Oxirgi bo'lib yon yo'ldan chiqayotgan qizil ketadi."
+  },
+  "ru": {
+   "Синий автомобиль": "Синий едет первым: знак у сужения даёт ему преимущество перед встречным. Последним выезжает красный.",
+   "Проедут по взаимной договорённости": "Договариваться не нужно: очередь решают знаки. Синий, потом жёлтый, последним красный с боковой дороги.",
+   "Жёлтый автомобиль": "Жёлтый на главной дороге, он едет вторым после синего. Последним едет красный с боковой дороги."
+  }
+ },
+ "pd_6062": {
+  "uz": {
+   "Birinchi": "Birinchi bo'lib asosiy yo'ldagi 1-tramvay o'tadi: u mashinalardan ustun. Ko'k undan keyin yuradi.",
+   "Uchinchi": "Uchinchi bo'lib sariq o'tadi: ko'k uning o'ng tomonida. Ko'k faqat 1-tramvayni kutadi, shuning uchun ikkinchi.",
+   "Oxirgi": "Oxirida ikkinchi darajali yo'ldagilar o'tadi: 2-tramvay va qizil. Ko'k esa asosiy yo'lda, u ikkinchi."
+  },
+  "ru": {
+   "Первым": "Первым едет трамвай 1 на главной дороге: он главнее машин. Синий едет после него.",
+   "Третьим": "Третьим едет жёлтый: синий справа от него. Синий ждёт только трамвай 1, поэтому он второй.",
+   "Последним": "В конце едут те, кто на второстепенной: трамвай 2 и красный. А синий на главной дороге, он второй."
+  }
+ },
+ "pd_6080": {
+  "uz": {
+   "Velosiped, qizil avtomobil, oq avtomobil": "Velosiped rostdan birinchi, lekin qizil ikkinchi emas: u chapga buriladi. Avval qarshidan to'g'riga ketayotgan oq o'tadi.",
+   "Qizil avtomobil, velosiped, oq avtomobil": "Qizil birinchi emas, oxirgi: u ikkinchi darajali yo'lda va chapga buriladi. Birinchi bo'lib asosiy yo'ldagi velosiped o'tadi."
+  },
+  "ru": {
+   "Велосипед, красный автомобиль, белый автомобиль": "Велосипед и правда первый, но красный не второй: он поворачивает налево. Сначала едет встречный белый.",
+   "Красный автомобиль, велосипед, белый автомобиль": "Красный не первый, а последний: он на второстепенной и едет налево. Первым едет велосипед с главной."
+  }
+ },
+ "pd_6086": {
+  "uz": {
+   "Birinchi bo‘lib": "Birinchi bo'lib 1-tramvay o'tadi: u ham asosiy yo'lda va mashinalardan ustun. Qizil undan keyin yuradi.",
+   "Uchinchi bo‘lib": "Uchinchi bo'lib yashil o'tadi: qizil uning o'ng tomonida. Qizil faqat 1-tramvayni kutadi, shuning uchun ikkinchi."
+  },
+  "ru": {
+   "Первым": "Первым едет трамвай 1: он тоже на главной дороге и главнее машин. Красный едет после него.",
+   "Третьим": "Третьим едет зелёный: красный справа от него. Красный ждёт только трамвай 1, поэтому он второй."
+  }
+ },
+ "pd_6189": {
+  "uz": {
+   "Faqat oq avtomobilga": "Bu to'g'ri, lekin yagona emas: ko'k ham asfalt yo'lda. Tuproq yo'ldan chiqayotgan qora ikkalasini o'tkazadi.",
+   "Faqat ko‘k avtomobilga": "Bu to'g'ri, lekin yagona emas: oq ham asfalt yo'lda. Chapga burilayotgan qora ikkalasining yo'liga chiqadi.",
+   "Hech qaysi biriga": "Qora tuproq yo'ldan chiqyapti, asfalt yo'l esa unga nisbatan asosiy. Shuning uchun u ikkala avtomobilga yo'l beradi."
+  },
+  "ru": {
+   "Только белому автомобилю": "Это верно, но не всё: синий тоже на асфальте. Чёрный выезжает с грунтовой дороги и пропускает обоих.",
+   "Только синему автомобилю": "Это верно, но не всё: белый тоже на асфальте. Чёрный поворачивает налево и выезжает на путь обоих.",
+   "Ни одному": "Чёрный выезжает с грунтовой дороги, а асфальт по отношению к ней главный. Поэтому он уступает обоим."
+  }
+ },
+ "pd_2234": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil birinchi o'tadi: u asosiy yo'lda va qizilning o'ng tomonida. Uchinchi bo'lib ikkinchi darajali yo'ldagi ko'k yuradi.",
+   "Qizil avtomobil.": "Qizil ikkinchi o'tadi: u asosiy yo'lda, faqat o'ngidagi yashilni kutadi. Uchinchi bo'lib ko'k yuradi.",
+   "Sariq avtomobil.": "Sariq oxirgi o'tadi: ko'k uning o'ng tomonida. Ikkalasi ham ikkinchi darajali yo'lda, avval ko'k yuradi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный едет первым: он на главной и справа от красного. Третьим едет синий со второстепенной.",
+   "Красный автомобиль.": "Красный едет вторым: он на главной и ждёт только зелёного справа. Третьим едет синий.",
+   "Желтый автомобиль.": "Жёлтый едет последним: синий справа от него. Оба на второстепенной дороге, сначала едет синий."
+  }
+ },
+ "pd_2237": {
+  "uz": {
+   "Ko‘k, yashil, qizil": "Ko'k birinchi emas: uning oldida \"Yo'l bering\" belgisi bor. Avval asosiy yo'ldagi yashil, keyin qizil bilan ko'k birga o'tadi.",
+   "Ko‘k, yashil bilan bir vaqtda qizil": "Qizil yashil bilan birga ketmaydi: yashil uning o'ng tomonida, u kutadi. Ko'k esa qizil bilan birga, yashildan keyin o'tadi."
+  },
+  "ru": {
+   "Синий, зеленый, красный": "Синий не первый: перед ним знак «Уступите дорогу». Сначала зелёный с главной, потом красный и синий вместе.",
+   "Синий, красный одновременно с зеленым": "Красный не едет вместе с зелёным: тот справа, красный ждёт. После зелёного красный и синий едут вместе."
+  }
+ },
+ "pd_2240": {
+  "uz": {
+   "Ko‘k": "Ko'k birinchi o'tadi: u asosiy yo'lda va yashilning o'ng tomonida. Oxirgi bo'lib \"Yo'l bering\" belgisi oldidagi qizil ketadi.",
+   "Yashil": "Yashil ikkinchi o'tadi: u asosiy yo'lda, faqat o'ngidagi ko'kni kutadi. Qizil esa ikkinchi darajali yo'lda, u oxirgi."
+  },
+  "ru": {
+   "Синий автомобиль.": "Синий едет первым: он на главной и справа от зелёного. Последним едет красный, перед ним «Уступите дорогу».",
+   "Зелёный автомобиль.": "Зелёный едет вторым: он на главной и ждёт только синего справа. А красный на второстепенной, он последний."
+  }
+ },
+ "pd_2242": {
+  "uz": {
+   "Ko'k, qizil avtomobilni o'tkazib yuboradi, so'ng burilishni tugallaydi; yashil avtomobil.": "Ko'k qizilni kutmaydi: u asosiy yo'l bo'ylab burilyapti. Qizil ikkinchi darajali yo'lda, u eng oxirida o'tadi.",
+   "Qizil, ko'k, yashil avtomobillar.": "Qizilning oldida \"Yo'l bering\" belgisi bor, u birinchi emas, oxirgi. Avval asosiy yo'ldagi ko'k va yashil o'tadi.",
+   "Yashil, qizil, ko'k avtomobillar.": "Yashil birinchi emas: ko'k uning o'ng tomonida. Ikkalasi asosiy yo'lda, avval ko'k, keyin yashil, oxirida qizil o'tadi."
+  },
+  "ru": {
+   "Синий пропустит красный, а затем закончит поворот.": "Синий не ждёт красного: он поворачивает по главной дороге. Красный на второстепенной, он едет последним.",
+   "Красный, синий, зеленый автомобили.": "Перед красным знак «Уступите дорогу», он не первый, а последний. Сначала едут синий и зелёный с главной.",
+   "Зеленый, красный, синий автомобили.": "Зелёный не первый: синий справа от него. Оба на главной: сначала синий, потом зелёный, последним красный."
+  }
+ },
+ "pd_2246": {
+  "uz": {
+   "Qizil avtomobil.": "Qizil oxirgi o'tadi: uning oldida \"Yo'l bering\" belgisi bor. Ikkinchi bo'lib asosiy yo'ldagi yashil yuradi.",
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: u asosiy yo'lda va yashilning o'ng tomonida. Yashil uni o'tkazib, ikkinchi yuradi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Красный едет последним: перед ним знак «Уступите дорогу». Вторым едет зелёный с главной дороги.",
+   "Синий автомобиль.": "Синий едет первым: он на главной и справа от зелёного. Зелёный пропускает его и едет вторым."
+  }
+ },
+ "pd_2249": {
+  "uz": {
+   "Birinchi bo'lib.": "Birinchi bo'lib yashil o'tadi: u ham asosiy yo'lda va qizilning o'ng tomonida. Qizil uni kutib, ikkinchi yuradi.",
+   "Oxirgi bo'lib.": "Oxirgi bo'lib ko'k o'tadi: uning oldida \"Yo'l bering\" belgisi bor. Qizil esa asosiy yo'lda, u ikkinchi."
+  },
+  "ru": {
+   "Первым.": "Первым едет зелёный: он тоже на главной и справа от красного. Красный ждёт его и едет вторым.",
+   "Последним.": "Последним едет синий: перед ним знак «Уступите дорогу». А красный на главной дороге, он второй."
+  }
+ },
+ "pd_2252": {
+  "uz": {
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: u asosiy yo'lda va yashilning o'ng tomonida. Yashil uni o'tkazib, ikkinchi yuradi.",
+   "Qizil avtomobil.": "Qizil oxirgi o'tadi: u ikkinchi darajali yo'lda. Ikkinchi bo'lib asosiy yo'ldagi yashil yuradi."
+  },
+  "ru": {
+   "Синий автомобиль.": "Синий едет первым: он на главной и справа от зелёного. Зелёный пропускает его и едет вторым.",
+   "Красный автомобиль.": "Красный едет последним: он на второстепенной дороге. Вторым едет зелёный с главной."
+  }
+ },
+ "pd_2255": {
+  "uz": {
+   "Yashil avtomobil.": "Yashil ikkinchi darajali yo'lda, u asosiy yo'ldagi ko'k va qizilni kutadi. Ikkinchi bo'lib qizil o'tadi.",
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: u asosiy yo'lda va qizilning o'ng tomonida. Qizil uni o'tkazib, ikkinchi yuradi.",
+   "Sariq avtomobil.": "Sariqning oldida \"Yo'l bering\" belgisi bor, u asosiy yo'ldagilarni kutadi. Ikkinchi bo'lib qizil o'tadi."
+  },
+  "ru": {
+   "Зеленый автомобиль.": "Зелёный на второстепенной дороге, он ждёт синего и красного с главной. Вторым едет красный.",
+   "Синий автомобиль.": "Синий едет первым: он на главной и справа от красного. Красный пропускает его и едет вторым.",
+   "Желтый автомобиль.": "Перед жёлтым знак «Уступите дорогу», он ждёт машины на главной. Вторым едет красный."
+  }
+ },
+ "pd_2261": {
+  "uz": {
+   "1- va 2-tramvaylar ayni vaqtda yashil avtomobil bilan; qizil; ko'k avtomobil.": "2-tramvay birinchi navbatda ketolmaydi: u ikkinchi darajali yo'lda. Asosiy yo'ldagi qizil o'tgach, ko'k bilan birga yuradi."
+  },
+  "ru": {
+   "Трамваи 1 и 2 одновременно с зеленым автомобилем, красный автомобиль, синий автомобиль.": "Трамвай 2 не едет в первую очередь: он на второстепенной. Он едет вместе с синим после красного с главной."
+  }
+ },
+ "pd_2264": {
+  "uz": {
+   "Tramvay, qizil, so'ngra ko'k avtomobil.": "Tramvay birinchi emas: u ikkinchi darajali yo'lda. Avval asosiy yo'ldagi ko'k, keyin tramvay, oxirida qizil o'tadi.",
+   "Tramvay, ko'k avtomobil chorrahaga chiqadi, qizilga yo'l beradi, so'ngra burilishni tugallaydi.": "Ko'k qizilga ham, tramvayga ham yo'l bermaydi: u asosiy yo'lda. Shuning uchun birinchi bo'lib to'xtamasdan buriladi."
+  },
+  "ru": {
+   "Трамвай, красный, затем синий автомобиль.": "Трамвай не первый: он на второстепенной дороге. Сначала синий с главной, потом трамвай, последним красный.",
+   "Трамвай, синий автомобиль выедет на перекресток, пропустит красный и завершит поворот.": "Синий не уступает ни трамваю, ни красному: он на главной дороге. Поэтому он поворачивает первым без остановки."
+  }
+ },
+ "pd_2270": {
+  "uz": {
+   "Qizil avtomobil, tramvay, yashil, ko'k avtomobil.": "Qizil tramvaydan oldin yurmaydi: ikkalasi asosiy yo'lda, tramvay esa ustun. Avval tramvay, keyin qizil o'tadi.",
+   "Tramvay, qizil, ko'k, yashil avtomobillar.": "Ko'k yashildan oldin yurmaydi: yashil uning o'ng tomonida. Ikkalasi ikkinchi darajali yo'lda, avval yashil o'tadi."
+  },
+  "ru": {
+   "Красный автомобиль, трамвай, зеленый, синий автомобиль.": "Красный не едет раньше трамвая: оба на главной, а трамвай главнее. Сначала трамвай, потом красный.",
+   "Трамвай, красный, синий, зеленый автомобили.": "Синий не едет раньше зелёного: тот справа от него. Оба на второстепенной дороге, сначала едет зелёный."
+  }
+ },
+ "pd_2273": {
+  "uz": {
+   "Qizil avtomobil.": "Qizil uchinchi o'tadi: u tramvay bilan bitta yo'lda, tramvay esa undan ustun. Shuning uchun ikkinchi tramvay bo'ladi.",
+   "Ko'k avtomobil.": "Ko'k birinchi o'tadi: asosiy yo'l belgisi uning tomonida. Ikkinchi bo'lib tramvay, undan keyin qizil yuradi."
+  },
+  "ru": {
+   "Красный автомобиль.": "Красный едет третьим: он на одной дороге с трамваем, а трамвай главнее. Поэтому второй трамвай.",
+   "Синий автомобиль.": "Синий едет первым: знак главной дороги на его стороне. Вторым едет трамвай, после него красный."
+  }
+ },
+ "pd_2276": {
+  "uz": {
+   "Tramvay, avtomobil, mototsikl.": "Tramvayning oldida \"Yo'l bering\" belgisi bor, u birinchi emas, oxirgi. Asosiy yo'lda avval mototsikl, keyin avtomobil o'tadi.",
+   "Tramvay, mototsikl, avtomobil.": "Mototsikl avtomobildan oldin degani to'g'ri, lekin tramvay ikkinchi darajali yo'lda. U ikkalasidan keyin o'tadi."
+  },
+  "ru": {
+   "Трамвай, автомобиль, мотоцикл.": "Перед трамваем знак «Уступите дорогу», он не первый, а последний. Сначала мотоцикл, потом автомобиль.",
+   "Трамвай, мотоцикл, автомобиль.": "Мотоцикл раньше автомобиля, это верно, но трамвай на второстепенной дороге. Он едет после них обоих."
+  }
+ },
+ "pd_2279": {
+  "uz": {
+   "2-tramvay ayni vaqtda 1-tramvay bilan, ko'k avtomobil ayni vaqtda qizil bilan.": "1-tramvay ikkinchi darajali yo'lda, u 2-tramvay bilan birga ketmaydi. Asosiy yo'ldagi ko'k ham undan oldin o'tadi."
+  },
+  "ru": {
+   "Трамвай 2 одновременно с трамваем 1, синий автомобиль одновременно с красным.": "Трамвай 1 на второстепенной дороге, он не едет вместе с трамваем 2. Синий с главной тоже едет раньше него."
+  }
+ },
+ "pd_4445": {
+  "uz": {
+   "Faqat avtobusga": "Avtobus ham asosiy yo'lda, lekin siz uning o'ng tomonidasiz. Shuning uchun avtobus sizga yo'l beradi.",
+   "Faqat yengil avtomobilga": "Yengil avtomobil ikkinchi darajali yo'lda, u sizni kutadi. Siz asosiy yo'l bo'ylab chapga burilyapsiz."
+  },
+  "ru": {
+   "Только автобусу": "Автобус тоже на главной дороге, но вы справа от него. Поэтому автобус уступает вам.",
+   "Только легковому автомобилю": "Легковой на второстепенной дороге, он ждёт вас. Вы поворачиваете налево по главной дороге."
+  }
+ },
+ "pd_4459": {
+  "uz": {
+   "Hech kimga": "Asosiy yo'lda bo'lish yetarli emas: ko'k ham shu yo'lda va avtobusning o'ng tomonida. Avtobus unga yo'l beradi.",
+   "Qizil avtomobil": "Qizil ikkinchi darajali yo'lda, u avtobusni o'zi kutadi. Avtobus o'ng tomonidagi ko'kka yo'l beradi."
+  },
+  "ru": {
+   "Никому": "Быть на главной дороге мало: синий тоже на ней и справа от автобуса. Автобус уступает ему.",
+   "Красному автомобилю": "Красный на второстепенной дороге и сам ждёт автобус. Автобус уступает синему справа."
+  }
+ },
+ "pd_4465": {
+  "uz": {
+   "Birinchi bo‘lib": "Birinchi bo'lib asosiy yo'ldagi tramvay o'tadi. Ko'k ikkinchi darajali yo'lda, ustiga o'ngidagi yashilni ham kutadi.",
+   "Ikkinchi bo‘lib": "Ikkinchi bo'lib asosiy yo'ldagi qizil o'tadi. Ko'k ikkinchi darajali yo'lda va yashilni ham kutadi, u oxirgi."
+  },
+  "ru": {
+   "Первым": "Первым едет трамвай на главной дороге. Синий на второстепенной, к тому же он ждёт зелёного справа.",
+   "Вторым": "Вторым едет красный на главной дороге. Синий на второстепенной и ждёт ещё зелёного, он последний."
+  }
+ },
+ "pd_4474": {
+  "uz": {
+   "Uchinchi bo‘lib": "Uchinchi bo'lib ko'k o'tadi: u sariqning o'ng tomonida. Ikkalasi ikkinchi darajali yo'lda, sariq oxirida qoladi.",
+   "Ikkinchi bo‘lib": "Ikkinchi bo'lib asosiy yo'ldagi qizil o'tadi. Sariqning oldida to'xtash belgisi bor, u hammani o'tkazadi."
+  },
+  "ru": {
+   "Третьим": "Третьим едет синий: он справа от жёлтого. Оба на второстепенной дороге, жёлтый остаётся последним.",
+   "Вторым": "Вторым едет красный на главной дороге. Перед жёлтым знак «Стоп», он пропускает всех."
+  }
+ },
+ "pd_4480": {
+  "uz": {
+   "Tramvay": "Tramvay oxirgi o'tadi: u ikkinchi darajali yo'lda. Asosiy yo'ldagi mototsikl va avtomobil undan oldin yuradi.",
+   "Mototsikl": "Mototsikl birinchi o'tadi: u asosiy yo'lda va avtomobilning o'ng tomonida. Avtomobil undan keyin, ikkinchi yuradi."
+  },
+  "ru": {
+   "Трамвай": "Трамвай едет последним: он на второстепенной дороге. Мотоцикл и автомобиль с главной едут раньше.",
+   "Мотоцикл": "Мотоцикл едет первым: он на главной и справа от автомобиля. Автомобиль едет после него, вторым."
+  }
+ },
+ "pd_4486": {
+  "uz": {
+   "Ko‘k avtomobil": "Ko'k ikkinchi darajali yo'lda, u oxirgi o'tadi. Uchinchi bo'lib asosiy yo'ldagi qizil yuradi.",
+   "Yashil avtomobil": "Yashil ikkinchi o'tadi: u asosiy yo'lda va qizilning o'ng tomonida. Qizil uni kutib, uchinchi yuradi."
+  },
+  "ru": {
+   "Синий автомобиль": "Синий на второстепенной дороге, он едет последним. Третьим едет красный с главной.",
+   "Зеленый автомобиль": "Зелёный едет вторым: он на главной и справа от красного. Красный ждёт его и едет третьим."
+  }
+ },
+ "pd_4984": {
+  "uz": {
+   "Birinchi bo‘lib": "Birinchi bo'lib yalt-yalt mayoqchasi yoqilgan xizmat mashinasi o'tadi. Ko'k ikkinchi darajali yo'lda, u oxirgi.",
+   "Ikkinchi bo‘lib": "Ikkinchi bo'lib asosiy yo'ldagi yashil o'tadi: u qizilning o'ng tomonida. Ko'k esa hammadan keyin yuradi.",
+   "Uchinchi bo‘lib": "Uchinchi bo'lib asosiy yo'ldagi qizil o'tadi. Ko'k ikkinchi darajali yo'lda, u qizilni ham kutib, oxirgi bo'ladi."
+  },
+  "ru": {
+   "Первым": "Первым едет служебная машина с включённым маячком. Синий на второстепенной дороге, он последний.",
+   "Вторым": "Вторым едет зелёный на главной: он справа от красного. А синий едет после всех.",
+   "Третьим": "Третьим едет красный на главной дороге. Синий на второстепенной, он ждёт и его и едет последним."
+  }
+ },
+ "pd_5636": {
+  "uz": {
+   "Mikroavtobusga": "Mikroavtobus ham ikkinchi darajali yo'lda, siz esa uning o'ng tomonidasiz. U sizni kutadi, siz faqat traktorni kutasiz.",
+   "Ikkala transportga": "Traktorga yo'l berish to'g'ri, mikroavtobusga esa shart emas. Siz uning o'ng tomonidasiz, u o'zi kutadi.",
+   "Birinchi o‘tish huquqiga egaman": "Oldingizda \"Yo'l bering\" belgisi bor, siz birinchi emassiz. Avval asosiy yo'ldagi traktorni o'tkazasiz."
+  },
+  "ru": {
+   "Микроавтобусу": "Микроавтобус тоже на второстепенной дороге, а вы справа от него. Он ждёт вас, а вы ждёте только трактор.",
+   "Обоим транспортным средствам": "Трактору уступить верно, а микроавтобусу не нужно. Вы справа от него, он ждёт сам.",
+   "Я имею право проезда первым": "Перед вами знак «Уступите дорогу», вы не первые. Сначала пропускаете трактор на главной дороге."
+  }
+ },
+ "pd_631": {
+  "uz": {
+   "A": "Uchburchak faqat ogohlantiradi: oldinda ikki tomonlama harakat boshlanadi. Navbatni ikki strelkali qizil hoshiyali doira belgilaydi.",
+   "C": "Sariq romb asosiy yo'lni bildiradi, u chorrahada ustunlik beradi. Ro'paradagilar ustunligini B belgi bildiradi.",
+   "D": "Bu belgining ma'nosi teskari: ko'k kvadratda ustunlik sizda bo'ladi, ro'paradagilar kutadi.",
+   "E": "Bu belgi tasmalar bo'yicha harakat yo'nalishini ko'rsatadi. Tor joydagi navbat haqida u hech narsa demaydi."
+  },
+  "ru": {
+   "A": "Треугольник только предупреждает: впереди начинается двустороннее движение. Очерёдность задаёт круг с красной каймой и двумя стрелками.",
+   "C": "Жёлтый ромб обозначает главную дорогу, он даёт преимущество на перекрёстке. Преимущество встречных обозначает знак B.",
+   "D": "У этого знака обратный смысл: синий квадрат даёт преимущество вам, а встречные ждут.",
+   "E": "Этот знак показывает направление движения по полосам. Об очерёдности в узком месте он ничего не говорит."
+  }
+ },
+ "pd_637": {
+  "uz": {
+   "Avtobus haydovchisi.": "Avtobus tomonida qizil hoshiyali belgi turibdi, u ro'paradagiga yo'l berishni buyuradi. Birinchi yuk avtomobili o'tadi."
+  },
+  "ru": {
+   "Водитель автобуса.": "Со стороны автобуса стоит знак с красной каймой, он обязывает уступить встречному. Первым едет грузовик."
+  }
+ },
+ "pd_6262": {
+  "uz": {
+   "Har ikkisida ruxsat etiladi": "Ikkinchi rasmda ko'k doiradagi strelka faqat o'ngga yurishni buyuradi. Shuning uchun u yerda qayrilib bo'lmaydi.",
+   "Har ikkisida taqiqlanadi": "Birinchi rasmdagi ko'k belgi kesib o'tiladigan yo'l bir tomonlama ekanini aytadi, xolos. U qayrilishni taqiqlamaydi.",
+   "Ikkinchi rasmda": "Aynan ikkinchi rasmda qayrilib bo'lmaydi: ko'k doiradagi strelka faqat o'ngga yurishni buyuradi."
+  },
+  "ru": {
+   "На обоих разрешён": "На втором рисунке стрелка в синем круге предписывает движение только направо. Поэтому развернуться там нельзя.",
+   "На обоих запрещён": "Синий знак на первом рисунке лишь сообщает, что пересекаемая дорога односторонняя. Разворот он не запрещает.",
+   "На втором рисунке": "Как раз на втором рисунке разворот закрыт: стрелка в синем круге предписывает движение только направо."
+  }
+ },
+ "pd_4679": {
+  "uz": {
+   "Ro‘paradan kelayotgan transport vositalariga nisbatan birinchi o‘tish huquqini beradi": "Birinchi o'tish huquqini ko'k kvadratdagi strelkalar beradi. Qizil hoshiyali doirada esa siz ro'paradagiga yo'l berasiz.",
+   "Bir tomonlama harakatli yo‘l qatnov qismi tamom bo‘lganligini bildiradi": "Bu belgi yo'lning bir tomonlama qismi haqida emas. U tor joyda ro'paradagiga yo'l berishni talab qiladi."
+  },
+  "ru": {
+   "Предоставляет преимущество перед встречными транспортными средствами": "Право проехать первым дают стрелки в синем квадрате. Круг с красной каймой обязывает вас уступить встречным.",
+   "Обозначает конец участка дороги с односторонним движением": "Этот знак не про одностороннее движение. Он требует уступить встречным в узком месте."
+  }
+ },
+ "pd_1423": {
+  "uz": {
+   "1": "Bu uchburchakda qalin chiziq siz ketayotgan asosiy yo'l. Kesishadigan yo'ldagilar sizga yo'l beradi.",
+   "2": "Bu belgi oldinda svetofor borligidan ogohlantiradi, xolos. Yo'l berishni teskari uchburchak talab qiladi.",
+   "4": "Undov belgisi boshqa xavf-xatarlardan ogohlantiradi. U kimga yo'l berishni aytmaydi.",
+   "5": "Bu belgi ham yo'l berishni buyuradi, lekin faqat ro'paradan kelayotganga. Savol esa kesishadigan yo'l haqida."
+  },
+  "ru": {
+   "1": "Толстая линия в этом треугольнике и есть ваша главная дорога. Уступают вам те, кто на пересекаемой дороге.",
+   "2": "Этот знак лишь предупреждает о светофоре впереди. Уступить дорогу требует перевёрнутый треугольник.",
+   "4": "Восклицательный знак предупреждает о прочих опасностях. Кому уступать, он не говорит.",
+   "5": "Этот знак тоже требует уступить, но только встречным. А вопрос о пересекаемой дороге."
+  }
+ },
+ "pd_619": {
+  "uz": {
+   "Kesishadigan yo‘lda transport vositalari bo‘lmasa chorrahadan to‘xtamay o‘tishi": "Bu belgi oldida yo'l bo'm-bo'sh bo'lsa ham to'xtash shart. To'xtamay o'tish teskari uchburchak oldida mumkin.",
+   "Chorrahadan o‘tishda, ayniqsa, xushyor bo‘lishi": "Hushyor bo'lishning o'zi yetmaydi. Belgi to'xtash chizig'i oldida, u bo'lmasa, yo'l chetida to'liq to'xtashni talab qiladi."
+  },
+  "ru": {
+   "Если на перекрестке на месте пересечения нет транспортных средств, должен проехать без остановки": "Перед этим знаком останавливаются, даже если дорога пуста. Без остановки можно проехать у перевёрнутого треугольника.",
+   "Должен быть осторожным при проезде через перекресток": "Одной осторожности мало. Знак требует полной остановки у стоп-линии, а если её нет, у края пересекаемой дороги."
+  }
+ },
+ "pd_4046": {
+  "uz": {
+   "\"B\" va \"C\"": "Bu yozuvlar ro'paradagi mashinaga aloqador emas. Ro'paradagiga yo'l berishni ikki strelkali doira talab qiladi.",
+   "\"D\"": "Teskari uchburchakda kesib o'tiladigan yo'ldagilarga yo'l berasiz. Savol esa ro'paradan kelayotganlar haqida.",
+   "\"A\" va \"D\"": "A to'g'ri, D esa yo'q: teskari uchburchak chorrahada, kesib o'tiladigan yo'ldagilar uchun ishlaydi.",
+   "\"B\"": "Qizil sakkizburchak to'xtashni va kesib o'tiladigan yo'ldagilarga yo'l berishni talab qiladi. Ro'paradagilar uchun A belgi bor."
+  },
+  "ru": {
+   "\"B\" и \"C\"": "Эти знаки не относятся к встречным машинам. Уступить встречному требует круг с двумя стрелками.",
+   "\"D\"": "Перевёрнутый треугольник требует уступить тем, кто на пересекаемой дороге. А вопрос о встречных.",
+   "\"A\" и \"D\"": "A подходит, а D нет: перевёрнутый треугольник действует на перекрёстке, для пересекаемой дороги.",
+   "\"B\"": "Красный восьмиугольник требует остановиться и уступить тем, кто на пересекаемой дороге. Для встречных есть знак A."
+  }
+ },
+ "pd_610": {
+  "uz": {
+   "Kesishadigan yo'l bo'ylab harakat qilayotgan mexanik transport vositalariga yo'l beradi.": "Faqat mexanik transport emas, har qanday transportga yo'l berasiz. Velosiped ham, ot-arava ham transport vositasi."
+  },
+  "ru": {
+   "Уступил дорогу механическим транспортным средствам, движущимся по пересекаемой дороге.": "Уступать нужно не только механическим, а любым транспортным средствам. Велосипед и гужевая повозка тоже считаются."
+  }
+ },
+ "pd_613": {
+  "uz": {
+   "1": "Bu qo'shimcha lavha, u belgining qaysi tomonlarga ta'sir qilishini ko'rsatadi. O'zi yo'l berishni buyurmaydi.",
+   "2": "Bu belgida qalin chiziq asosiy yo'l, unda siz ketyapsiz. Shuning uchun kesishadigan yo'ldagilar sizga yo'l beradi.",
+   "3": "Bu belgi tor joyda ro'paradan kelayotganga yo'l berishni buyuradi. Kesishadigan yo'l uchun teskari uchburchak qo'yiladi.",
+   "5": "Bu belgi to'la vazni 8 tonnadan ortiq yuk avtomobillariga yo'lni yopadi. Yo'l berishga uning aloqasi yo'q."
+  },
+  "ru": {
+   "1": "Это табличка, она показывает, в какие стороны действует знак. Сама она уступать не обязывает.",
+   "2": "Толстая линия на этом знаке обозначает главную дорогу, по ней едете вы. Уступают вам, а не вы.",
+   "3": "Этот знак обязывает уступить встречным в узком месте. Для пересекаемой дороги ставят перевёрнутый треугольник.",
+   "5": "Этот знак закрывает путь грузовикам с полной массой более 8 тонн. К уступке дороги он не относится."
+  }
+ },
+ "pd_640": {
+  "uz": {
+   "Traktor haydovchisi.": "Traktor oldida ko'k belgi turibdi, u tor joyda ustunlik beradi. Shuning uchun traktor o'tadi, avtobus kutadi."
+  },
+  "ru": {
+   "Водитель трактора.": "Перед трактором стоит синий знак, он даёт преимущество в узком месте. Поэтому трактор едет, а автобус ждёт."
+  }
+ },
+ "pd_622": {
+  "uz": {
+   "Faqat A": "Bu belgi oldida to'xtash har doim ham shart emas. Ro'para bo'sh bo'lsa, to'xtamay o'tasiz.",
+   "B va C": "B to'g'ri, C esa oq lavha: u to'xtash chizig'i joyini ko'rsatadi. Uning oldida faqat taqiqlovchi ishorada to'xtaysiz.",
+   "Barchasi": "Ikki strelkali doira va teskari uchburchak yo'l berishni talab qiladi, to'xtashni emas. Har safar faqat B belgida to'xtaysiz."
+  },
+  "ru": {
+   "Только A.": "Перед этим знаком останавливаться нужно не всегда. Если встречных нет, проезжаете без остановки.",
+   "B и C.": "B подходит, а C это белая табличка, она отмечает место стоп-линии. Там останавливаются только на запрещающий сигнал.",
+   "Все.": "Круг со стрелками и перевёрнутый треугольник требуют уступить, а не остановиться. Всегда останавливает только B."
+  }
+ },
+ "pd_4054": {
+  "uz": {
+   "Faqat B": "Teskari uchburchak ustunlik bermaydi, aksincha, sizdan yo'l berishni talab qiladi. Tor joyda ustunlikni ko'k kvadrat beradi.",
+   "A va B": "Sariq romb chorrahada ustunlik beradi, tor joyda emas. Teskari uchburchak esa yo'l berishni talab qiladi.",
+   "Faqat C": "Bu belgida ustunlik ro'paradagida, siz kutasiz. Siz tomondagi strelka qizil ekaniga qarang."
+  },
+  "ru": {
+   "Только В": "Перевёрнутый треугольник не даёт преимущества, а требует уступить. В узком месте преимущество даёт синий квадрат.",
+   "А и В": "Жёлтый ромб даёт преимущество на перекрёстке, а не в узком месте. Перевёрнутый треугольник требует уступить.",
+   "Только С": "По этому знаку преимущество у встречного, а вы ждёте. Обратите внимание: стрелка с вашей стороны красная."
+  }
+ },
+ "pd_4055": {
+  "uz": {
+   "A": "Bu belgi faqat ro'paradan kelayotganga yo'l berishni buyuradi. Kesib o'tilayotgan yo'l haqida B va D belgilar aytadi.",
+   "B": "Bu to'g'ri, lekin yagona emas. Teskari uchburchak ham kesib o'tilayotgan yo'ldagilarga yo'l berishni talab qiladi.",
+   "C": "Bu lavha to'xtash chizig'i joyini ko'rsatadi, xolos. Yo'l berishni B va D belgilar talab qiladi.",
+   "D": "Bu to'g'ri, lekin yagona emas. Qizil sakkizburchakda ham to'xtab, kesib o'tilayotgan yo'ldagilarga yo'l berasiz."
+  },
+  "ru": {
+   "A": "Этот знак обязывает уступить только встречным. О пересекаемой дороге говорят знаки B и D.",
+   "B": "Это верно, но не всё. Перевёрнутый треугольник тоже требует уступить тем, кто на пересекаемой дороге.",
+   "C": "Эта табличка лишь отмечает место стоп-линии. Уступить дорогу требуют знаки B и D.",
+   "D": "Это верно, но не всё. У красного восьмиугольника вы тоже останавливаетесь и уступаете пересекаемой дороге."
+  }
+ },
+ "pd_4057": {
+  "uz": {
+   "2": "Bu belgida ingichka chiziq faqat chapdan qo'shiladi, bu tutashuv. Kesishuvda u qalin chiziqni ikki tomonga kesib o'tadi.",
+   "3": "Teskari uchburchak sizning o'zingiz ikkinchi darajali yo'lda ekaningizni bildiradi. Savolda esa siz asosiy yo'ldasiz.",
+   "4": "Bu belgi ikki tomonlama harakat boshlanishidan ogohlantiradi. Yo'llar kesishuvi haqida emas.",
+   "5": "Krestning ikkala chizig'i bir xil qalinlikda, demak, yo'llar teng. Ikkinchi darajali yo'l ingichka chiziq bilan ko'rsatiladi."
+  },
+  "ru": {
+   "2": "Здесь тонкая линия подходит только слева, это примыкание. При пересечении она проходит в обе стороны.",
+   "3": "Перевёрнутый треугольник означает, что на второстепенной дороге вы сами. А в вопросе вы на главной.",
+   "4": "Этот знак предупреждает о начале двустороннего движения. К пересечению дорог он не относится.",
+   "5": "Обе линии креста одной толщины, значит, дороги равнозначные. Второстепенную дорогу показывают тонкой линией."
+  }
+ },
+ "pd_4069": {
+  "uz": {
+   "1": "Bu kesishuv belgisi: ingichka chiziq qalin chiziqni ikki tomonga kesib o'tgan. Tutashuvda u faqat bir tomonda bo'ladi.",
+   "3": "Teskari uchburchak yo'l berishni talab qiladi. U yon yo'l qo'shilishini ko'rsatmaydi.",
+   "4": "Ikki strelka ikki tomonlama harakat boshlanishini bildiradi. Tutashuvda qalin chiziqqa ingichka chiziq qo'shiladi.",
+   "5": "Krest teng yo'llar kesishuvini bildiradi. Tutashuvda ingichka chiziq qalin chiziqqa bir tomondan qo'shiladi."
+  },
+  "ru": {
+   "1": "Это знак пересечения: тонкая линия проходит в обе стороны. При примыкании она только с одной стороны.",
+   "3": "Перевёрнутый треугольник требует уступить дорогу. Примыкание боковой дороги он не показывает.",
+   "4": "Две стрелки означают начало двустороннего движения. При примыкании к толстой линии подходит тонкая.",
+   "5": "Крест обозначает пересечение равнозначных дорог. При примыкании тонкая линия подходит к толстой с одной стороны."
+  }
+ },
+ "pd_4082": {
+  "uz": {
+   "Faqat A": "Bu belgi ro'paradagiga yo'l berishni talab qiladi, to'xtashni emas. Ro'para bo'sh bo'lsa, to'xtamay o'tasiz.",
+   "B va C": "B to'g'ri, C esa yo'q. Oq lavha svetofor yoki tartibga soluvchi bor joyda to'xtash chizig'ini ko'rsatadi.",
+   "Hammasi": "A ro'paradagiga yo'l berish haqida, C esa to'xtash chizig'i lavhasi. Albatta to'xtashni faqat B talab qiladi."
+  },
+  "ru": {
+   "Только А": "Этот знак требует уступить встречным, а не остановиться. Если встречных нет, проезжаете без остановки.",
+   "B и C": "B подходит, а C нет. Белая табличка отмечает стоп-линию там, где есть светофор или регулировщик.",
+   "Все": "A говорит об уступке встречным, C это табличка стоп-линии. Обязательной остановки требует только B."
+  }
+ },
+ "pd_5513": {
+  "uz": {
+   "Yengil avtomobil": "Sariq avtomobil to'xtash chizig'iga yetmay, ancha orqada to'xtagan. Chiziq bor joyda aynan uning oldida to'xtaladi.",
+   "Yuk avtomobil": "Yuk avtomobilining old qismi to'xtash chizig'idan o'tib ketgan. Mashina chiziqdan o'tmay to'xtashi kerak edi.",
+   "Har ikkisi ham buzmadi": "Biri chiziqdan o'tib ketgan, ikkinchisi unga yetmasdan to'xtagan. Shuning uchun ikkalasi ham talabni buzgan."
+  },
+  "ru": {
+   "Легковой автомобиль": "Жёлтый автомобиль встал далеко от стоп-линии. Если линия есть, останавливаются прямо перед ней.",
+   "Грузовой автомобиль": "Передняя часть грузовика выехала за стоп-линию. Остановиться нужно было, не пересекая её.",
+   "Оба не нарушали": "Один выехал за линию, другой не доехал до неё. Поэтому требование нарушили оба."
+  }
+ },
+ "pd_5627": {
+  "uz": {
+   "Birinchi o‘tish huquqiga egaman": "O'ngdagi qizil hoshiyali belgida siz tomondagi strelka qizil, demak, siz kutasiz. Ustunlik ko'k kvadrat belgida bo'lardi."
+  },
+  "ru": {
+   "У меня есть право первоочередного проезда": "На знаке с красной каймой справа ваша стрелка красная, значит, ждёте вы. Преимущество дал бы синий квадрат."
+  }
+ },
+ "pd_5666": {
+  "uz": {
+   "Faqat 1-rasmda": "1-rasmda to'g'ri, lekin 2-rasmda ham xato yo'q. U yerda chiziq bor va mashina aynan uning oldida to'xtagan.",
+   "Faqat 2-rasmda": "2-rasmda to'g'ri, lekin 1-rasmda ham xato yo'q. U yerda chiziq yo'q, mashina kesib o'tiladigan yo'l chetida to'xtagan."
+  },
+  "ru": {
+   "Только на изображении 1": "На рисунке 1 верно, но и на рисунке 2 ошибки нет. Там есть линия, и машина стоит прямо перед ней.",
+   "Только на изображении 2": "На рисунке 2 верно, но и на рисунке 1 ошибки нет. Линии там нет, машина встала у края пересекаемой дороги."
+  }
+ },
+ "pd_5699": {
+  "uz": {
+   "Faqat yuqori chapdagi rasmda": "Bu to'g'ri, lekin yagona emas. O'ngdagi rasmda ham uchburchakdagi qalin chiziq asosiy yo'lni bildiradi.",
+   "Faqat yuqori o‘ngdagi rasmda": "Bu to'g'ri, lekin yagona emas. Chapdagi rasmda avtomagistral belgisi bor, u ham asosiy yo'l.",
+   "Barcha rasmlarda": "Pastdagi rasmda faqat bir tomonlama harakat belgisi bor. Bir tomonlama yo'l degani asosiy yo'l degani emas."
+  },
+  "ru": {
+   "Только на левом верхнем рисунке": "Это верно, но не всё. На правом рисунке толстая линия в треугольнике тоже обозначает главную дорогу.",
+   "Только на правом верхнем рисунке": "Это верно, но не всё. На левом рисунке знак автомагистрали, это тоже главная дорога.",
+   "На всех рисунках": "На нижнем рисунке только знак одностороннего движения. Одностороннее движение ещё не делает дорогу главной."
+  }
+ },
+ "pd_5808": {
+  "uz": {
+   "Yo‘q": "Oldingi mashina orqasida to'xtash hisobga kirmaydi. Chiziqqa yetganda sariq avtomobil o'zi yana to'xtashi kerak."
+  },
+  "ru": {
+   "Нет": "Остановка позади другой машины не считается. Подъехав к линии, жёлтый автомобиль должен остановиться сам."
+  }
+ },
+ "pd_6090": {
+  "uz": {
+   "Faqat 2-rasmda": "Bu to'g'ri, lekin yagona emas. 1-rasmda ham mashina to'xtash chizig'i oldida to'g'ri to'xtagan.",
+   "Faqat 1-rasmda": "Bu to'g'ri, lekin yagona emas. 2-rasmda chiziq yo'q, shuning uchun mashina yo'l chetida to'g'ri to'xtagan."
+  },
+  "ru": {
+   "Только на рисунке 2": "Это верно, но не всё. На рисунке 1 машина тоже правильно остановилась перед стоп-линией.",
+   "Только на рисунке 1": "Это верно, но не всё. На рисунке 2 линии нет, поэтому машина правильно встала у края дороги."
+  }
+ },
+ "pd_5639": {
+  "uz": {
+   "Avtobusga yo‘l beraman": "Oldingizda sariq romb bor, siz asosiy yo'ldasiz. Avtobus ikkinchi darajali yo'ldan chiqyapti, u sizni kutadi."
+  },
+  "ru": {
+   "Я уступаю дорогу автобусу": "Перед вами жёлтый ромб, вы на главной дороге. Автобус выезжает с второстепенной, он ждёт вас."
+  }
+ },
+ "pd_1007": {
+  "uz": {
+   "Qizilga": "Qizil avtomobilda nogironlik taniqlik belgisi yo'q. Lavha esa faqat shunday belgili mashinaga to'xtashga ruxsat beradi.",
+   "Ikkala avtomobilga": "Ruxsat faqat sariq avtomobilga tegishli, unda nogironlik taniqlik belgisi bor. Qizilga to'xtash taqiqlanadi.",
+   "Hech qaysi biriga": "Taqiq ostidagi lavha nogiron haydovchilarga istisno qiladi. Sariq avtomobilda shunday taniqlik belgisi bor, u to'xtay oladi."
+  },
+  "ru": {
+   "Красному": "На красном автомобиле нет знака «Инвалид». А табличка разрешает остановку только машинам с таким знаком.",
+   "Обоим автомобилям": "Разрешение касается только жёлтого автомобиля, на нём есть знак «Инвалид». Красному остановка запрещена.",
+   "Ни одному": "Табличка под знаком делает исключение для водителей-инвалидов. На жёлтом автомобиле такой знак есть, ему можно."
+  }
+ },
+ "pd_707": {
+  "uz": {
+   "A.": "Yuk mashinasi tagidagi 10 metr uzunlikni cheklaydi. Oraliq masofa belgisida ikkita mashina chizilgan bo'ladi.",
+   "B.": "Raqamning ikki yonidagi uchburchaklar kenglikni bildiradi. Oraliq masofa belgisida ikkita mashina chizilgan bo'ladi.",
+   "D.": "Bu qo'shimcha lavha, u belgi qancha masofada amal qilishini ko'rsatadi. Mashinalar oralig'ini cheklamaydi."
+  },
+  "ru": {
+   "A.": "10 метров под грузовиком ограничивают длину. На знаке дистанции нарисованы две машины.",
+   "B.": "Треугольники по бокам от числа обозначают ширину. На знаке дистанции нарисованы две машины.",
+   "D.": "Это табличка, она показывает, на каком протяжении действует знак. Дистанцию между машинами она не ограничивает."
+  }
+ },
+ "pd_682": {
+  "uz": {
+   "Belgida ko'rsatilgandan ortiq yuk ko'taruvchi yuk avtomobillari va transport vositalari tarkibi (tirkamali yuk avtomobillari)ning harakat qilishi taqiqlanadi": "Yuk ko'tarish quvvati emas, mashinaning hozirgi haqiqiy vazni hisobga olinadi. Belgi yuk avtomobillari bilan ham cheklanmaydi."
+  },
+  "ru": {
+   "Запрещается движение грузовых автомобилей и составов транспортных средств (грузовых автомобилей с прицепами) с грузоподъемностью больше указанной на знаке": "Считают не грузоподъёмность, а фактическую массу в данный момент. И касается знак не только грузовиков."
+  }
+ },
+ "pd_716": {
+  "uz": {
+   "A": "To'g'riga yurish mumkin, lekin yagona emas. Belgi faqat birinchi kesishmaga tegishli, narigi o'ng yo'lga ham buriladi.",
+   "B": "B yo'nalishi ochiq, lekin yagona emas. To'g'riga, ya'ni A bo'yicha ham yurish mumkin.",
+   "C": "Aynan shu burilishni belgi taqiqlaydi. U o'zidan keyingi birinchi kesishmaga tegishli.",
+   "A va С": "A ochiq, C esa yopiq: burilish taqiqi birinchi kesishmaga tegishli. O'ngga faqat B bo'yicha buriladi."
+  },
+  "ru": {
+   "А": "Прямо можно, но это не всё. Знак действует только на первое пересечение, во второй проезд направо тоже можно.",
+   "В": "Направление B открыто, но это не всё. Прямо, то есть по A, тоже можно.",
+   "С": "Именно этот поворот знак и запрещает. Он действует на первое пересечение после себя.",
+   "А и С": "A открыто, а C закрыто: запрет поворота действует на первое пересечение. Направо можно только по B."
+  }
+ },
+ "pd_643": {
+  "uz": {
+   "Faqat to‘g‘riga": "Chorrahaning narigi tomonida \"Kirish taqiqlangan\" belgisi turibdi, u to'g'riga yo'lni yopadi. Faqat chapga buriladi.",
+   "Faqat o‘ngga": "O'ngdagi yo'lga chorrahaning narigi tomonidan o'tib boriladi, u yer esa belgi bilan yopilgan. Faqat chapga buriladi.",
+   "To‘g‘riga va o‘ngga": "Narigi tomonda \"Kirish taqiqlangan\" belgisi bor. U to'g'riga ham, undan keyin o'ngga ham yo'lni yopadi."
+  },
+  "ru": {
+   "Только прямо": "За перекрёстком стоит знак «Въезд запрещён», он закрывает путь прямо. Остаётся только поворот налево.",
+   "Только направо": "К проезду направо попадают через дальнюю сторону перекрёстка, а она закрыта знаком. Остаётся только налево.",
+   "Прямо и направо": "На дальней стороне стоит знак «Въезд запрещён». Он закрывает путь и прямо, и дальше направо."
+  }
+ },
+ "pd_953": {
+  "uz": {
+   "Taqiqlanadi.": "Belgida qizil yuk mashinasi chizilgan, taqiq og'ir yuk avtomobillariga. Bundan tashqari, u 300 metrdan keyin boshlanadi.",
+   "Agar quvib o'tilayotgan transportning tezligi 40 km/soatdan kam bo'lsa ruxsat etiladi.": "Sekin ketayotgan transport haqidagi shart taqiq amal qilgan joyda kerak. Qizil avtomobilga esa taqiqning o'zi tegishli emas."
+  },
+  "ru": {
+   "Запрещен.": "На знаке красный грузовик, запрет касается тяжёлых грузовиков. К тому же он начнётся только через 300 метров.",
+   "Разрешен, если скорость обгоняемого меньше 40 км/час.": "Условие о медленном транспорте нужно там, где действует запрет. А на красный автомобиль этот запрет не распространяется."
+  }
+ },
+ "pd_719": {
+  "uz": {
+   "O‘ngga birinchi yo‘lga": "Birinchi yo'l oldida hech qanday taqiq yo'q, unga burilish mumkin. Belgi ikkinchi yo'l oldida turibdi.",
+   "O‘ngga birinchi va ikkinchi yo‘llarga": "Belgi faqat o'zi turgan kesishmaga tegishli. U ikkinchi yo'l oldida, birinchisiga burilish esa ochiq."
+  },
+  "ru": {
+   "Направо в первый проезд": "Перед первым проездом запрета нет, туда поворачивать можно. Знак стоит перед вторым.",
+   "Направо в первый и второй проезды": "Знак действует только на то пересечение, перед которым стоит. Это второй проезд, а в первый поворот открыт."
+  }
+ },
+ "pd_4747": {
+  "uz": {
+   "Ruxsat etiladi": "Orqadagi \"To'xtash taqiqlangan\" belgisi keyingi chorrahagacha ishlaydi. Hovlidan chiqish yo'li chorraha emas, taqiq davom etadi."
+  },
+  "ru": {
+   "Разрешено": "Знак «Остановка запрещена» действует до ближайшего перекрёстка. Выезд со двора не перекрёсток, запрет продолжается."
+  }
+ },
+ "pd_704": {
+  "uz": {
+   "1": "Raqamning tepasi va pastidagi uchburchaklar balandlikni bildiradi. Uzunlik belgisida yuk mashinasi chizilgan bo'ladi.",
+   "3": "Ikkita mashina ular orasidagi masofani bildiradi. Bitta transportning uzunligini 2-belgi cheklaydi.",
+   "4": "Raqamning ikki yonidagi uchburchaklar kenglikni bildiradi. Uzunlikni 2-belgi cheklaydi.",
+   "5": "Bu qo'shimcha lavha, u belgi qaysi turdagi transportga tegishli ekanini ko'rsatadi. Uzunlik haqida raqam unda yo'q."
+  },
+  "ru": {
+   "1": "Треугольники сверху и снизу от числа обозначают высоту. На знаке длины нарисован грузовик.",
+   "3": "Две машины обозначают дистанцию между ними. Длину одного транспортного средства ограничивает знак 2.",
+   "4": "Треугольники по бокам от числа обозначают ширину. Длину ограничивает знак 2.",
+   "5": "Это табличка, она показывает, к какому виду транспорта относится знак. Числа с длиной на ней нет."
+  }
+ },
+ "pd_749": {
+  "uz": {
+   "Birinchi chorrahada.": "Belgi yonida uzluksiz sariq chiziq bor, taqiq qayergacha cho'zilishini shu chiziq ko'rsatadi. Chorraha chiziq bo'lmaganda kerak bo'ladi.",
+   "Aholi yashaydigan joyning oxirida.": "Aholi punkti oxiri chiziq ham, chorraha ham bo'lmaganda hisobga olinadi. Bu yerda taqiq sariq chiziq bilan birga tugaydi."
+  },
+  "ru": {
+   "У первого перекрёстка.": "Рядом сплошная жёлтая линия, она и показывает, докуда действует запрет. До перекрёстка он идёт, когда линии нет.",
+   "В конце населенного пункта.": "Конец населённого пункта важен, когда нет ни линии, ни перекрёстка. Здесь запрет кончается вместе с жёлтой линией."
+  }
+ },
+ "pd_725": {
+  "uz": {
+   "O‘rtadagi va o‘ngdagi rasmda": "O'ngdagi rasm to'g'ri, lekin o'rtadagisida mototsikl orqaga qayrilyapti. Belgi esa aynan qayrilishni taqiqlaydi.",
+   "Pastdagi rasmda": "Pastdagi rasmda mototsikl orqaga qayrilyapti. \"Qayrilish taqiqlangan\" belgisi buni taqiqlaydi.",
+   "Chapdagi rasmda": "Chapdagi rasmda strelka orqaga qaytgan, bu qayrilish. Belgi aynan shuni taqiqlaydi."
+  },
+  "ru": {
+   "На рисунке посередине и справа": "Правый рисунок верный, но посередине мотоцикл разворачивается. А знак запрещает именно разворот.",
+   "На нижнем рисунке": "На нижнем рисунке мотоцикл разворачивается. Знак «Разворот запрещён» этого не допускает.",
+   "На рисунке слева": "На левом рисунке стрелка идёт назад, это разворот. Именно его знак и запрещает."
+  }
+ },
+ "pd_4816": {
+  "uz": {
+   "1": "Chiziqsiz ko'k belgi har kuni ishlaydi. Juft kunlar belgisida ikkita tik oq chiziq bo'ladi.",
+   "2": "Tagidagi bolg'achali lavha ish kunlarini bildiradi. Juft kunlar uchun belgining o'zida ikkita oq chiziq bo'ladi.",
+   "3": "Qizil yulduzchali lavha dam olish va bayram kunlarini bildiradi. Oyning juft kunlari bilan uning ishi yo'q.",
+   "4": "Bitta oq chiziq toq kunlarni bildiradi. Juft kunlar belgisida chiziq ikkita bo'ladi."
+  },
+  "ru": {
+   "1": "Синий знак без полос действует каждый день. На знаке чётных чисел две вертикальные белые полосы.",
+   "2": "Табличка с молоточками обозначает рабочие дни. Для чётных чисел на самом знаке есть две белые полосы.",
+   "3": "Табличка с красной звёздочкой обозначает выходные и праздники. К чётным числам она не относится.",
+   "4": "Одна белая полоса обозначает нечётные числа. На знаке чётных чисел полос две."
+  }
+ },
+ "pd_4834": {
+  "uz": {
+   "Mumkin emas": "Belgida qizil yuk mashinasi chizilgan, taqiq og'ir yuk avtomobillariga tegishli. Avtobus yuk avtomobili emas.",
+   "Agar quvib o‘tilayotgan transport vositalari soatiga 40 km. dan kam tezlikda harakat qilayotgan bo‘lsagina mumkin": "40 km/soat sharti shu belgi ta'sir qiladigan yuk avtomobillariga tegishli. Avtobus oddiy quvib o'tish qoidalariga amal qiladi."
+  },
+  "ru": {
+   "Нельзя": "На знаке красный грузовик, запрет касается тяжёлых грузовиков. Автобус к ним не относится.",
+   "Можно при условии, если обгоняемое транспортное средство движется со скоростью менее 40 км/ч": "Условие про 40 км/ч относится к грузовикам, на которые действует знак. Автобус соблюдает обычные правила обгона."
+  }
+ },
+ "pd_676": {
+  "uz": {
+   "Faqat yengil avtomobillarga ruxsat etiladi.": "Shatakka olish taqiqi hammaga birdek, yengil avtomobilga ham tegishli. Uni bu yerda tortib bo'lmaydi.",
+   "Qattiq ulagichda ruxsat etiladi.": "Qattiq ulagich istisno emas. Bu belgi shatakka olishning har qanday usulini taqiqlaydi.",
+   "Har qanday ulagichda ruxsat etiladi.": "Ulagichning turi hech narsani o'zgartirmaydi. Belgi ostida arqon bilan ham, qattiq ulagich bilan ham tortib bo'lmaydi."
+  },
+  "ru": {
+   "Разрешается только легковым автомобилям.": "Запрет буксировки одинаков для всех, и для легковых тоже. Тянуть автомобиль здесь нельзя.",
+   "Разрешается на жесткой сцепке.": "Жёсткая сцепка не исключение. Этот знак запрещает буксировку любым способом.",
+   "Разрешается на любой сцепке.": "Вид сцепки ничего не меняет. Под этим знаком нельзя тянуть ни на тросе, ни на жёсткой сцепке."
+  }
+ },
+ "pd_4864": {
+  "uz": {
+   "1 va 4": "Sariq kvadrat pullik turargohni, sariq romb asosiy yo'lni bildiradi, ikkalasi doimiy. Vaqtinchalik belgilar 2 va 3.",
+   "3 va 4": "3-belgi vaqtinchalik, 4-belgi esa yo'q. Sariq romb asosiy yo'lning odatdagi, doimiy belgisi."
+  },
+  "ru": {
+   "1 и 4": "Жёлтый квадрат обозначает платную стоянку, ромб главную дорогу, оба постоянные. Временные знаки 2 и 3.",
+   "3 и 4": "Знак 3 временный, а знак 4 нет. Жёлтый ромб это обычный постоянный знак главной дороги."
+  }
+ },
+ "pd_764": {
+  "uz": {
+   "Ruxsat berilgan.": "O'ngdagi ko'k doirada bitta qizil chiziq bor, u to'xtab turishni taqiqlaydi. Ko'prik osti chorraha emas, taqiq davom etadi."
+  },
+  "ru": {
+   "Разрешена.": "На синем круге справа одна красная полоса, она запрещает стоянку. Проезд под мостом не перекрёсток, запрет действует."
+  }
+ },
+ "pd_728": {
+  "uz": {
+   "Yengil avtomobillar, mototsikllar va to'la vazni 3,5 tonnadan kam bo'lgan yuk avtomobillarni.": "Ularni quvib o'tish taqiqlangani to'g'ri, lekin yagona emas. Og'ir yuk avtomobillarini ham quvib o'tib bo'lmaydi.",
+   "Hammasini.": "Bitta istisno bor: soatiga 40 km dan sekin ketayotgan yakka transportni quvib o'tish mumkin.",
+   "To'la vazni 3,5 tonnadan ko'p bo'lgan yuk avtomobillarni.": "Taqiq faqat og'ir yuk mashinalarini emas, yengil avtomobilni ham quvib o'tishga tegishli. Istisno faqat sekin yakka transport."
+  },
+  "ru": {
+   "Легковых автомобилей, мотоциклов и грузовых автомобилей с полной массой менее 3,5 т.": "Их обгонять действительно нельзя, но это не всё. Тяжёлые грузовики обгонять тоже запрещено.",
+   "Всех.": "Есть одно исключение: одиночное транспортное средство, которое едет медленнее 40 км/ч, обогнать можно.",
+   "Грузовых автомобилей с полной массой более 3,5 т.": "Запрет касается обгона не только тяжёлых грузовиков, но и легковых. Исключение одно: медленные одиночные машины."
+  }
+ },
+ "pd_761": {
+  "uz": {
+   "Boshqarishni o‘rgatish uchun mo‘ljallangan mexanik transport vositalariga": "O'quv mashinasiga bu belgida istisno berilmagan. Istisno taksometri ishlayotgan taksi va nogiron haydovchi uchun bor.",
+   "Taksometri ishlab turgan taksilarga": "Bu to'g'ri, lekin yagona emas. Belgi nogiron boshqarayotgan, taniqlik belgisi bor avtomobilga ham ta'sir qilmaydi.",
+   "\"Nogiron\" taniqlik belgisi o‘rnatilgan nogiron boshqarayotgan avtomobilga": "Bu to'g'ri, lekin yagona emas. Belgi taksometri ishlab turgan taksiga ham ta'sir qilmaydi.",
+   "Bolalar guruhini tashkiliy tashiyotgan transport vositalariga": "Bolalar guruhini tashiyotgan transportga bu belgida istisno yo'q. Istisno taksi va nogiron haydovchi uchun."
+  },
+  "ru": {
+   "Маршрутное такси.": "Для маршрутных такси исключения у этого знака нет. Оно есть для такси с включённым таксометром и водителей-инвалидов.",
+   "Такси с включенным таксометром.": "Это верно, но не всё. Знак не действует и на автомобиль со знаком «Инвалид», которым управляет инвалид.",
+   "На автомобиль, управляемый инвалидом, который обозначен опознавательным знаком «Инвалид».": "Это верно, но не всё. Знак не действует и на такси с включённым таксометром.",
+   "Маршрутные транспортные средства.": "Маршрутный транспорт освобождён от знака «Остановка запрещена». У этого знака, про стоянку, такого исключения нет."
+  }
+ },
+ "pd_4936": {
+  "uz": {
+   "Mototsikl va yuk avtomobilining haydovchilari": "Belgida 80 yozilgan, ular ham roppa-rosa 80 bilan ketyapti. Chegaradan o'tmagan haydovchi qoidani buzmaydi.",
+   "Mototsikl va yengil avtomobilning haydovchilari": "Ikkalasi ham 80 bilan ketyapti, belgi shuncha tezlikka ruxsat beradi. Taqiq 80 dan ortig'iga.",
+   "Hamma haydovchilar buzadi": "Belgidagi raqamning o'zi bilan yurish mumkin, faqat undan oshirib bo'lmaydi. Uchalasi ham roppa-rosa 80 bilan ketyapti.",
+   "Mototsikl haydovchisi": "Mototsikl uchun belgida alohida chegara yo'q. U ham boshqalar kabi 80 bilan ketyapti, bu mumkin."
+  },
+  "ru": {
+   "Водители мотоцикла и грузового автомобиля": "На знаке 80, и едут они ровно 80. Кто не превысил предел, тот не нарушает.",
+   "Водители мотоцикла и легкового автомобиля": "Оба едут 80, и знак такую скорость допускает. Запрещено ехать быстрее 80.",
+   "Все водители": "Ехать с указанной скоростью можно, нельзя только превышать её. Все трое едут ровно 80.",
+   "Водитель мотоцикла": "Отдельного предела для мотоцикла на знаке нет. Он едет 80, как и остальные, это разрешено."
+  }
+ },
+ "pd_4966": {
+  "uz": {
+   "Yengil avtomobil haydovchisi": "Bu to'g'ri, lekin yagona emas. Og'ir yuk avtomobili ham bir tomonlama yo'lning chap tomonida turib qololmaydi.",
+   "Ruxsat etilgan to‘liq vazni 3,5 tonnadan ortiq yuk avtomobilining haydovchisi": "Bu to'g'ri, lekin yagona emas. Qizil avtomobil ham \"To'xtab turish taqiqlangan\" belgisi tomonida turibdi."
+  },
+  "ru": {
+   "Водитель легкового автомобиля": "Это верно, но не всё. Тяжёлому грузовику тоже нельзя стоять на левой стороне односторонней дороги.",
+   "Водитель грузового автомобиля с разрешённой максимальной массой более 3,5 тонны": "Это верно, но не всё. Красный автомобиль тоже стоит на стороне, где действует знак «Стоянка запрещена»."
+  }
+ },
+ "pd_655": {
+  "uz": {
+   "Xavfli yuk tashiyotgan avtomobillarga": "Xavfli yuk istisnoga kirmaydi. Bu belgi bortida qiya oq chizig'i bor yuk avtomobillarini o'tkazadi.",
+   "Ruxsat etilgan to‘la vazni 3,5 tonnadan ortiq bo‘lgan avtomobillarga": "Belgida vazn yozilmagan bo'lsa, chegara aynan 3,5 tonna. Undan og'ir yuk avtomobillarini belgi to'xtatadi.",
+   "Yuk ko‘tarishi 3,5 tonnadan ortiq bo‘lgan avtomobillarga": "3,5 tonnadan ortiq yuk ko'taradigan mashinaning to'la vazni undan ham katta. Demak, belgi uni ham to'xtatadi."
+  },
+  "ru": {
+   "Автомобилям, перевозящим опасные грузы.": "Опасный груз исключением не считается. Этот знак пропускает грузовики с наклонной белой полосой на борту.",
+   "Автомобилям с разрешенной максимальной массой более 3,5 т.": "Если масса на знаке не указана, предел как раз 3,5 тонны. Грузовики тяжелее знак останавливает.",
+   "Автомобилям грузоподъемностью более 3,5 т.": "Если грузоподъёмность больше 3,5 тонны, полная масса ещё больше. Значит, знак останавливает и такие машины."
+  }
+ },
+ "pd_776": {
+  "uz": {
+   "\"C\" va \"D\"": "C to'g'ri, D esa yo'q. Chizilgan sariq romb asosiy yo'l tugaganini bildiradi, cheklovlarni bekor qilmaydi.",
+   "\"A\" va \"B\"": "Mashinalar chizilgan bu belgilar faqat quvib o'tish taqig'ini tugatadi. Hamma cheklovni ichi rasmsiz C belgi bekor qiladi.",
+   "Barchasi": "A va B faqat quvib o'tishga tegishli, D esa asosiy yo'l oxiri. Barcha cheklovlarni bir o'zi C bekor qiladi.",
+   "Faqat \"A\"": "Bu belgi faqat bitta cheklovni, ya'ni quvib o'tish taqig'ini tugatadi. Hammasini C belgi bekor qiladi."
+  },
+  "ru": {
+   "\"C\" и \"D\"": "C подходит, а D нет. Перечёркнутый ромб означает конец главной дороги и ограничений не отменяет.",
+   "\"A\" и \"B\"": "Эти знаки с машинами отменяют только запрет обгона. Все ограничения снимает знак C, без рисунка внутри.",
+   "Все": "A и B касаются только обгона, D обозначает конец главной дороги. Все ограничения отменяет один знак C.",
+   "Только \"A\"": "Этот знак отменяет только одно ограничение, запрет обгона. Все сразу отменяет знак C."
+  }
+ },
+ "pd_4993": {
+  "uz": {
+   "Yashil avtomobil": "Bu to'g'ri, lekin yagona emas. Sariq avtomobil ham belgi ta'sirida turibdi va unda nogironlik taniqlik belgisi yo'q.",
+   "Har ikkisi ham buzmadi": "Belgi bu yerda to'xtashni taqiqlaydi. Lavha faqat nogironlik taniqlik belgisi bor mashinaga istisno qiladi, ikkalasida ham u yo'q."
+  },
+  "ru": {
+   "Зеленый автомобиль": "Это верно, но не всё. Жёлтый автомобиль тоже стоит в зоне знака, и на нём нет знака «Инвалид».",
+   "Оба не нарушили": "Знак запрещает здесь остановку. Табличка делает исключение только для машин со знаком «Инвалид», а его нет у обеих."
+  }
+ },
+ "pd_661": {
+  "uz": {
+   "8 tonnagacha yuk ortgan avtomobil": "Yukning og'irligi emas, mashinaning to'la vazni hisobga olinadi. 8 tonna yuk mashinaning o'zi bilan 8 tonnadan oshib ketadi.",
+   "8 tonna yuk ko‘tarish quvvatiga ega bo‘lgan bo‘sh avtomobil": "Bo'sh bo'lsa ham o'ta olmaydi: hujjatdagi to'la vazn hisobga olinadi. 8 tonna yuk ko'taradigan mashinada u 8 tonnadan ortiq."
+  },
+  "ru": {
+   "Порожнему грузовому автомобилю грузоподъемностью 8 т.": "Считают не нагрузку, а полную массу. Машина грузоподъёмностью 8 тонн вместе с собственной массой тяжелее, даже пустая.",
+   "Грузовому автомобилю, загруженному до 8 т.": "Считают не вес груза, а полную массу машины. С 8 тоннами груза она вместе с самой машиной больше 8 тонн."
+  }
+ },
+ "pd_5033": {
+  "uz": {
+   "Qizil avtomobil va mototsikl haydovchilari": "Bu to'g'ri, lekin yagona emas. Yuk avtomobili ham yo'lning chap chetida, qarshi bo'lakda to'xtab, qoidani buzgan.",
+   "Ko‘k avtomobil haydovchisi": "Bu to'g'ri, lekin yagona emas. Qizil avtomobil va mototsikl \"To'xtash taqiqlangan\" belgisidan keyin to'xtagan.",
+   "Mototsikl haydovchisi": "Bu to'g'ri, lekin yagona emas. Qizil avtomobil belgi ta'sirida, yuk avtomobili esa qarshi bo'lakda to'xtagan."
+  },
+  "ru": {
+   "Водители красного автомобиля и мотоцикла": "Это верно, но не всё. Грузовик тоже нарушил: он встал у левого края, на встречной полосе.",
+   "Водитель синего автомобиля": "Это верно, но не всё. Красный автомобиль и мотоцикл остановились за знаком «Остановка запрещена».",
+   "Водитель мотоцикла": "Это верно, но не всё. Красный автомобиль стоит в зоне знака, а грузовик на встречной полосе."
+  }
+ },
+ "pd_710": {
+  "uz": {
+   "1": "Bu ko'k belgi yo'l-patrul xizmati maskani borligini bildiradi. O'zi to'xtashni talab qilmaydi.",
+   "2": "Teskari uchburchak yo'l berishni talab qiladi, to'xtashni emas. Yo'l bo'sh bo'lsa, to'xtamay o'tasiz.",
+   "3": "Bo'sh doira harakatlanishning o'zini taqiqlaydi. To'xtab, keyin o'tib ketish haqida u hech narsa demaydi.",
+   "5": "Oq lavha to'xtash chizig'i joyini ko'rsatadi. Uning oldida faqat taqiqlovchi ishorada to'xtaysiz."
+  },
+  "ru": {
+   "1": "Этот синий знак сообщает о посте дорожно-патрульной службы. Сам он остановки не требует.",
+   "2": "Перевёрнутый треугольник требует уступить, а не остановиться. Если дорога свободна, проезжаете без остановки.",
+   "3": "Пустой круг запрещает само движение. О том, чтобы остановиться и проехать дальше, он не говорит.",
+   "5": "Белая табличка отмечает место стоп-линии. Перед ней останавливаются только на запрещающий сигнал."
+  }
+ },
+ "pd_767": {
+  "uz": {
+   "Taqiqlangan, chunki uzuq-uzuq yotiq chiziq va to‘xtab turgan avtomobil bilan orasidagi masofa 3 metrdan kam.": "3 metr haqidagi talab uzluksiz chiziqqa tegishli. Avtomobil yonidagi chiziq esa uzuq, to'xtash mumkin.",
+   "Oyning juft kunlarida taqiqlangan.": "Juft kunlar belgisida ikkita oq chiziq bo'ladi, bu yerda ular yo'q. Bu belgi qisqa to'xtashni taqiqlamaydi."
+  },
+  "ru": {
+   "Запрещается, потому что расстояние между автомобилем и прерывистой линией разметки меньше 3-х метров.": "Требование о 3 метрах касается сплошной линии. А рядом с автомобилем линия прерывистая, остановиться можно.",
+   "Запрещается по четным дням месяца.": "На знаке чётных чисел две белые полосы, здесь их нет. Этот знак короткую остановку не запрещает."
+  }
+ },
+ "pd_5092": {
+  "uz": {
+   "1": "Bu belgi vazni 7 tonnadan ortiq transportni to'xtatadi. Roppa-rosa 7 tonna chegaradan o'tmaydi.",
+   "2": "Bu belgi bitta o'qqa tushadigan og'irlikni cheklaydi. Tirkama bilan yurishni 4-belgi taqiqlaydi.",
+   "3": "Belgida 8 tonna yozilgan, avtopoyezd esa 7 tonna. U chegaradan yengil, bu belgi uni to'xtatmaydi.",
+   "5": "Bu belgi kenglikni cheklaydi, vaznni yoki tirkamani emas. Tirkama bilan yurishni 4-belgi taqiqlaydi."
+  },
+  "ru": {
+   "1": "Этот знак останавливает транспорт массой более 7 тонн. Ровно 7 тонн предел не превышают.",
+   "2": "Этот знак ограничивает нагрузку на одну ось. Движение с прицепом запрещает знак 4.",
+   "3": "На знаке 8 тонн, а автопоезд весит 7. Он легче предела, этот знак его не останавливает.",
+   "5": "Этот знак ограничивает ширину, а не массу или прицеп. Движение с прицепом запрещает знак 4."
+  }
+ },
+ "pd_5086": {
+  "uz": {
+   "1": "Ko'k doiradagi strelka faqat to'g'riga yurishni buyuradi. Chapga burilib bo'lmaydi.",
+   "2": "Bu belgi faqat to'g'riga va o'ngga yurishga ruxsat beradi. Chapga strelka unda yo'q.",
+   "4": "Bu belgida tasmadan faqat to'g'riga yurish ko'rsatilgan. Boshqa yo'nalishlar yopiq, chapga ham.",
+   "5": "Bu belgi bir tomonlama yo'lga chiqishni bildiradi, u yerda harakat faqat o'ngga. Chapga burilish mumkin emas."
+  },
+  "ru": {
+   "1": "Стрелка в синем круге предписывает движение только прямо. Повернуть налево нельзя.",
+   "2": "Этот знак разрешает движение только прямо и направо. Стрелки налево на нём нет.",
+   "4": "Этот знак показывает движение по полосе только прямо. Другие направления закрыты, и налево тоже.",
+   "5": "Этот знак обозначает выезд на одностороннюю дорогу, движение там только направо. Налево поворачивать нельзя."
+  }
+ },
+ "pd_5104": {
+  "uz": {
+   "Ruxsat etiladi": "Bu belgi yuk avtomobilining tirkamasini ham, har qanday mashinani shatakka olishni ham taqiqlaydi. Yengil avtomobil istisno emas."
+  },
+  "ru": {
+   "Разрешается": "Знак запрещает и прицеп у грузовика, и буксировку любых машин. Легковой автомобиль не исключение."
+  }
+ },
+ "pd_664": {
+  "uz": {
+   "Furgon-yukxonada mahsulotlar tashiydigan avtomobillarga.": "Furgonda mahsulot tashish istisno bermaydi. Belgi odam tashishga moslangan va bortida qiya oq chizig'i bor mashinalarni o'tkazadi.",
+   "\"Aloqa\" yozuvi bo'lgan avtomobillarga.": "\"Aloqa\" yozuvi istisno bermaydi. Belgi odam tashishga moslangan va bortida qiya oq chizig'i bor mashinalarni o'tkazadi."
+  },
+  "ru": {
+   "Автомобилям с надписью «Связь».": "Надпись «Связь» исключения не даёт. Знак пропускает машины для перевозки людей и с наклонной белой полосой на борту.",
+   "Автомобилям, перевозящим продукты в кузове-фургоне.": "Перевозка продуктов исключения не даёт. Знак пропускает машины для перевозки людей и с наклонной белой полосой на борту."
+  }
+ },
+ "pd_670": {
+  "uz": {
+   "Ikki g'ildirakli kajavasiz mototsikllardan tashqari hamma mexanik transport vositalarining harakatlanishini taqiqlaydi.": "Taqiq hamma mexanik transportga emas. Belgida traktor chizilgan, demak, u traktor va o'ziyurar uskunalarga tegishli.",
+   "G'ildirakli traktorlardan tashqari hamma transport vositalarining harakatlanishini taqiqlaydi.": "Aksincha, bu belgi aynan traktorlarni to'xtatadi. Boshqa transport vositalari o'tishi mumkin."
+  },
+  "ru": {
+   "Запрещает движение всех видов механических транспортных средств, кроме двухколесного мотоцикла без коляски.": "Запрет касается не всех механических средств. На знаке трактор, значит, он для тракторов и самоходных машин.",
+   "Запрещает движение всех транспортных средств, кроме колесных тракторов.": "Наоборот, этот знак останавливает именно тракторы. Остальной транспорт может проезжать."
+  }
+ },
+ "pd_722": {
+  "uz": {
+   "A va B.": "A bo'yicha qayrilish mumkin, B esa yopiq. Belgi birinchi kesishmada chapga burilishni taqiqlaydi.",
+   "B va C.": "C ochiq, B esa yopiq. Taqiq birinchi kesishmaga tegishli, ikkinchisida chapga buriladi."
+  },
+  "ru": {
+   "А и В.": "Разворот по A возможен, а B закрыто. Знак запрещает поворот налево на первом пересечении.",
+   "В и С.": "C открыто, а B закрыто. Запрет действует на первое пересечение, на втором налево повернуть можно."
+  }
+ },
+ "pd_690": {
+  "uz": {
+   "Haqiqiy vazni 12 t bo'lgan ikki o'qli yuk avtomobiliga.": "12 tonna ikki o'qqa bo'linsa, har biriga taxminan 6 tonna tushadi. Belgi esa bitta o'qqa 5 tonnagacha ruxsat beradi."
+  },
+  "ru": {
+   "Двухосному грузовому автомобилю, фактическая масса которого составляет 12 т.": "12 тонн на две оси, это примерно по 6 тонн на каждую. А знак допускает не больше 5 тонн на ось."
+  }
+ },
+ "pd_5197": {
+  "uz": {
+   "1": "Ko'k doiradagi strelka faqat to'g'riga yurishni buyuradi. Qayrilib olish mumkin emas.",
+   "3": "Bu belgi faqat o'ngga burilishni buyuradi. Orqaga qayrilish yopiq.",
+   "4": "Bu belgida strelkalar to'g'riga va chapga qaragan, orqaga strelka yo'q. Qayrilishga 2-belgi yo'l qo'yadi.",
+   "5": "Chapdagi tasma qarshi tomonga yuradigan yo'nalishli transportga ajratilgan. Boshqa mashinalar unga qayrilib o'ta olmaydi."
+  },
+  "ru": {
+   "1": "Стрелка в синем круге предписывает движение только прямо. Развернуться нельзя.",
+   "3": "Этот знак предписывает поворот только направо. Разворот закрыт.",
+   "4": "На этом знаке стрелки ведут прямо и налево, стрелки назад нет. Разворот допускает знак 2.",
+   "5": "Левая полоса отведена маршрутному транспорту, который едет навстречу. Другим машинам разворачиваться на неё нельзя."
+  }
+ },
+ "pd_701": {
+  "uz": {
+   "Avtoxo‘jalik rahbaridan yurishga ruxsat olishi kerak": "Rahbarning ruxsati mashinaning balandligini kamaytirmaydi. Belgidan baland mashina boshqa yo'ldan aylanib o'tadi.",
+   "DYHXX xodimidan yurishga ruxsatnoma olishi kerak": "Ruxsatnoma olib o'tish bu belgida ko'zda tutilmagan. Mashina baribir sig'maydi, boshqa yo'ldan aylanib o'tasiz."
+  },
+  "ru": {
+   "Иметь разрешение на проезд от руководителя автохозяйства.": "Разрешение руководителя не сделает машину ниже. Если она выше указанного, нужно объехать другой дорогой.",
+   "Получить разрешение на проезд у ближайшего сотрудника ГСБДД.": "Проезд по разрешению этот знак не предусматривает. Машина всё равно не пройдёт, объезжайте другой дорогой."
+  }
+ },
+ "pd_5278": {
+  "uz": {
+   "1": "Tovush ishorasi taqig'i yo'nalishli transportga ham tegishli. Unga istisno \"To'xtash taqiqlangan\" belgisida bor.",
+   "2": "Yo'l berish talabi avtobusga ham, boshqalarga ham bir xil. Istisno 4-belgida, chunki avtobus bekatda to'xtashi kerak.",
+   "3": "Quvib o'tish taqig'i yo'nalishli transportga ham tegishli. Bu belgilardan unga faqat \"To'xtash taqiqlangan\" ta'sir qilmaydi.",
+   "5": "Tezlik chegarasi hamma uchun bir xil, avtobus ham 50 dan oshirmaydi. Istisno faqat 4-belgida."
+  },
+  "ru": {
+   "1": "Запрет звукового сигнала действует и на маршрутный транспорт. Исключение для него есть у знака «Остановка запрещена».",
+   "2": "Требование уступить одинаково для автобуса и остальных. Исключение у знака 4: автобусу нужно вставать на остановке.",
+   "3": "Запрет обгона действует и на маршрутный транспорт. Из этих знаков на него не действует только «Остановка запрещена».",
+   "5": "Предел скорости одинаков для всех, автобус тоже не превышает 50. Исключение есть только у знака 4."
+  }
+ },
+ "pd_734": {
+  "uz": {
+   "40 km/soatdan kam tezlikda harakatlanayotgan yakka, yon kajavasi bo'lmagan ikki g'ildirakli mototsikllar va velosipedlardan tashqari barcha mexanik transport vositalarini quvib o'tish taqiqlanadi.": "Bu hammaga tegishli taqiqning ta'rifi, unda chapda qizil yengil mashina bo'ladi. Bu yerda esa qizil yuk mashinasi chizilgan."
+  },
+  "ru": {
+   "Запрещается обгонять все механические транспортные средства, кроме одиночных, движущихся со скоростью менее 40 км/ч, двухколесных мотоциклов без бокового прицепа и велосипедов.": "Так описывают запрет для всех, на том знаке слева красная легковая. А здесь слева красный грузовик."
+  }
+ },
+ "pd_685": {
+  "uz": {
+   "Ruxsat etiladi.": "Mashina 5 tonna, tirkama 4 tonna, birga 9 tonna. Belgi esa 5 tonnadan og'ir transportga ko'prikni yopadi."
+  },
+  "ru": {
+   "Разрешается.": "Машина 5 тонн, прицеп 4 тонны, вместе 9 тонн. А знак закрывает мост для транспорта тяжелее 5 тонн."
+  }
+ },
+ "pd_649": {
+  "uz": {
+   "Faqat yuk avtomobillariga": "Belgida yengil mashina chizilgan bo'lsa ham, taqiq barcha mexanik transportga. Yuk avtomobillari shulardan biri, xolos.",
+   "Barcha avtomobillarga": "Faqat avtomobillarga emas. Mototsikl va traktor ham dvigatel bilan yuradi, ularga ham yo'l yopiq."
+  },
+  "ru": {
+   "Всем автомобилям.": "Запрет не только для автомобилей. Мотоциклам и тракторам сюда тоже нельзя, у них есть двигатель.",
+   "Только для грузовиков": "На знаке легковая машина, но запрет для всех механических средств. Грузовики лишь часть из них."
+  }
+ },
+ "pd_646": {
+  "uz": {
+   "Faqat B": "Bu \"Kirish taqiqlangan\" belgisi, u yerda yashovchilarga ham istisno bermaydi. Uyingizga A va C belgilar ostidan o'tasiz.",
+   "Faqat A": "Bu to'g'ri, lekin yagona emas. Mashina chizilgan C belgi ham shu yerda yashovchilarga ta'sir qilmaydi.",
+   "Barchasi": "A va C to'g'ri, B esa yo'q. \"Kirish taqiqlangan\" belgisida yashovchilar uchun istisno yo'q."
+  },
+  "ru": {
+   "Только С.": "Это верно, но не всё. Знак A, пустой белый круг, тоже пропускает тех, кто здесь живёт или работает.",
+   "Только А.": "Это верно, но не всё. Знак C с машиной тоже не действует на тех, кто здесь живёт.",
+   "Все.": "A и C подходят, а B нет. У знака «Въезд запрещён» исключения для жителей нет."
+  }
+ },
+ "pd_679": {
+  "uz": {
+   "Faqat B yo‘nalishda": "To'g'ridagi yo'l boshida tirkama belgisi turibdi. U shatakka olishni ham taqiqlaydi, shuning uchun faqat o'ngga burilasiz.",
+   "Istalgan yo‘nalishda": "Istalgan tomonga emas: to'g'riga yo'lni tirkama belgisi yopgan. Belgi yo'q tomon, ya'ni A qoladi."
+  },
+  "ru": {
+   "Только в направлении B.": "В начале дороги прямо стоит знак с прицепом. Он запрещает и буксировку, поэтому можно только направо.",
+   "В любом направлении из указанных.": "Не в любом: путь прямо закрыт знаком с прицепом. Остаётся направление A, где знака нет."
+  }
+ },
+ "pd_5329": {
+  "uz": {
+   "Barcha javoblari to‘g‘ri": "Og'ir yuk avtomobillariga bu belgi tegishli emas, ularning belgisida qora yuk mashinasi bo'ladi. Bu yerda faqat xavfli yuk.",
+   "Ruxsat etilgan to‘la vazni 3,5 tonnadan ortiq bo‘lgan yuk avtomobillarini": "Og'ir yuk avtomobillarining belgisida qora yuk mashinasi chiziladi. To'q sariq yukxona esa xavfli yukni bildiradi."
+  },
+  "ru": {
+   "Все ответы верны": "К тяжёлым грузовикам этот знак не относится, на их знаке чёрный грузовик. Здесь речь только об опасном грузе.",
+   "Автомобили с разрешенной максимальной массой более 3,5 тонн": "На знаке для тяжёлых грузовиков рисуют чёрную машину. Оранжевый кузов обозначает опасный груз."
+  }
+ },
+ "pd_713": {
+  "uz": {
+   "A": "Bu belgida istisno bor: yo'nalishli transport kira oladi. Hech kimni o'tkazmaydigan belgi B.",
+   "C": "Bo'sh doirada istisnolar bor: shu yerda yashovchi va ishlovchilar o'tadi. \"Xatar\" belgisida esa istisno yo'q."
+  },
+  "ru": {
+   "А.": "У этого знака есть исключение: маршрутный транспорт въехать может. Никого не пропускает знак B.",
+   "С.": "У пустого круга есть исключения: те, кто здесь живёт и работает, проезжают. У знака «Опасность» исключений нет."
+  }
+ },
+ "pd_758": {
+  "uz": {
+   "Yo‘q": "Bitta qizil chiziq faqat to'xtab turishni taqiqlaydi. Odam yoki yuk uchun to'xtash bunga kirmaydi."
+  },
+  "ru": {
+   "Запрещено.": "Одна красная полоса запрещает только стоянку. Остановка ради пассажиров или груза ею не считается."
+  }
+ },
+ "pd_5311": {
+  "uz": {
+   "“A”": "\"Xatar\" belgisi hech kimni, hatto shu yerda yashovchilarni ham o'tkazmaydi. Uyga bo'sh oq doira ostidan boriladi.",
+   "“B” va “C”": "C to'g'ri, B esa yo'q. \"Kirish taqiqlangan\" belgisida yashovchi va ishlovchilar uchun istisno yo'q.",
+   "“B”": "\"Kirish taqiqlangan\" belgisi ostidan o'z uyingizga ham kira olmaysiz. Unda faqat yo'nalishli transportga istisno bor."
+  },
+  "ru": {
+   "“A”": "Знак «Опасность» не пропускает никого, даже местных жителей. К дому проезжают под пустым белым кругом.",
+   "“B” и “C”": "C подходит, а B нет. У знака «Въезд запрещён» исключения для жителей и работников нет.",
+   "“B”": "Под знаком «Въезд запрещён» нельзя въехать даже к своему дому. Исключение там только для маршрутного транспорта."
+  }
+ },
+ "pd_4047": {
+  "uz": {
+   "Yuk avtomobillarining": "Faqat yuk avtomobillari emas, bojxona oldida hamma to'xtaydi. Belgida transport turi ko'rsatilmagan.",
+   "Yengil avtomobillarning": "Faqat yengil avtomobillar emas, bojxona oldida hamma to'xtaydi. Belgida transport turi ko'rsatilmagan."
+  },
+  "ru": {
+   "Грузовым автомобилям": "Не только грузовики, перед таможней останавливаются все. Вид транспорта на знаке не указан.",
+   "Легковым автомобилям": "Не только легковые, перед таможней останавливаются все. Вид транспорта на знаке не указан."
+  }
+ },
+ "pd_4050": {
+  "uz": {
+   "Faqat A": "Bu to'g'ri, lekin yagona emas. Yuk mashinasi chizilgan B va barcha cheklovlarni tugatuvchi C ham shu taqiqni bekor qiladi.",
+   "Faqat B": "Bu to'g'ri, lekin yagona emas. A umumiy quvib o'tish taqig'ini, C esa barcha cheklovlarni tugatadi.",
+   "Faqat A, B": "A va B to'g'ri, lekin C ham kerak. U barcha cheklovlarni, shu jumladan quvib o'tish taqig'ini tugatadi."
+  },
+  "ru": {
+   "Только А": "Это верно, но не всё. B с грузовиком и C, конец всех ограничений, тоже снимают этот запрет.",
+   "Только B": "Это верно, но не всё. A отменяет общий запрет обгона, а C снимает все ограничения.",
+   "Только А, B": "A и B верны, но нужен и C. Он снимает все ограничения, в том числе запрет обгона."
+  }
+ },
+ "pd_5323": {
+  "uz": {
+   "Portlovchi va tez alangalanadigan yuk tashilayotgan transport vositalarining harakatini taqiqlaydi": "Portlovchi va tez alangalanuvchi yuk uchun alohida belgi bor. To'q sariq yukxona umuman xavfli yukni bildiradi.",
+   "Og‘ir yuk tashilayotgan transport vositalarining harakatini taqiqlaydi": "Yukning og'irligi bu yerda ahamiyatsiz. To'q sariq yukxona yukning xavfli ekanini bildiradi."
+  },
+  "ru": {
+   "Запрещает движение транспортных средств, перевозящих взрывоопасные и легковоспламеняющиеся грузы": "Для взрывчатых и легковоспламеняющихся грузов есть отдельный знак. Оранжевый кузов означает опасный груз вообще.",
+   "Запрещает движение транспортных средств, перевозящих тяжелые грузы": "Вес груза здесь не важен. Оранжевый кузов означает, что груз опасный."
+  }
+ },
+ "pd_5332": {
+  "uz": {
+   "Yo‘q": "Belgida bitta qizil chiziq bor, u uzoq turishni taqiqlaydi. Yo'lovchi tushirish uchun qisqa to'xtash mumkin."
+  },
+  "ru": {
+   "Нет": "На знаке одна красная полоса, она запрещает стоянку. Коротко остановиться ради пассажира можно."
+  }
+ },
+ "pd_4067": {
+  "uz": {
+   "O‘ngga, chapga va orqaga": "Chapga va orqaga chap bo'lakdan yuriladi, yuk avtomobili esa o'ng bo'lakda. U to'g'riga va o'ngga yura oladi.",
+   "Faqat o‘ngga": "O'ngga mumkin, lekin to'g'riga ham yo'l ochiq. Belgi 3,5 tonnadan og'irlarga, bu mashina esa 3 tonna.",
+   "Barcha yo‘nalishlarga": "Yuk avtomobili o'ng bo'lakda turibdi, undan chapga ham, orqaga ham burilib bo'lmaydi. To'g'riga va o'ngga yo'l ochiq."
+  },
+  "ru": {
+   "Направо, налево и развернуться": "Налево и назад едут из левой полосы, а грузовик в правой. Он может ехать прямо и направо.",
+   "Только направо": "Направо можно, но и прямо путь открыт. Знак действует на грузовики тяжелее 3,5 тонны, а этот весит 3.",
+   "Во всех направлениях": "Грузовик стоит в правой полосе, из неё нельзя налево и назад. Открыты направления прямо и направо."
+  }
+ },
+ "pd_5381": {
+  "uz": {
+   "Yuk avtomobillari bilan quvib o‘tish taqiqlangan": "Quvib o'tish belgisida yonma-yon ikkita mashina bo'ladi. Bu yerda bitta to'q sariq yukxona, u xavfli yukni bildiradi.",
+   "Katta o‘lchamli yuklarni tashish taqiqlangan": "Belgida yukning o'lchami ko'rsatilmagan. To'q sariq rang yukning katta emas, xavfli ekanini bildiradi."
+  },
+  "ru": {
+   "Обгон грузовых автомобилей запрещен": "На знаке обгона рядом две машины. А здесь один оранжевый кузов, он означает опасный груз.",
+   "Перевозка крупногабаритных грузов запрещена": "Размеры груза на знаке не указаны. Оранжевый цвет говорит не о габаритах, а об опасности груза."
+  }
+ },
+ "pd_5384": {
+  "uz": {
+   "Faqat “A”": "A to'g'ri, lekin yagona emas. Qolgan uchtasi faqat to'xtab turishni taqiqlaydi, yo'lovchi tushirishga xalaqit bermaydi.",
+   "Faqat “B”, “C”, “D”": "Bular to'g'ri, lekin A ham kerak. Ikki qizil chiziqli belgida yengil taksi uchun maxsus istisno bor.",
+   "Faqat “C”": "C to'g'ri, lekin yagona emas. B va D ham faqat to'xtab turishga tegishli, A da esa taksi uchun istisno bor."
+  },
+  "ru": {
+   "Только “A”": "A верно, но не всё. Остальные три запрещают только стоянку и высадке пассажиров не мешают.",
+   "Только “B”, “C”, “D”": "Эти верны, но нужен и A. У знака с двумя красными полосами есть особое исключение для легковых такси.",
+   "Только “C”": "C верно, но не всё. B и D тоже касаются только стоянки, а у A есть исключение для такси."
+  }
+ },
+ "pd_4085": {
+  "uz": {
+   "Faqat B": "B to'g'ri, lekin yagona emas. A ostidagi strelkali lavha ham taqiq shu yerdan boshlanib, 100 metr davom etishini bildiradi.",
+   "Hammasi": "C belgisi joyidan ishlamaydi. Tagidagi strelkasiz 200 metr taqiq shuncha masofadan keyin boshlanishini bildiradi."
+  },
+  "ru": {
+   "Только B": "B верно, но не всё. Табличка со стрелками под A тоже означает: запрет начинается здесь и длится 100 метров.",
+   "Все": "Знак C на месте не действует. Число 200 метров без стрелок значит, что запрет начнётся через это расстояние."
+  }
+ },
+ "pd_673": {
+  "uz": {
+   "Agar ushbu yo'l belgisi o'rnatilgan hududda yashasangiz, ruxsat etilgan.": "Yashash joyining bunga aloqasi yo'q. Tirkama taqig'i yuk avtomobili va traktorga tegishli, yengil avtomobilga emas.",
+   "Taqiqlangan.": "Belgi tirkama bilan yurishni yuk avtomobili va traktorga taqiqlaydi. Siz yengil avtomobildasiz, to'g'riga yurasiz."
+  },
+  "ru": {
+   "Разрешено, если вы проживаете в обозначенной знаком зоне.": "Место жительства тут ни при чём. Запрет прицепа касается грузовиков и тракторов, а не легковых.",
+   "Запрещено.": "Знак запрещает прицеп грузовикам и тракторам. Вы на легковом автомобиле, поэтому прямо ехать можно."
+  }
+ },
+ "pd_5576": {
+  "uz": {
+   "Chapdagi rasmda": "Bu to'g'ri, lekin yagona emas. Ikki chiziqli belgi ham faqat uzoq turishni taqiqlaydi, qisqa to'xtash mumkin.",
+   "O‘ngdagi rasmda": "Bu to'g'ri, lekin yagona emas. Bitta chiziqli belgi toq kunlarga tegishli va u ham to'xtashni taqiqlamaydi."
+  },
+  "ru": {
+   "На левом рисунке": "Это верно, но не всё. Знак с двумя полосами тоже запрещает только стоянку, остановиться можно.",
+   "На правом рисунке": "Это верно, но не всё. Знак с одной полосой касается нечётных чисел и остановку тоже не запрещает."
+  }
+ },
+ "pd_5588": {
+  "uz": {
+   "Piyodalarning harakati taqiqlangan": "Odam piyoda emas, samokatda ketyapti. Taqiq u minib olgan vositaga tegishli, piyodaga emas.",
+   "Bolalar uchishi taqiqlangan": "Bolalar haqida belgida hech narsa yo'q. U yoshidan qat'i nazar samokat va shunga o'xshash vositalarni taqiqlaydi.",
+   "Ko‘rsatilgan barcha javoblar to‘g‘ri": "Piyoda va bolalarga bu belgi tegishli emas. U faqat individual harakatlanish vositalarini taqiqlaydi."
+  },
+  "ru": {
+   "Движение пешеходов запрещено": "Человек не идёт, а едет на самокате. Запрет касается самоката, а не пешехода.",
+   "Пребывание детей запрещено": "О детях на знаке ничего нет. Он запрещает самокаты и похожие средства независимо от возраста.",
+   "Все указанные ответы верны": "К пешеходам и детям этот знак не относится. Он запрещает только средства индивидуальной мобильности."
+  }
+ },
+ "pd_5681": {
+  "uz": {
+   "Faqat to‘g‘riga": "To'g'riga yurish mumkin, lekin yagona emas. Belgi faqat chapga burilishni taqiqlaydi, chap bo'lakdan qayrilib olish ham mumkin.",
+   "To‘g‘riga va o‘ngga": "O'ngga o'ng bo'lakdan buriladi, ko'k avtomobil esa chap bo'lakda. U to'g'riga yuradi yoki qayrilib oladi.",
+   "Barcha yo‘nalishlarga": "Chapga burilishni belgi taqiqlagan. O'ngga esa chap bo'lakdan burilib bo'lmaydi."
+  },
+  "ru": {
+   "Только прямо": "Прямо можно, но это не всё. Знак запрещает только поворот налево, из левой полосы можно ещё и развернуться.",
+   "Прямо и направо": "Направо поворачивают из правой полосы, а синий автомобиль в левой. Он едет прямо или разворачивается.",
+   "Во всех направлениях": "Поворот налево запрещён знаком. А направо из левой полосы повернуть нельзя."
+  }
+ },
+ "pd_5725": {
+  "uz": {
+   "Faqat 2 va 3": "2 to'g'ri, 3 esa aynan qayrilishni taqiqlaydi. Qayrilishga 1- va 2-belgilar yo'l qo'yadi.",
+   "Barchasi": "3-belgida strelka orqaga qayrilgan va ustidan qizil chiziq tortilgan. U qayrilishni taqiqlaydi."
+  },
+  "ru": {
+   "Только 2 и 3": "2 подходит, а 3 запрещает именно разворот. Развернуться позволяют знаки 1 и 2.",
+   "Все": "На знаке 3 стрелка загнута назад и перечёркнута. Он запрещает разворот."
+  }
+ },
+ "pd_5728": {
+  "uz": {
+   "Faqat birinchi": "Shahar nomi oldingi cheklovni tugatadi, lekin bu yagona emas. Qolgan uchta belgi ham uni bekor qiladi.",
+   "Faqat ikkinchi": "Chizilgan 50 raqami to'g'ri, lekin yagona emas. Barcha cheklovlar oxiri va shahar nomi belgilari ham cheklovni tugatadi.",
+   "Faqat uchinchi": "Barcha cheklovlarning oxiri to'g'ri, lekin yagona emas. Chizilgan 50 va shahar nomi belgilari ham shu ishni qiladi.",
+   "Faqat to‘rtinchi": "Aholi punkti oxiri to'g'ri, lekin yagona emas. Birinchi, ikkinchi va uchinchi belgi ham cheklovni tugatadi."
+  },
+  "ru": {
+   "Только первый": "Название города прекращает прежнее ограничение, но это не всё. Остальные три знака тоже его отменяют.",
+   "Только второй": "Перечёркнутое 50 верно, но не всё. Конец всех ограничений и знаки с названием города тоже его отменяют.",
+   "Только третий": "Конец всех ограничений верно, но не всё. Перечёркнутое 50 и знаки с названием города делают то же.",
+   "Только четвёртый": "Конец населённого пункта верно, но не всё. Первый, второй и третий знаки тоже отменяют ограничение."
+  }
+ },
+ "pd_5738": {
+  "uz": {
+   "Taqiqlanadi": "Belgida istisno bor: 40 km/soatdan sekin ketayotgan yakka transportni quvib o'tish mumkin. Oldinda esa traktor ketyapti."
+  },
+  "ru": {
+   "Запрещено": "У знака есть исключение: одиночный транспорт медленнее 40 км/ч обогнать можно. А впереди едет трактор."
+  }
+ },
+ "pd_5790": {
+  "uz": {
+   "1 va 3": "3 to'g'ri, 1 esa yo'q. Uning ostidagi 300 metr taqiq hali boshlanmaganini bildiradi.",
+   "1 va 2": "2 to'g'ri, 1 esa yo'q: u yerda taqiq faqat 300 metrdan keyin boshlanadi. 3-belgida taqiq shu yerdan ishlaydi.",
+   "Hamma rasmda": "1-rasmda taqiq hali boshlanmagan, unga 300 metr bor. Hozir taqiq 2- va 3-rasmda amal qiladi."
+  },
+  "ru": {
+   "1 и 3": "3 подходит, а 1 нет. Число 300 метров под ним означает, что запрет ещё не начался.",
+   "1 и 2": "2 подходит, а 1 нет: там запрет начнётся только через 300 метров. На знаке 3 он действует уже здесь.",
+   "На всех изображениях": "На рисунке 1 запрет ещё не начался, до него 300 метров. Сейчас он действует на рисунках 2 и 3."
+  }
+ },
+ "pd_5846": {
+  "uz": {
+   "Faqat qayrilib olishga": "Qayrilish mumkin, lekin yagona emas. Taqiq birinchi kesishmaga tegishli, ikkinchisida chapga ham buriladi.",
+   "Faqat chapga": "Chapga ikkinchi kesishmada buriladi, lekin bu yagona emas. Belgi qayrilib olishni ham taqiqlamaydi.",
+   "Ikkala yo‘nalishga ham harakatlanish taqiqlanadi": "Belgi faqat birinchi kesishmada chapga burilishni yopadi. Qayrilish va ikkinchi kesishmada chapga burilish ochiq."
+  },
+  "ru": {
+   "Только для разворота": "Разворот возможен, но это не всё. Запрет действует на первое пересечение, на втором можно и налево.",
+   "Только налево": "Налево можно на втором пересечении, но это не всё. Развернуться знак тоже не запрещает.",
+   "Движение в обоих направлениях запрещено": "Знак закрывает только поворот налево на первом пересечении. Разворот и поворот налево на втором открыты."
+  }
+ },
+ "pd_5921": {
+  "uz": {
+   "Birinchi yo‘nalishda": "\"Qayrilish taqiqlangan\" belgisi butun chorrahaga ta'sir qiladi. Yaqinroq joydan qayrilish ham shunga kiradi.",
+   "Ikkinchi yo‘nalishda": "Oldinroq borib qayrilish taqiqni aylanib o'tmaydi. Bu belgi butun chorrahaga ta'sir qiladi."
+  },
+  "ru": {
+   "На первом направлении": "Знак «Разворот запрещён» действует на весь перекрёсток. Ближняя траектория тоже сюда входит.",
+   "На втором направлении": "Если проехать дальше, запрет не обойти. Этот знак действует на весь перекрёсток."
+  }
+ },
+ "pd_5946": {
+  "uz": {
+   "Qizil avtomobil haydovchisi": "Qizil avtomobil chapga burilyapti, vaqtinchalik sariq belgi esa buni taqiqlagan. Sariq belgi doimiy ko'k belgidan ustun.",
+   "Ikkala avtomobil haydovchilari": "Ko'k haydovchi to'g'ri qilyapti, qizil esa yo'q. U sariq belgi taqiqlagan chapga burilishni bajaryapti.",
+   "Har ikkala avtomobil haydovchilari qoidani buzmoqda": "Ko'k avtomobil qayrilib olyapti, chapga burilish taqig'i esa qayrilishga tegishli emas. Faqat qizil qoidani buzyapti."
+  },
+  "ru": {
+   "Водитель красного автомобиля": "Красный поворачивает налево, а временный жёлтый знак это запрещает. Жёлтый знак важнее постоянного синего.",
+   "Оба водителя автомобилей": "Синий едет правильно, а красный нет. Он поворачивает налево, хотя жёлтый знак это запрещает.",
+   "Оба водителя нарушают правила": "Синий разворачивается, а запрет поворота налево разворота не касается. Нарушает только красный."
+  }
+ },
+ "pd_5943": {
+  "uz": {
+   "Yo‘qoladi": "Hovli, dala yoki o'rmon yo'li chorraha hisoblanmaydi. Shuning uchun belgilar undan keyin ham ishlayveradi."
+  },
+  "ru": {
+   "Утрачивается": "Выезд со двора, полевая или лесная дорога не считаются перекрёстком. Поэтому знаки действуют и после них."
+  }
+ },
+ "pd_5875": {
+  "uz": {
+   "B": "B to'g'ri, lekin yagona emas. A faqat chapga burilishni taqiqlaydi, C esa qanday yo'lga chiqishni aytadi.",
+   "C": "C to'g'ri, lekin yagona emas. A va B ham o'z yo'lingizga qayrilib qaytishni taqiqlamaydi.",
+   "A": "A to'g'ri, lekin yagona emas. B va C faqat kesib o'tiladigan yo'l haqida aytadi, qayrilishni taqiqlamaydi."
+  },
+  "ru": {
+   "B": "B верно, но не всё. A запрещает только поворот налево, а C сообщает, на какую дорогу вы выезжаете.",
+   "C": "C верно, но не всё. A и B тоже не запрещают развернуться и вернуться на свою дорогу.",
+   "A": "A верно, но не всё. B и C говорят только о пересекаемой дороге и разворот не запрещают."
+  }
+ },
+ "pd_5885": {
+  "uz": {
+   "Faqat 1": "1 yopiq, lekin yagona emas. 3 va 4 ham mumkin emas: ular chap bo'lakdan bajariladi, mashina esa o'ng bo'lakda.",
+   "Faqat 2": "2, ya'ni to'g'riga yurish ochiq. Belgi faqat o'ngga burilishni taqiqlaydi, o'ng bo'lakdan to'g'riga yuriladi.",
+   "Barcha yo‘nalishlarda": "Hammasi emas: to'g'riga, ya'ni 2-yo'nalishga yurish mumkin. Qolgan uchtasi yopiq."
+  },
+  "ru": {
+   "Только по направлению 1": "1 закрыто, но это не всё. 3 и 4 тоже нельзя: их выполняют из левой полосы, а машина в правой.",
+   "Только по направлению 2": "2, то есть прямо, как раз открыто. Знак запрещает только направо, а из правой полосы прямо ехать можно.",
+   "По всем направлениям": "Не во всех: прямо, то есть по направлению 2, ехать можно. Закрыты остальные три."
+  }
+ },
+ "pd_6005": {
+  "uz": {
+   "Barcha rasmlarda": "3-rasmda belgi faqat chapga burilishni taqiqlaydi. U qayrilib olishga xalaqit bermaydi.",
+   "Faqat 3-rasmda": "Aynan 3-rasmda qayrilish mumkin: chapga burilish taqig'i qayrilishga tegishli emas. Taqiq 1- va 2-rasmda.",
+   "Faqat 2-rasmda": "Bu to'g'ri, lekin yagona emas. 1-rasmda qayrilishni belgining o'zi taqiqlaydi.",
+   "Faqat 1-rasmda": "Bu to'g'ri, lekin yagona emas. 2-rasmda avtomobil o'ng bo'lakda, qayrilish esa eng chap bo'lakdan bajariladi."
+  },
+  "ru": {
+   "На всех рисунках": "На рисунке 3 знак запрещает только поворот налево. Развернуться он не мешает.",
+   "Только на рисунке 3": "Как раз на рисунке 3 разворот возможен: запрет поворота налево его не касается. Запрещено на рисунках 1 и 2.",
+   "Только на рисунке 2": "Это верно, но не всё. На рисунке 1 разворот запрещает сам знак.",
+   "Только на рисунке 1": "Это верно, но не всё. На рисунке 2 автомобиль в правой полосе, а разворот выполняют из крайней левой."
+  }
+ },
+ "pd_5971": {
+  "uz": {
+   "O‘rta": "Ekologik zonaga \"o'rta\" toifadagi mashinalar kiritilmaydi. Yo'l faqat \"toza\" toifaga ochiq.",
+   "Zararli": "\"Zararli\" toifa ekologik zonada birinchi navbatda taqiqlangan. Yo'l faqat \"toza\" toifaga ochiq."
+  },
+  "ru": {}
+ },
+ "pd_6083": {
+  "uz": {
+   "Faqat 2-yo‘nalish bo‘yicha": "2 yopiq, lekin yagona emas. \"Qayrilish taqiqlangan\" belgisi butun chorrahaga ta'sir qiladi, 1 ham yopiq.",
+   "Faqat 1-yo‘nalish bo‘yicha": "1 yopiq, lekin yagona emas. Oldinroq borib, 2 bo'yicha qayrilish ham taqiqlangan, belgi butun chorrahaga tegishli."
+  },
+  "ru": {
+   "Только по направлению 2": "2 закрыто, но это не всё. Знак «Разворот запрещён» действует на весь перекрёсток, поэтому 1 тоже закрыто.",
+   "Только по направлению 1": "1 закрыто, но это не всё. Проехать дальше и развернуться по 2 тоже нельзя, знак действует на весь перекрёсток."
+  }
+ },
+ "pd_6079": {
+  "uz": {
+   "Faqat 3 va 4-yo‘nalishlarga": "3 va 4 yopiq, lekin yagona emas. Tepadagi belgi o'ngga burilishni, ya'ni 1-yo'nalishni ham taqiqlaydi.",
+   "Faqat 1-yo‘nalishga": "1 yopiq, lekin yagona emas. Chapga va orqaga ham mumkin emas, chunki avtomobil o'ng bo'lakda ketyapti.",
+   "Faqat 2-yo‘nalishga": "To'g'riga, ya'ni 2-yo'nalishga yurish aynan ruxsat etilgan. Qolgan uchtasi yopiq.",
+   "Faqat 3-yo‘nalishga": "3 yopiq, lekin yagona emas. O'ngga burilishni belgi taqiqlagan, qayrilish ham o'ng bo'lakdan bajarilmaydi."
+  },
+  "ru": {
+   "Только в направлениях 3 и 4": "3 и 4 закрыты, но это не всё. Знак над дорогой запрещает ещё и поворот направо, то есть направление 1.",
+   "Только в направлении 1": "1 закрыто, но это не всё. Налево и назад тоже нельзя, потому что автомобиль едет в правой полосе.",
+   "Только в направлении 2": "Прямо, то есть по направлению 2, ехать как раз можно. Закрыты остальные три.",
+   "Только в направлении 3": "3 закрыто, но это не всё. Направо запрещает знак, а разворот из правой полосы тоже не выполняют."
+  }
+ },
+ "pd_667": {
+  "uz": {
+   "Faqat chapga": "Chapga mumkin, lekin yagona emas. Belgi faqat mototsikllarga tegishli, avtomobilga hamma yo'nalish ochiq.",
+   "Faqat to‘g‘riga": "To'g'riga mumkin, lekin yagona emas. Chapga va o'ngga burilishni ham hech narsa taqiqlamaydi.",
+   "Faqat o‘ngga": "O'ngga mumkin, lekin yagona emas. To'g'ridagi belgi faqat mototsikllarni to'xtatadi, avtomobil u yoqqa ham yuradi.",
+   "Chap va o‘ngga": "To'g'riga ham mumkin. Narigi tomondagi belgida mototsikl chizilgan, u avtomobilga tegishli emas."
+  },
+  "ru": {
+   "Только налево": "Налево можно, но это не всё. Знак касается только мотоциклов, автомобилю открыты все направления.",
+   "Только прямо": "Прямо можно, но это не всё. Поворот налево и направо тоже ничто не запрещает.",
+   "Только направо": "Направо можно, но это не всё. Знак впереди останавливает только мотоциклы, автомобиль поедет и прямо.",
+   "Налево и направо": "Прямо тоже можно. На знаке за перекрёстком нарисован мотоцикл, к автомобилю он не относится."
+  }
+ },
+ "pd_5063": {
+  "uz": {
+   "Traktorlar va o‘ziyurar avtomobillarga": "Traktor va o'ziyurar mashinalarga bu belgida istisno yo'q. Istisno shu hududdagi korxonalarga xizmat qiluvchi transportga berilgan.",
+   "Avtobuslar va mikroavtobuslarga": "Har qanday avtobusga istisno berilmagan. Belgi shu hududdagi korxonalarga xizmat qiluvchi transportga ta'sir qilmaydi."
+  },
+  "ru": {
+   "На тракторы и самоходные машины": "Для тракторов и самоходных машин исключения нет. Оно есть у транспорта, который обслуживает предприятия в этой зоне.",
+   "На автобусы и микроавтобусы": "Для любых автобусов исключения нет. Знак не действует на транспорт, который обслуживает предприятия в этой зоне."
+  }
+ },
+ "pd_4049": {
+  "uz": {
+   "А va В": "A to'g'ri, B esa yo'q. Uchburchakdagi uchta mashina oldinda tirbandlik borligidan ogohlantiradi.",
+   "В va C": "C to'g'ri, B esa tirbandlikdan ogohlantiradi, xolos. Quvib o'tishga A va C belgilar tegishli."
+  },
+  "ru": {
+   "А и В": "A подходит, а B нет. Три машины в треугольнике предупреждают о заторе впереди.",
+   "В и С": "C подходит, а B лишь предупреждает о заторе. К обгону относятся знаки A и C."
+  }
+ },
+ "pd_4053": {
+  "uz": {
+   "Majburiy tarzda tezlikni kamaytirish uchun": "Sekinlashishning o'zi yetmaydi. Bojxona oldida mashinani to'liq to'xtatish kerak.",
+   "Ehtiyot choralarini ko‘rish uchun": "Ehtiyot bo'lishga uchburchak belgilar chaqiradi. Qizil hoshiyali bu doira to'xtamasdan o'tishni taqiqlaydi."
+  },
+  "ru": {
+   "Для принудительного снижения скорости движения": "Просто снизить скорость недостаточно. Перед таможней нужно полностью остановиться.",
+   "Для принятия мер предосторожности": "К осторожности призывают треугольные знаки. А этот круг с красной каймой запрещает проезд без остановки."
+  }
+ },
+ "pd_6068": {
+  "uz": {
+   "Barcha yo‘nalishlarga, o‘ngga burilish va qayrilishdan tashqari": "Chapga ham burilib bo'lmaydi: bir tomonlama yo'ldan chapga eng chap chetdan buriladi, furgon esa o'ng chetda.",
+   "Barcha yo‘nalishlarga": "O'ngga burilishni belgi taqiqlagan, orqaga esa bir tomonlama yo'l yo'l qo'ymaydi. Furgonga faqat to'g'riga yo'l ochiq.",
+   "To‘g‘riga, chapga va qayrilishga": "Chapga burilish uchun furgon chap chetda turishi kerak edi. Qayrilish esa bir tomonlama yo'lda qarshi harakat bo'ladi."
+  },
+  "ru": {
+   "Во всех направлениях, кроме поворота направо и разворота": "Налево тоже нельзя: с односторонней дороги налево поворачивают от левого края, а фургон у правого.",
+   "Во всех направлениях": "Направо запрещает знак, а назад не даёт одностороннее движение. Фургону открыт путь только прямо.",
+   "Прямо, налево и разворот": "Для поворота налево фургон должен стоять у левого края. А разворот на односторонней дороге приведёт навстречу потоку."
+  }
  }
 }
