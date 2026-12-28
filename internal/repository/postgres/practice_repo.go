@@ -120,11 +120,11 @@ func (r *PracticeRepository) RecentSessions(ctx context.Context, userID int64, p
 	                                   FROM practice_sessions ps
 	                                   JOIN practice_session_questions psq ON psq.session_id = ps.id
 	                                   WHERE ps.user_id = $1 AND ps.pack_id = $2 AND ps.created_at >= $3
-	                                     AND ps.mode <> $4
+	                                     AND ps.mode <> $4 AND ps.mode <> $5
 	                                   GROUP BY ps.id
 	                                   HAVING COUNT(psq.is_correct) > 0
 	                                   ORDER BY MAX(psq.answered_at) DESC, ps.id DESC`,
-		userID, packID, since, domain.PracticeModeDiagnostic)
+		userID, packID, since, domain.PracticeModeDiagnostic, domain.PracticeModeBattle)
 	if err != nil {
 		return nil, err
 	}

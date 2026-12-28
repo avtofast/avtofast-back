@@ -38,6 +38,8 @@ type Handlers struct {
 	// Translations serves the admin panel's translation review.
 	Translations *handler.TranslationHandler
 	CardPayments *handler.CardPaymentHandler
+	// Battle is "Bellashuv", the live battle of two learners.
+	Battle *handler.BattleHandler
 	// AdminPanel serves docs/ADMIN_API.md for the admin SPA.
 	AdminPanel *handler.AdminPanelHandler
 }
@@ -173,6 +175,25 @@ func SetupRoutes(cfg RouterConfig) {
 	practice.Post("/:sessionId/complete", idemp, h.Practice.CompleteSession)
 	// Opening the same question again costs nothing, so no idempotency key.
 	v1.Post("/explainers/:questionId/open", userAuth, h.Practice.OpenExplainer)
+
+	// Battles ("Bellashuv"). The app asks for the battle on the screen about
+	// once a second, so only what begins one is limited. Sending an answer
+	// twice changes nothing: no idempotency keys.
+	if h.Battle != nil {
+		battles := v1.Group("/battles", userAuth)
+		battles.Get("", h.Battle.Home)
+		battles.Post("", middleware.RateLimit(cfg.RateStore, 30, time.Minute), h.Battle.Create)
+		battles.Get("/offer", h.Battle.Offer)
+		battles.Get("/ranking", h.Battle.Ranking)
+		battles.Get("/history", h.Battle.History)
+		battles.Get("/:battleId", h.Battle.Get)
+		battles.Get("/:battleId/review", h.Battle.Review)
+		battles.Post("/:battleId/join", h.Battle.Join)
+		battles.Post("/:battleId/answers", h.Battle.Answer)
+		battles.Post("/:battleId/leave", h.Battle.Leave)
+		battles.Post("/:battleId/rematch", rateLimiter, h.Battle.Rematch)
+		battles.Post("/:battleId/call", rateLimiter, h.Battle.Call)
+	}
 
 	// Mistake Review Queue
 	v1.Get("/review/mistakes", userAuth, h.Review.GetMistakes)

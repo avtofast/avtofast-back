@@ -69,6 +69,7 @@ func main() {
 	cards := postgres.NewCardPaymentRepository(db)
 	b.SellByCard(cards, postgres.NewAdminRepository(db), cfg.Telegram.AdminURL)
 	b.AnswerQuestions(postgres.NewSupportRepository(db), cards)
+	b.CallToBattles(postgres.NewBattleRepository(db))
 	if err := b.Setup(ctx); err != nil {
 		log.Error("Bot setup failed", err)
 		os.Exit(1)

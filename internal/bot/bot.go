@@ -38,6 +38,9 @@ type Bot struct {
 	// Questions to the team; nil: off.
 	support domain.SupportRepository
 	admins  adminLister
+
+	// Calls to a battle ("Bellashuv"); nil: off.
+	battles domain.BattleRepository
 }
 
 func New(tg *telegram.Client, users domain.UserRepository, repo domain.BotRepository, learning domain.LearningRepository,
@@ -157,10 +160,10 @@ func (b *Bot) langFor(ctx context.Context, userID int64, telegramLang string) st
 var sourcePattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 // StartSource is the /start payload if it is a plain tag, else "". A
-// browser sign-in payload is not a source.
+// browser sign-in payload is not a source, and neither is a call to a battle.
 func StartSource(text string) string {
 	parts := strings.Fields(text)
-	if len(parts) < 2 || !sourcePattern.MatchString(parts[1]) || strings.HasPrefix(parts[1], domain.WebLoginPrefix) {
+	if len(parts) < 2 || !sourcePattern.MatchString(parts[1]) || strings.HasPrefix(parts[1], domain.WebLoginPrefix) || strings.HasPrefix(parts[1], domain.BattlePrefix) {
 		return ""
 	}
 	return strings.ToLower(parts[1])
@@ -197,6 +200,10 @@ func (b *Bot) onMessage(ctx context.Context, m *telegram.Message) error {
 		lang := b.langFor(ctx, user.ID, m.From.LanguageCode)
 		if code := webLoginCode(text); code != "" {
 			return b.askWebLogin(ctx, m.Chat.ID, code, lang)
+		}
+		if code := battleCode(text); code != "" && b.battles != nil {
+			b.closeSupport(ctx, user.ID)
+			return b.showBattleCall(ctx, m.Chat.ID, user.ID, code, lang)
 		}
 		// From an ad or the app's Premium button: straight to buying.
 		if rest, ok := premiumStart(text); ok && b.card(ctx) != nil {

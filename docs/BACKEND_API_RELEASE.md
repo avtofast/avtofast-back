@@ -296,6 +296,19 @@ Request:
 
 `numbers` returns the questions that ask for a number (a speed, a distance, an age), up to `questionCount`, of one group when `numberGroup` is given: those with a wrong latest answer first, then the ones never answered, then the longest unseen. A question without a translation into `locale` is left out; `404` when none are left. `GET /numbers?packId=…&locale=…` is the list itself: `items` are the groups with `id`, `title`, `questionCount` and `sections`, each with a `title` and its `numbers` (`value`, `unit`, `limit`, and `facts`, the cases the number belongs to). The list is in `internal/usecase/numbers.json`; every line there names the questions it is taken from.
 
+### Battles ("Bellashuv")
+
+Two learners answer the same ten questions at the same time, 30 seconds for each, every one at their own pace. More right answers win; with as many, the quicker. The state is in Postgres; the app asks for it about once a second (`GET /battles/{id}`), which also tells the server that the learner is there. The server measures the time and decides what is right.
+
+- `POST /battles` with `kind`: `random` joins whoever is searching or begins a search (`waiting` until a rival comes), `friend` waits up to a day for the friend who opens `t.me/<bot>?start=<id>`, `replay` plays against the finished game `replayId` from `GET /battles/offer`, `solo` plays alone, for later rivals.
+- `GET /battles/{id}?questions=true` adds the questions, without the right answers, once it is `playing`. The rival's `marks` and `right` come only when it is `finished`; until then `answered` says how far they are.
+- `POST /battles/{id}/answers` with `index` and `choiceId` (empty: time ran out) returns `mark` (`1` right, `0` wrong, `-` out of time) and `correctChoiceId`. Sending it again changes nothing. A question nobody answers runs out by itself.
+- `POST /battles/{id}/leave` withdraws a search or a call; `giveUp=true` gives up a battle, which is then lost.
+- `POST /battles/{id}/join` answers a friend's call, `/rematch` asks the same rival again (or takes up their asking), `/call` writes to an awaited rival through the bot, at most once in 10 minutes. `409 BATTLE_CLOSED` when it is no longer open.
+- `GET /battles/{id}/review` gives the questions with both sides' choices, `GET /battles` the learner's points, level and place, `/battles/ranking?period=week|month`, `/battles/history`.
+
+A win is 3 points, a draw 1, a loss 0; nothing is taken away. Points against the same rival count for 5 battles a day. A replayed player gets nothing. Answers count as practice of mode `battle`: mistakes, XP and the streak, but such a session is never offered to go on with.
+
 ### Going on with a session left halfway
 
 A session with some of its questions answered can go on for 7 days. Do not complete it when the learner closes it: leave it, and offer it again.

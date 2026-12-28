@@ -228,6 +228,25 @@ func main() {
 			cardPayments = handler.NewCardPaymentHandler(cards, tg, bot.NewNotifier(tg, cfg.Telegram.WebAppURL), log)
 		}
 	}
+	var battles *handler.BattleHandler
+	if db != nil {
+		// Without the bot nobody is written to; the battles work all the same.
+		var caller usecase.BattleCaller
+		if cfg.Telegram.BotToken != "" {
+			caller = bot.NewNotifier(telegram.NewClient(cfg.Telegram.BotToken), cfg.Telegram.WebAppURL)
+		}
+		battleUsecase := usecase.NewBattleUsecase(postgres.NewBattleRepository(db), contentRepo, practiceRepo, mistakeRepo, dashRepo, userRepo, practiceUsecase, caller)
+		battles = handler.NewBattleHandler(battleUsecase, log)
+		go func() {
+			for range time.Tick(30 * time.Second) {
+				sweepCtx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+				if err := battleUsecase.Sweep(sweepCtx); err != nil {
+					log.Error("ending the battles left open failed", err)
+				}
+				cancel()
+			}
+		}()
+	}
 	topicUsecase := usecase.NewTopicUsecase(contentRepo, practiceRepo, dashRepo)
 	mockExamUsecase := usecase.NewMockExamUsecase(mockExamRepo, contentRepo, dashRepo, mistakeRepo, cfg)
 	dashUsecase := usecase.NewDashboardUsecase(dashRepo, mistakeRepo, userRepo, practiceRepo)
@@ -270,6 +289,7 @@ func main() {
 		WebLogin:     webLogin,
 		Translations: translations,
 		CardPayments: cardPayments,
+		Battle:       battles,
 		Auth:         handler.NewAuthHandler(userRepo, cfg.JWT.SecretKey, cfg.Telegram.BotToken, cfg.IsDevelopment()),
 		Tutor:        handler.NewTutorHandler(cfg, tutorUsecase, log),
 	}

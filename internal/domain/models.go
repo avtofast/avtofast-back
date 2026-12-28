@@ -65,6 +65,9 @@ const (
 	PracticeModeTwins = "twins"
 	// PracticeModeNumbers is "Raqamlar": the questions that ask for a number.
 	PracticeModeNumbers = "numbers"
+	// PracticeModeBattle is "Bellashuv": what was answered in a finished battle,
+	// kept as a session so that it counts like any other practice.
+	PracticeModeBattle = "battle"
 
 	// QuestionsPerTest is how many questions one numbered topic test holds.
 	// It matches the official exam's length, so a test is a rehearsal of the
