@@ -28,6 +28,32 @@ type MockExamUsecase struct {
 	dashRepo    domain.DashboardRepository
 	mistakeRepo domain.MistakeRepository
 	cfg         *config.Config
+	// practice adds why the chosen options are wrong; nil without it.
+	practice *PracticeUsecase
+}
+
+// SetExplainers adds to an exam's result why the chosen options are wrong.
+func (u *MockExamUsecase) SetExplainers(practice *PracticeUsecase) {
+	u.practice = practice
+}
+
+// addWhyWrong puts the reasons on the questions that were answered wrong.
+func (u *MockExamUsecase) addWhyWrong(ctx context.Context, exam *domain.MockExam, reviews []domain.MockExamQuestionReview) {
+	if u.practice == nil {
+		return
+	}
+	var at []int
+	var questions []domain.ClientQuestionPayload
+	for i, q := range exam.Questions {
+		if !reviews[i].IsCorrect && reviews[i].SelectedChoiceID != "" {
+			at = append(at, i)
+			questions = append(questions, q.ToClientPayload(exam.Locale))
+		}
+	}
+	u.practice.addExplainers(ctx, exam.UserID, exam.Locale, questions)
+	for i, q := range questions {
+		reviews[at[i]].WhyWrong, reviews[at[i]].WhyWrongLocked = q.WhyWrong, q.WhyWrongLocked
+	}
 }
 
 func NewMockExamUsecase(
@@ -257,6 +283,8 @@ func (u *MockExamUsecase) SubmitExam(ctx context.Context, userID int64, examPubl
 			Reference:        reference,
 		})
 	}
+
+	u.addWhyWrong(ctx, exam, reviews)
 
 	scorePercent := 0
 	if exam.QuestionCount > 0 {

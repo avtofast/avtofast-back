@@ -228,6 +228,10 @@ type ClientQuestionPayload struct {
 	Choices              []ChoiceItem    `json:"choices"`
 	CorrectChoiceID      string          `json:"correctChoiceId,omitempty"`
 	Explanation          string          `json:"explanation,omitempty"`
+	// WhyWrong is why each wrong option is wrong, by its ID. Opened together
+	// with the audio and video; until then WhyWrongLocked says it is there.
+	WhyWrong       map[string]string `json:"whyWrong,omitempty"`
+	WhyWrongLocked bool              `json:"whyWrongLocked,omitempty"`
 }
 
 // MediaMountPath is where question media is served from. Media is stored with
@@ -442,6 +446,10 @@ type MockExamQuestionReview struct {
 	IsCorrect        bool   `json:"isCorrect"`
 	Explanation      string `json:"explanation"`
 	Reference        string `json:"reference"`
+	// WhyWrong and WhyWrongLocked are as in ClientQuestionPayload, for an
+	// option that was chosen and is wrong.
+	WhyWrong       map[string]string `json:"whyWrong,omitempty"`
+	WhyWrongLocked bool              `json:"whyWrongLocked,omitempty"`
 }
 
 type MockExamSubmissionResult struct {
